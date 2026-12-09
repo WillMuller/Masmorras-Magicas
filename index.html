@@ -73,7 +73,7 @@
 
       /* ---------- mapa / portas ---------- */
       .progress{ display:flex; gap:4px; flex-wrap:wrap; margin:4px 0 14px; }
-      .progress span{ flex:1; min-width:14px; height:8px; border-radius:99px; background:#2c2358; }
+      .progress span{ flex:1; min-width:8px; height:8px; border-radius:99px; background:#2c2358; }
       .progress span.done{ background:var(--gold); }
       .progress span.boss{ background:#5c2333; } .progress span.boss.done{ background:var(--red); }
       .doors{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
@@ -206,6 +206,17 @@
       .center{ text-align:center; }
       .endstats{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:16px 0; }
       .endstats .stat{ min-width:110px; }
+      .hatbox{ background:linear-gradient(180deg,#2b1d55,#1e1840); border:2px solid var(--gold); border-radius:16px; padding:18px; text-align:center; margin-top:20px; }
+      .hatbox .hat-art{ font-size:3.2rem; line-height:1; display:inline-block; }
+      .hatbox h2{ color:var(--gold2); margin:8px 0 6px; font-size:1.35rem; }
+      .hatbox p{ color:var(--muted); margin:0 auto 14px; max-width:480px; line-height:1.5; font-size:.95rem; }
+      .divider{ display:flex; align-items:center; gap:12px; color:var(--muted); margin:22px 0 4px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; }
+      .divider::before,.divider::after{ content:""; flex:1; height:1px; background:var(--line); }
+      .hat-anim{ animation:hatbounce 0.7s ease infinite alternate; }
+      @keyframes hatbounce{ from{ transform:translateY(0) rotate(-4deg);} to{ transform:translateY(-12px) rotate(4deg);} }
+      @media (prefers-reduced-motion: reduce){ .hat-anim{ animation:none; } }
+      .hat-phrase{ min-height:3.2em; color:var(--muted); line-height:1.55; font-style:italic; }
+      .act-badge{ display:inline-block; font-size:.72rem; padding:3px 10px; border-radius:99px; background:#33265f; color:#d9ccff; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; margin-bottom:8px; }
       footer{ text-align:center; color:var(--muted); font-size:.78rem; margin-top:20px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
 
       /* Hover só com mouse de verdade: no toque (iPhone/WKWebView), um :hover que
@@ -238,15 +249,34 @@
         <div class="hero">
           <div class="crest">✦</div>
           <h1>Masmorras Mágicas</h1>
-          <p>Um bruxo, um baralho de feitiços e quinze andares de masmorra sob a escola. Desça sala por sala, duela com criaturas e Comensais, junte artefatos lendários e encare <strong>Você-Sabe-Quem</strong> no fundo do abismo.</p>
+          <p>Um bruxo, um baralho de feitiços e <strong>trinta andares</strong> de masmorra sob a escola, divididos em <strong>3 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, junte artefatos lendários e encare <strong>Você-Sabe-Quem</strong> no fundo do abismo. Uma descida completa agora é uma jornada longa — boa sorte pra zerar de primeira.</p>
           <p style="margin-top:10px; font-size:.9rem;">Combate por turnos com cartas e dados de RPG: cada ataque rola um <strong>d6</strong> de dano extra — e tirar 6 é <strong>crítico</strong>.</p>
         </div>
-        <h2 class="sec-title center" style="margin-top:22px;">Escolha a sua casa</h2>
+        <div class="hatbox">
+          <div class="hat-art">🎩</div>
+          <h2>O Chapéu Seletor</h2>
+          <p>“Ah, sim… eu vejo tudo aí dentro.” Coloque o Chapéu e ele <strong>sorteia a sua casa</strong> — sem perguntas, sem volta. Pode cair qualquer uma das quatro.</p>
+          <button class="btn" id="btn-hat" style="font-size:1.05rem; padding:12px 22px;">Colocar o Chapéu Seletor 🎲</button>
+          <p style="margin:10px auto 0; font-size:.82rem;">Aleatório de verdade: nem você nem ele sabem o que vai sair.</p>
+        </div>
+        <div class="divider">ou escolha você mesmo</div>
+        <h2 class="sec-title center" style="margin-top:6px;">Escolha a sua casa</h2>
         <div class="houses">
           <button class="house h-grif" data-house="grif"><h3>Grifinória</h3><p>Coração valente aguenta mais porrada. Começa com vida máxima maior.</p><span class="tag">+15 de vida máxima</span></button>
           <button class="house h-sons" data-house="sons"><h3>Sonserina</h3><p>Ambição vira dano. Seus feitiços de ataque acertam mais forte.</p><span class="tag">+2 de dano em ataques</span></button>
           <button class="house h-corv" data-house="corv"><h3>Corvinal</h3><p>Mente afiada, mão cheia. Você compra uma carta a mais em todo turno.</p><span class="tag">+1 carta por turno</span></button>
           <button class="house h-lufa" data-house="lufa"><h3>Lufa-Lufa</h3><p>Lealdade que cura. Recupera vida ao vencer cada combate e começa com uma poção.</p><span class="tag">Cura 4 ao vencer · +1 poção</span></button>
+        </div>
+      </section>
+
+      <!-- CHAPÉU SELETOR -->
+      <section class="screen" id="scr-hat">
+        <div class="panel center">
+          <div class="hat-art hat-anim" id="hat-big" style="font-size:4.2rem; line-height:1;">🎩</div>
+          <h2 class="sec-title" style="margin-top:10px;">O Chapéu Seletor está pensando…</h2>
+          <p class="hat-phrase" id="hat-phrase">“Hmm… difícil. Muito difícil…”</p>
+          <div id="hat-reveal"></div>
+          <button class="btn" id="btn-hat-start" style="display:none; font-size:1.05rem; padding:12px 22px;">Começar a descida</button>
         </div>
       </section>
 
@@ -323,16 +353,28 @@ var CARDS = {
   bombarda:{name:"Bombarda", type:"atk", cost:3, art:"💣", dmg:20, text:"Causa 20 de dano (+d6) em um inimigo."},
   avada:{name:"Avada Kedavra", type:"atk", cost:3, art:"💀", dmg:16, execute:true, text:"Causa 16 de dano (+d6). Se o inimigo tiver 16 de vida ou menos, destrói ele na hora.", rare:true},
   finite:{name:"Finite Incantatem", type:"skill", cost:0, art:"🎩", energy:1, text:"Ganha 1 de Energia neste turno. Custa 0."},
-  rictusempra:{name:"Rictusempra", type:"atk", cost:1, art:"🤣", dmg:5, weak:3, text:"Cócegas mágicas: causa 5 de dano (+d6) e o inimigo causa 3 a menos no próximo ataque."}
+  rictusempra:{name:"Rictusempra", type:"atk", cost:1, art:"🤣", dmg:5, weak:3, text:"Cócegas mágicas: causa 5 de dano (+d6) e o inimigo causa 3 a menos no próximo ataque."},
+  wingardium:{name:"Wingardium Leviosa", type:"def", cost:1, art:"🪶", block:6, draw:1, text:"Ganha 6 de Escudo e compra 1 carta. É levi-O-sa, não levio-SA."},
+  riddikulus:{name:"Riddikulus", type:"atk", cost:1, art:"🎪", dmg:6, weak:2, text:"Transforma o medo em piada: causa 6 de dano (+d6) e o inimigo causa 2 a menos no próximo ataque."},
+  crucio:{name:"Crucio", type:"atk", cost:2, art:"⚡", dmg:9, poison:4, text:"Maldição da dor: causa 9 de dano (+d6) e 4 de Veneno.", rare:true},
+  imperio:{name:"Imperio", type:"atk", cost:2, art:"👁️", dmg:5, stun:true, text:"Causa 5 de dano (+d6) e controla a mente do inimigo: ele perde o próximo turno.", rare:true},
+  obliviate:{name:"Obliviate", type:"skill", cost:1, art:"🌫️", draw:1, energy:1, text:"Apaga a confusão da mente: compra 1 carta e ganha 1 de Energia neste turno."},
+  alohomora:{name:"Alohomora", type:"skill", cost:0, art:"🗝️", draw:1, block:3, text:"Destranca o caminho: compra 1 carta e ganha 3 de Escudo. Custa 0."},
+  reparo:{name:"Reparo", type:"skill", cost:1, art:"🔧", heal:5, block:5, text:"Conserta tudo: cura 5 de vida e ganha 5 de Escudo."},
+  tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
+  glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
+  herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."}
 };
 var CARD_POOL = Object.keys(CARDS).filter(function(k){ return !CARDS[k].rare; });
-var RARE_POOL = ["avada","bombarda","patronum","petrificus"];
+var RARE_POOL = ["avada","bombarda","patronum","petrificus","crucio","imperio"];
 
 var POTIONS = {
   cura:{name:"Poção de Cura", art:"🧪", text:"Cura 15 de vida", use:function(){ healPlayer(15); }},
   forca:{name:"Poção de Força", art:"🍷", text:"+2 de dano neste combate", use:function(){ C.strBonus+=2; log("Sua força mágica aumenta: +2 de dano neste combate.","heal"); }},
   energia:{name:"Elixir de Energia", art:"⚗️", text:"+2 de Energia agora", use:function(){ C.energy+=2; log("Você bebe o elixir: +2 de Energia.","heal"); }},
-  felix:{name:"Felix Felicis", art:"🍀", text:"Sorte líquida: próximo ataque é crítico garantido", use:function(){ C.lucky=true; log("Felix Felicis! Seu próximo ataque será crítico.","heal"); }}
+  felix:{name:"Felix Felicis", art:"🍀", text:"Sorte líquida: próximo ataque é crítico garantido", use:function(){ C.lucky=true; log("Felix Felicis! Seu próximo ataque será crítico.","heal"); }},
+  vida:{name:"Elixir de Vida", art:"💎", text:"Cura 30 de vida", use:function(){ healPlayer(30); }},
+  explosiva:{name:"Poção Explosiva", art:"🧨", text:"Causa 15 de dano em TODOS os inimigos", use:function(){ C.foes.forEach(function(f){ if(f.hp>0){ hurtFoe(f,15); log("A poção explode: 15 de dano em "+f.name+"!","dmg"); } }); checkCombatEnd(); }}
 };
 
 var RELICS = [
@@ -343,7 +385,13 @@ var RELICS = [
   {id:"vira", name:"Vira-Tempo", text:"A cada 3 turnos, compra 1 carta extra."},
   {id:"olho", name:"Olho de Vidro de Moody", text:"Revela a intenção exata dos inimigos (+dano mostrado)."},
   {id:"pomo", name:"Pomo de Ouro", text:"+25% de Galeões ao vencer combates."},
-  {id:"caldeirao", name:"Caldeirão de Pewter", text:"Poções curam e rendem o dobro do efeito de cura."}
+  {id:"caldeirao", name:"Caldeirão de Pewter", text:"Poções curam e rendem o dobro do efeito de cura."},
+  {id:"firebolt", name:"Firebolt", text:"Vassoura de corrida: +1 de Energia no 1º turno de cada combate."},
+  {id:"bezoar", name:"Bezoar", text:"A pedra da cabra te protege: você não sofre dano de veneno."},
+  {id:"espada", name:"Espada de Gryffindor", text:"Crítico também com 5 no d6 (não só com 6)."},
+  {id:"chave", name:"Chave de Gringotes", text:"20% de desconto em tudo na Loja do Beco."},
+  {id:"manto", name:"Manto de Merlin", text:"Cura 2 de vida no começo de cada andar novo."},
+  {id:"coruja", name:"Coruja Mensageira", text:"No começo de cada combate, compra 1 carta a mais no 1º turno."}
 ];
 
 var ENEMIES = [
@@ -354,17 +402,27 @@ var ENEMIES = [
   {name:"Bicho-Papão", art:"👻", hp:24, moves:[["Susto",5,"weak",2],["Forma Horrível",9],["Grito",7]]},
   {name:"Comensal da Morte", art:"🎭", hp:32, moves:[["Crucio",9],["Corte Sombrio",7,"poison",2],["Maldição",12]]},
   {name:"Lobisomem", art:"🐺", hp:36, moves:[["Garras",9],["Mordida Feroz",11],["Uivo",0,"str",3]]},
-  {name:"Hipogrifo Enfurecido", art:"🦅", hp:28, moves:[["Bicada",8],["Garras Afiadas",10],["Investida",6,"weak",2]]}
+  {name:"Hipogrifo Enfurecido", art:"🦅", hp:28, moves:[["Bicada",8],["Garras Afiadas",10],["Investida",6,"weak",2]]},
+  {name:"Duende de Gringotes", art:"👺", hp:24, moves:[["Chave Inglesa",7],["Taxa Abusiva",5,"weak",2],["Tesoura de Ouro",9]]},
+  {name:"Pixie da Cornualha", art:"🧚", hp:18, moves:[["Puxão de Orelha",5],["Zumbido",4,"weak",2],["Mordidinha",6]]},
+  {name:"Testrálio Sombrio", art:"🐴", hp:32, moves:[["Coice",9],["Asas Sombrias",7,"weak",2],["Galope",11]]},
+  {name:"Esqueleto Amaldiçoado", art:"💀", hp:27, moves:[["Osso Voador",7],["Ranger de Dentes",5,"poison",2],["Espada Enferrujada",10]]},
+  {name:"Vampiro do Beco", art:"🧛", hp:33, moves:[["Mordida",8,"poison",2],["Sedução Sombria",6,"weak",3],["Dreno",10]]},
+  {name:"Diabrete de Fogo", art:"🦎", hp:21, moves:[["Cuspe de Fogo",7,"poison",1],["Cauda",6],["Explosãozinha",9]]},
+  {name:"Centauro Hostil", art:"🏹", hp:35, moves:[["Flechada",10],["Coice Duplo",8],["Profecia Sombria",0,"str",3]]}
 ];
 var ELITES = [
   {name:"Basilisco", art:"🐍", hp:55, moves:[["Olhar Mortal",12],["Presas Venenosas",8,"poison",4],["Esmagar com a Cauda",14]]},
   {name:"Dragão Rabo-Córneo", art:"🐉", hp:62, moves:[["Baforada de Fogo",13,"poison",2],["Garras",11],["Cauda Espinhosa",15]]},
-  {name:"Bellatrix Lestrange", art:"🖤", hp:58, moves:[["Crucio",12],["Avada (quase)",16],["Risada Cruel",0,"str",4]]}
+  {name:"Bellatrix Lestrange", art:"🖤", hp:58, moves:[["Crucio",12],["Avada (quase)",16],["Risada Cruel",0,"str",4]]},
+  {name:"Fenrir Greyback", art:"🐺", hp:66, moves:[["Dilacerar",13],["Mordida Infectada",10,"poison",3],["Fúria da Lua",16]]},
+  {name:"Nagini", art:"🐍", hp:60, moves:[["Bote",13],["Constrição",11,"weak",2],["Veneno de Horcrux",9,"poison",4]]},
+  {name:"Fofo, o Cão de Três Cabeças", art:"🐶", hp:72, moves:[["Três Mordidas",14],["Rosnado Triplo",0,"str",4],["Patas Gigantes",12]]}
 ];
 var BOSSES = [
-  {name:"Quirrell & o Espelho", art:"🪞", hp:48, moves:[["Toque Flamejante",10],["Maldição",12],["Agarra-Pescoço",8,"weak",3]]},
-  {name:"Tom Riddle — Diário", art:"📓", hp:70, moves:[["Feitiço Sombrio",12],["Chamado do Basilisco",14],["Dreno de Vida",9,"poison",3]]},
-  {name:"Lord Voldemort", art:"🐍", hp:110, moves:[["Avada Kedavra",18],["Crucio",13,"weak",3],["Legião Sombria",15],["Serpente Nagini",10,"poison",4]]}
+  {name:"Quirrell & o Espelho", art:"🪞", hp:68, moves:[["Toque Flamejante",11],["Maldição",13],["Agarra-Pescoço",9,"weak",3]]},
+  {name:"Tom Riddle — Diário", art:"📓", hp:100, moves:[["Feitiço Sombrio",13],["Chamado do Basilisco",15],["Dreno de Vida",10,"poison",3]]},
+  {name:"Lord Voldemort", art:"🐍", hp:165, moves:[["Avada Kedavra",19],["Crucio",14,"weak",3],["Legião Sombria",16],["Serpente Nagini",11,"poison",4]]}
 ];
 
 var EVENTS = [
@@ -382,13 +440,28 @@ var EVENTS = [
    b:{label:"Pedir que ele explore a sala ao lado", run:function(){ var r=rollDie(20); if(r>=9){ var g=40+rollDie(20); S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — Dobby volta com "+g+" Galeões que “ninguém estava usando, senhor”."; } hurtPlayer(7,true); return "d20 = "+r+" — Dobby tropeça num alarme mágico. Vocês fogem, você perde 7 de vida."; }}},
   {title:"A Sala Precisa", art:"🚪", text:"Uma porta que não estava ali aparece na parede. Ela sabe do que você precisa.",
    a:{label:"Pedir poder", run:function(){ gainCardChoice(true); return "A sala se abre com três feitiços esperando por você."; }},
-   b:{label:"Pedir descanso", run:function(){ healPlayer(18); return "Camas macias e chocolate quente. Você cura 18 de vida."; }}}
+   b:{label:"Pedir descanso", run:function(){ healPlayer(18); return "Camas macias e chocolate quente. Você cura 18 de vida."; }}},
+  {title:"A Biblioteca Proibida", art:"📚", text:"Livros que gritam, livros que mordem. Um deles brilha com o seu nome na capa.",
+   a:{label:"Abrir o livro que brilha", run:function(){ var r=rollDie(20); if(r>=10){ gainCardChoice(true); return "d20 = "+r+" — dentro dele, um feitiço esperando por você."; } hurtPlayer(8,true); return "d20 = "+r+" — o livro MORDE. Você perde 8 de vida e sai correndo."; }},
+   b:{label:"Estudar em silêncio (sem tocar em nada)", run:function(){ healPlayer(8); S.gold+=15; S.goldEarned+=15; return "Você estuda, descansa a mente (cura 8) e acha 15 Galeões esquecidos num marcador de página."; }}},
+  {title:"O Retrato Falante", art:"🖼️", text:"Um cavaleiro de armadura num quadro te desafia: “Um duelo de honra, ou uma charada, viajante?”",
+   a:{label:"Aceitar o duelo de honra", run:function(){ var r=rollDie(20); if(r>=11){ var g=55+rollDie(20); S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — você vence! O cavaleiro paga a aposta: +"+g+" Galeões."; } hurtPlayer(9,true); return "d20 = "+r+" — a espada dele é de tinta, mas dói igual: perde 9 de vida."; }},
+   b:{label:"Ouvir a charada", run:function(){ var r=rollDie(20); if(r>=9){ gainRelic(); return "d20 = "+r+" — charada decifrada! Atrás do quadro havia um artefato."; } return "d20 = "+r+" — você erra a charada e o cavaleiro ri por dez minutos. Nada ganho."; }}},
+  {title:"Banquete dos Fantasmas", art:"👻", text:"Fantasmas de antigos alunos fazem uma festa com comida que atravessa o corpo — mas o vinho espectral é de verdade.",
+   a:{label:"Beber o vinho espectral", run:function(){ var r=rollDie(20); if(r>=10){ S.maxHp+=6; S.hp+=6; return "d20 = "+r+" — um calor estranho e bom: +6 de vida máxima!"; } hurtPlayer(5,true); return "d20 = "+r+" — gosto de túmulo molhado. Perde 5 de vida."; }},
+   b:{label:"Conversar e pedir informações", run:function(){ addPotion(pick(Object.keys(POTIONS))); return "Uma fantasma simpática te entrega uma poção 'que sobrou do banquete de 1743'. Ainda deve prestar."; }}},
+  {title:"A Sala de Poções que Explodiu", art:"💥", text:"Um caldeirão abandonado ainda ferve sozinho. A receita na parede está pela metade.",
+   a:{label:"Terminar a receita no chute", run:function(){ var r=rollDie(20); if(r>=12){ addPotion("vida"); addPotion("explosiva"); return "d20 = "+r+" — PERFEITA! Você engarrafa um Elixir de Vida e uma Poção Explosiva."; } hurtPlayer(10,true); return "d20 = "+r+" — BOOM. Era a metade errada da receita. Perde 10 de vida."; }},
+   b:{label:"Sair de fininho", run:function(){ return "Decisão sábia. Atrás de você, algo faz 'pop' baixinho."; }}},
+  {title:"Treino de Quadribol Fantasma", art:"🧹", text:"Uma Firebolt encostada na parede e um pomo dourado zunindo pela sala, sozinhos, como se chamassem você.",
+   a:{label:"Voar atrás do pomo", run:function(){ var r=rollDie(20); if(r>=11){ var g=60+rollDie(20); S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — PEGOU! Dentro do pomo havia "+g+" Galeões escondidos."; } hurtPlayer(6,true); return "d20 = "+r+" — você bate na parede perseguindo o pomo. Perde 6 de vida, e a dignidade."; }},
+   b:{label:"Levar a vassoura emprestada", run:function(){ S.gold+=25; S.goldEarned+=25; return "Você vende a vassoura velha na próxima loja por 25 Galeões. Sem perguntas."; }}}
 ];
 
 /* ================= ESTADO ================= */
 var S = null;   // estado da descida
 var C = null;   // estado do combate
-var TOTAL_FLOORS = 15;
+var TOTAL_FLOORS = 30;
 
 function rnd(n){ return Math.floor(Math.random()*n); }
 function pick(arr){ return arr[rnd(arr.length)]; }
@@ -396,6 +469,7 @@ function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1); var t=a[i]; 
 function rollDie(sides){ return 1+rnd(sides); }
 function mkCard(key){ return {key:key, up:false}; }
 function hasRelic(id){ return S.relics.some(function(r){ return r.id===id; }); }
+function addPotion(k){ S.potions.push(k); }
 
 function starterDeck(){
   var d=[];
@@ -432,17 +506,23 @@ function show(id){
 }
 
 function floorKind(f){
-  if(f===4) return "boss"; if(f===9) return "boss"; if(f===14) return "final";
+  if(f===29) return "final"; if(f===9 || f===19) return "boss";
   return "normal";
+}
+function actOf(f){
+  if(f<10) return {n:1, name:"Ato I — Os Porões de Hogwarts"};
+  if(f<20) return {n:2, name:"Ato II — As Câmaras Secretas"};
+  return {n:3, name:"Ato III — O Abismo"};
 }
 function showMap(){
   show("scr-map");
   var next=S.floor; // próximo andar a enfrentar (0-based)
-  document.getElementById("map-title").textContent =
-    next===0 ? "A entrada da masmorra" :
+  document.getElementById("map-title").innerHTML =
+    '<span class="act-badge">'+actOf(next).name+'</span><br>' +
+    (next===0 ? "A entrada da masmorra" :
     floorKind(next)==="final" ? "O fundo do abismo" :
     floorKind(next)==="boss" ? "Um mal antigo desperta…" :
-    "Andar "+(next+1)+" da masmorra";
+    "Andar "+(next+1)+" da masmorra");
   document.getElementById("map-sub").textContent =
     floorKind(next)==="final" ? "Atrás da última porta, Você-Sabe-Quem espera. Não há volta." :
     floorKind(next)==="boss" ? "Uma presença poderosa guarda este andar. Prepare o baralho." :
@@ -461,15 +541,21 @@ function showMap(){
   var doors=document.getElementById("doors"); doors.innerHTML="";
   var opts;
   if(floorKind(next)!=="normal"){
-    opts=[{kind:"boss", icon:"☠", title: next===14?"Lord Voldemort":"Chefão do andar", desc: next===14?"O duelo final. Vença e a masmorra é sua.":"Um inimigo poderoso guarda a passagem."}];
+    opts=[{kind:"boss", icon:"☠", title: next===29?"Lord Voldemort":"Chefão do ato", desc: next===29?"O duelo final. Vença e a masmorra é sua.":"Um inimigo poderoso guarda o fim deste ato."}];
   } else {
     var pool=[
       {kind:"battle", icon:"⚔", title:"Sala de Duelo", desc:"Criaturas espreitam no escuro."},
       {kind:"battle", icon:"⚔", title:"Corredor Sombrio", desc:"Passos ecoam. Algo vem aí."},
+      {kind:"battle", icon:"⚔", title:"Escadaria em Ruínas", desc:"Degraus quebrados e olhos brilhando embaixo."},
+      {kind:"battle", icon:"⚔", title:"Banheiro Assombrado", desc:"Uma gemedeira conhecida… e algo pior junto."},
       {kind:"elite", icon:"♞", title:"Câmara Antiga", desc:"Um inimigo forte — e um artefato, talvez."},
+      {kind:"elite", icon:"♞", title:"Arena Esquecida", desc:"Lendas antigas lutaram aqui. Uma delas ficou."},
       {kind:"event", icon:"?", title:"Porta Misteriosa", desc:"Ninguém sabe o que há atrás dela."},
+      {kind:"event", icon:"?", title:"Quadro que Pisca", desc:"A pintura parece esconder uma sala de verdade."},
       {kind:"shop", icon:"⚖", title:"Loja do Beco", desc:"Um duende vende feitiços e poções."},
-      {kind:"rest", icon:"♨", title:"Sala de Descanso", desc:"Fogueira acesa e um caldeirão livre."}
+      {kind:"rest", icon:"♨", title:"Sala de Descanso", desc:"Fogueira acesa e um caldeirão livre."},
+      {kind:"treasure", icon:"✦", title:"Cofre Lacrado", desc:"Ouro, armadilha ou os dois. Você decide se abre."},
+      {kind:"library", icon:"📚", title:"Biblioteca Perdida", desc:"Livros antigos podem ensinar — ou aprimorar — um feitiço."}
     ];
     opts=shuffle(pool.slice()).slice(0,3);
     if(hasRelic("mapa")){ opts.forEach(function(o){ if(o.kind==="event") o.desc="O Mapa do Maroto revela: há um tesouro aqui."; }); }
@@ -487,13 +573,16 @@ function enterRoom(kind){
   var f=S.floor;
   if(kind==="battle") startCombat("battle");
   else if(kind==="elite") startCombat("elite");
-  else if(kind==="boss") startCombat(f===14?"final":"boss");
+  else if(kind==="boss") startCombat(f===29?"final":"boss");
   else if(kind==="shop") showShop();
   else if(kind==="rest") showRest();
   else if(kind==="event") showEvent();
+  else if(kind==="treasure") showTreasure();
+  else if(kind==="library") showLibrary();
 }
 function advanceFloor(){
   S.floor++;
+  if(hasRelic("manto") && S.floor<TOTAL_FLOORS){ S.hp=Math.min(S.maxHp,S.hp+2); }
   if(S.floor>=TOTAL_FLOORS){ endGame(true); return; }
   showMap();
 }
@@ -502,10 +591,12 @@ function advanceFloor(){
 function startCombat(tier){
   var foes=[];
   if(tier==="battle"){
-    var n = S.floor>=6 && Math.random()<0.5 ? 2 : 1;
-    for(var i=0;i<n;i++) foes.push(makeFoe(pick(ENEMIES),1+Math.floor(S.floor/5)));
-  } else if(tier==="elite"){ foes.push(makeFoe(pick(ELITES),1+Math.floor(S.floor/6))); }
-  else if(tier==="boss"){ foes.push(makeFoe(BOSSES[S.floor===4?0:1],1)); }
+    var n = 1;
+    if(S.floor>=18 && Math.random()<0.3) n=3;
+    else if(S.floor>=7 && Math.random()<0.55) n=2;
+    for(var i=0;i<n;i++) foes.push(makeFoe(pick(ENEMIES),1+Math.floor(S.floor/4)));
+  } else if(tier==="elite"){ foes.push(makeFoe(pick(ELITES),1+Math.floor(S.floor/5))); if(S.floor>=20 && Math.random()<0.4) foes.push(makeFoe(pick(ENEMIES),2)); }
+  else if(tier==="boss"){ foes.push(makeFoe(BOSSES[S.floor===9?0:1],1)); }
   else { foes.push(makeFoe(BOSSES[2],1)); }
   C = { tier:tier, foes:foes, drawPile:shuffle(S.deck.slice()), hand:[], discard:[],
         energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false };
@@ -539,11 +630,12 @@ function moveLabel(f,m){
 function startTurn(first){
   C.turn++;
   C.energy=3; C.block=0;
+  if(C.turn===1 && hasRelic("firebolt")){ C.energy+=1; log("A Firebolt acelera sua magia: +1 de Energia neste turno.","sys"); }
   if(!first && C.playerWeak){ C.energy=2; C.playerWeak=false; log("A fraqueza pesa: apenas 2 de Energia neste turno.","sys"); }
   if(first && hasRelic("capa")){ C.block+=6; log("A Capa da Invisibilidade te cobre: +6 de Escudo.","sys"); }
   C.foes.forEach(function(f){ if(f.hp>0) chooseIntent(f); });
   var drawN = 5 + (S.house==="corv"?1:0);
-  if(C.turn>1) drawN = 5 + (S.house==="corv"?1:0);
+  if(C.turn===1 && hasRelic("coruja")){ drawN+=1; log("Sua coruja trouxe notícias: +1 carta no 1º turno.","sys"); }
   if(hasRelic("vira") && C.turn%3===0){ drawN+=1; log("O Vira-Tempo gira: +1 carta neste turno.","sys"); }
   drawCards(drawN);
   renderCombat();
@@ -577,7 +669,7 @@ function playCard(idx){
     targets.forEach(function(f){
       if(!f) return;
       var roll=rollDie(6);
-      var crit = C.lucky || roll===6;
+      var crit = C.lucky || roll===6 || (hasRelic("espada") && roll===5);
       var dmg = effVal(c,"dmg") + dmgBonus + roll;
       if(crit) dmg*=2;
       C.lucky=false;
@@ -637,7 +729,7 @@ function endTurn(){
       var dmg=Math.max(0, m[1]+f.str-(f.weak||0));
       log(f.name+" usa <b>"+m[0]+"</b>.","sys");
       hurtPlayer(dmg);
-      if(m[2]==="poison"){ C.playerPoison=(C.playerPoison||0)+m[3]; log("Você foi envenenado! ("+C.playerPoison+")","dmg"); }
+      if(m[2]==="poison"){ if(hasRelic("bezoar")){ log("O Bezoar neutraliza o veneno em você!","heal"); } else { C.playerPoison=(C.playerPoison||0)+m[3]; log("Você foi envenenado! ("+C.playerPoison+")","dmg"); } }
       if(m[2]==="weak"){ C.playerWeak=true; log("Você se sente fraco: no próximo turno você terá 1 de Energia a menos.","sys"); }
       if(S.hp<=0){ combatLose(); }
     }
@@ -779,6 +871,49 @@ function finishRoom(){
   advanceFloor();
 }
 
+/* ================= TESOURO & BIBLIOTECA ================= */
+function showTreasure(){
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="center" style="font-size:2.4rem">✦</div><h2 class="sec-title center">Cofre Lacrado</h2><p class="sec-sub center">Um cofre de Gringotes abandonado. Pode ter ouro, um artefato — ou uma armadilha dos duendes.</p>'+
+    '<div class="center"><span class="diebox" id="tr-die">d20</span></div>'+
+    '<div class="big-choices"><button class="big-choice" id="tr-open"><h3>🗝️ Abrir o cofre (d20)</h3><p>10 ou mais: o tesouro é seu. Menos que isso: a armadilha dispara.</p></button>'+
+    '<button class="big-choice" id="tr-safe"><h3>💰 Pegar só o que está fora</h3><p>Sem risco: 20 Galeões esquecidos ao lado do cofre.</p></button></div>'+
+    '<p class="sec-sub center" id="tr-result" style="margin-top:14px"></p>'+
+    '<div class="center"><button class="btn" id="btn-tr-next" style="display:none">Continuar descendo</button></div>';
+  show("scr-panel");
+  function done(msg, roll){
+    var die=document.getElementById("tr-die"); die.textContent=roll||"✦";
+    document.getElementById("tr-result").innerHTML=msg;
+    document.getElementById("tr-open").disabled=true; document.getElementById("tr-safe").disabled=true;
+    var nx=document.getElementById("btn-tr-next"); nx.style.display="inline-block";
+    nx.onclick=function(){ if(S.hp<=0){ endGame(false); return; } advanceFloor(); };
+    updateTop(); if(S.hp<=0) endGame(false);
+  }
+  document.getElementById("tr-safe").onclick=function(){ S.gold+=20; S.goldEarned+=20; done("Você pega os 20 Galeões e sai antes que algo acorde.","✦"); };
+  document.getElementById("tr-open").onclick=function(){
+    var die=document.getElementById("tr-die"); die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("tr-open").disabled=true; document.getElementById("tr-safe").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20);
+      if(r>=16){ gainRelic(); done("d20 = "+r+" — SUCESSO CRÍTICO! Ouro, glória e um artefato escondido no fundo falso do cofre. Veja seus artefatos no mapa.", r); }
+      else if(r>=10){ var g=50+rollDie(20)+S.floor*2; S.gold+=g; S.goldEarned+=g; done("d20 = "+r+" — o cofre se abre: +"+g+" Galeões!", r); }
+      else { hurtPlayer(9,true); done("d20 = "+r+" — CLIQUE. Uma lâmina espectral dispara: você perde 9 de vida.", r); }
+    }, 550);
+  };
+}
+function showLibrary(){
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<h2 class="sec-title">Biblioteca Perdida</h2><p class="sec-sub">Prateleiras até o teto, poeira de séculos. Você tem tempo de estudar uma coisa:</p>'+
+    '<div class="big-choices">'+
+    '<button class="big-choice" id="lib-new"><h3>📖 Aprender um feitiço novo</h3><p>Escolha 1 entre 3 feitiços de um grimório antigo.</p></button>'+
+    '<button class="big-choice" id="lib-up"><h3>✒️ Aprimorar um feitiço</h3><p>Deixe um feitiço do seu baralho mais forte para sempre.</p></button>'+
+    '</div>';
+  show("scr-panel");
+  document.getElementById("lib-new").onclick=function(){ gainCardChoice(false); };
+  document.getElementById("lib-up").onclick=function(){ showUpgrade(); };
+}
+
 /* ================= LOJA ================= */
 function showShop(){
   var body=document.getElementById("panel-body");
@@ -786,8 +921,8 @@ function showShop(){
   var potionKeys=Object.keys(POTIONS);
   var pk1=pick(potionKeys);
   var html='<h2 class="sec-title">Loja do Beco Diagonal</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid">';
-  cards.forEach(function(c,i){ var def=cardDef(c); var price=45+rnd(30); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+price+'">Comprar · <span class="price">'+price+' G</span></button></div>'; });
-  var pp=30+rnd(15);
+  cards.forEach(function(c,i){ var def=cardDef(c); var price=45+rnd(30); if(hasRelic("chave")) price=Math.floor(price*0.8); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+price+'">Comprar · <span class="price">'+price+' G</span></button></div>'; });
+  var pp=30+rnd(15); if(hasRelic("chave")) pp=Math.floor(pp*0.8);
   html+='<div class="shop-item"><h4>'+POTIONS[pk1].art+" "+POTIONS[pk1].name+'</h4><p>'+POTIONS[pk1].text+'</p><button class="btn small" data-shop-potion="'+pk1+'" data-price="'+pp+'">Comprar · <span class="price">'+pp+' G</span></button></div>';
   html+='<div class="shop-item"><h4>🗑️ Esquecer feitiço</h4><p>Remove 1 carta fraca do baralho (a primeira Expelliarmus/Protego).</p><button class="btn small" data-shop-remove="1" data-price="50">Remover · <span class="price">50 G</span></button></div>';
   html+='</div><div class="center" style="margin-top:16px"><button class="btn" id="btn-leave-shop">Seguir descendo</button></div>';
@@ -891,7 +1026,49 @@ function endGame(won){
   document.getElementById("topbar").style.display="none";
 }
 
+/* ================= CHAPÉU SELETOR ================= */
+var HOUSES_INFO = {
+  grif:{name:"Grifinória", art:"🦁", desc:"Coração valente aguenta mais porrada. Você começa com vida máxima maior.", tag:"+15 de vida máxima"},
+  sons:{name:"Sonserina", art:"🐍", desc:"Ambição vira dano. Seus feitiços de ataque acertam mais forte.", tag:"+2 de dano em ataques"},
+  corv:{name:"Corvinal", art:"🦅", desc:"Mente afiada, mão cheia. Você compra uma carta a mais em todo turno.", tag:"+1 carta por turno"},
+  lufa:{name:"Lufa-Lufa", art:"🦡", desc:"Lealdade que cura. Você recupera vida ao vencer cada combate e começa com uma poção.", tag:"Cura 4 ao vencer · +1 poção"}
+};
+var HAT_PHRASES = [
+  "“Hmm… difícil. Muito difícil…”",
+  "“Coragem escondida… esperteza também…”",
+  "“Onde será que eu te coloco, hein?”",
+  "“Tem talento, ah, se tem…”",
+  "“Lealdade… ambição… um pouco de tudo…”",
+  "“Já sei… ou será que não?”"
+];
+var hatPicked = null;
+function startSortingHat(){
+  hatPicked = pick(Object.keys(HOUSES_INFO));
+  show("scr-hat");
+  var phrase=document.getElementById("hat-phrase");
+  var reveal=document.getElementById("hat-reveal");
+  var btn=document.getElementById("btn-hat-start");
+  var big=document.getElementById("hat-big");
+  reveal.innerHTML=""; btn.style.display="none"; big.classList.add("hat-anim");
+  var i=0;
+  phrase.textContent=HAT_PHRASES[0];
+  var timer=setInterval(function(){
+    i++;
+    if(i<HAT_PHRASES.length){ phrase.textContent=HAT_PHRASES[i]; }
+    else {
+      clearInterval(timer);
+      big.classList.remove("hat-anim");
+      var h=HOUSES_INFO[hatPicked];
+      phrase.textContent="“Melhor ser…”";
+      reveal.innerHTML='<div style="font-size:2.6rem; margin-top:6px;">'+h.art+'</div><h2 class="sec-title" style="font-size:1.7rem;">'+h.name.toUpperCase()+'!</h2><p class="sec-sub" style="margin-top:8px;">'+h.desc+'</p><span class="chip good" style="font-size:.85rem; padding:5px 12px;">'+h.tag+'</span>';
+      btn.style.display="inline-block";
+      btn.onclick=function(){ newGame(hatPicked); };
+    }
+  }, 620);
+}
+
 /* ================= LIGAR BOTÕES ================= */
+document.getElementById("btn-hat").onclick=function(){ startSortingHat(); };
 document.querySelectorAll(".house").forEach(function(b){
   b.onclick=function(){ newGame(b.getAttribute("data-house")); };
 });
