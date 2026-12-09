@@ -5125,5 +5125,359 @@ showReward=function(gold){
 };
 updateLevelUI();
 </script>
+<style>
+  /* ===== EXPANSÃO 8: FIM DE ANO — INVERNO, NATAL E O REI DO INVERNO ===== */
+  .winter-panel{ background:linear-gradient(180deg,#12291c,#0c1a26 70%); border:2px solid #b89b5e; border-radius:16px; padding:18px; box-shadow:0 0 34px rgba(120,200,255,.14); }
+  .winter-panel .sec-title{ color:#ffe9ad; }
+  .winter-lights{ text-align:center; font-size:1.35rem; letter-spacing:.35em; margin-bottom:6px; animation:winterTwinkle 1.6s ease-in-out infinite; }
+  @keyframes winterTwinkle{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+  .enemy.winterboss{ border-color:#9fd8ff; box-shadow:0 0 26px rgba(140,200,255,.35); }
+  @media (prefers-reduced-motion: reduce){ .winter-lights{ animation:none; } }
+</style>
+<script>
+"use strict";
+/* ============================================================
+   EXPANSÃO 8: EVENTO DE FIM DE ANO
+   - 3 novos andares temáticos (salas): Sala das Luzes de Natal,
+     Oficina dos Elfos e Celeiro das Renas (+ o Trono de Gelo)
+   - Chefão natalino novo: o Rei do Inverno, com recompensas
+     temáticas (Cetro de Gelo Eterno + as 2 cartas novas)
+   - 4 criaturas novas de inverno + 1 elite novo (Krampus),
+     integrados às listas ENEMIES/ELITES — a vida e o dano deles
+     escalam com andar, nível/XP, modo Difícil e Novo Jogo+,
+     exatamente como os monstros antigos (via makeFoe/foeScale)
+   - 2 cartas novas: Nevasca Eterna (gelo, em área) e
+     Luzes de Natal (luz natalina: escudo + cura)
+   - Integrado às temporadas: na temporada de Natal as salas e
+     as criaturas de inverno aparecem MUITO mais; fora dela,
+     continuam como conteúdo raro da masmorra
+   ============================================================ */
+if(META.winterBossWins===undefined) META.winterBossWins=0;
+if(META.winterRoomsSeen===undefined) META.winterRoomsSeen=0;
+saveMeta();
+
+/* ---------- 2 CARTAS NOVAS DE INVERNO / FIM DE ANO ---------- */
+CARDS.nevasca={name:"Nevasca Eterna", type:"atk", cost:2, art:"🌨️", dmg:10, all:true, weakAll:2, text:"CARTA DE INVERNO: uma tempestade de neve mágica causa 10 de dano (+d6) em TODOS os inimigos e os deixa lentos de frio — causam 2 a menos no próximo ataque."};
+CARDS.luzesNatal={name:"Luzes de Natal", type:"def", cost:1, art:"🎄", block:7, heal:6, text:"CARTA DE NATAL: luzinhas encantadas de fim de ano envolvem você numa guirlanda de luz — ganha 7 de Escudo e cura 6 de vida."};
+if(CARD_POOL.indexOf("nevasca")<0) CARD_POOL.push("nevasca");
+if(CARD_POOL.indexOf("luzesNatal")<0) CARD_POOL.push("luzesNatal");
+if(typeof SPELL_COLORS!=="undefined"){ SPELL_COLORS.nevasca="#bfe3ff"; SPELL_COLORS.luzesNatal="#ffd34d"; }
+
+/* ---------- CRIATURAS NOVAS DE INVERNO (entram nas listas do jogo) ---------- */
+var WINTER_CREATURES=[
+  {name:"Boneco de Neve Amaldiçoado", art:"⛄", hp:32, moves:[["Bola de Neve Encantada",8],["Abraço Congelante",6,"weak",2],["Nariz de Cenoura",10]]},
+  {name:"Duende Travesso do Natal", art:"🧝", hp:24, moves:[["Sino Ensurdecedor",6,"weak",2],["Presente Explosivo",9],["Risada Élfica",5]]},
+  {name:"Rena Possuída", art:"🦌", hp:36, moves:[["Chifrada Brilhante",10],["Coice de Trenó",12],["Guizos Hipnóticos",7,"weak",3]]},
+  {name:"Espírito do Inverno", art:"❄️", hp:29, moves:[["Sopro Polar",9],["Toque Gélido",7,"poison",2],["Véu de Neve",0,"block",10]]}
+];
+WINTER_CREATURES.forEach(function(c){ if(!ENEMIES.some(function(e){ return e.name===c.name; })) ENEMIES.push(c); });
+var WINTER_ELITE={name:"Krampus, o Terror do Natal", art:"🐐", hp:72, moves:[["Chifrada Congelante",13,"weak",2],["Correntes de Carvão",12],["Saco de Castigos",16]]};
+if(!ELITES.some(function(e){ return e.name===WINTER_ELITE.name; })) ELITES.push(WINTER_ELITE);
+
+/* ---------- CHEFÃO NATALINO NOVO ---------- */
+var WINTER_BOSS={name:"Rei do Inverno", art:"👑", hp:150, moves:[["Lança de Gelo Eterno",15],["Nevasca Real",12,"weak",3],["Trono Congelado",0,"block",14],["Coração de Inverno",17,"poison",2]]};
+
+/* ---------- CONQUISTAS NOVAS ---------- */
+if(!ACHIEVEMENTS.some(function(a){ return a.id==="rei-inverno"; })){
+  ACHIEVEMENTS.push({id:"rei-inverno", tier:"rara", name:"O Inverno Derrotado", desc:"Derrote o Rei do Inverno, o chefão natalino que espera no Trono de Gelo."});
+  ACHIEVEMENTS.push({id:"krampus", tier:"comum", name:"Noite de Krampus", desc:"Derrote Krampus, o Terror do Natal, numa câmara de elite."});
+  ACHIEVEMENTS.push({id:"espirito-natal", tier:"comum", name:"Espírito Natalino", desc:"Visite as três salas de fim de ano numa descida: Luzes de Natal, Oficina dos Elfos e Celeiro das Renas."});
+}
+
+/* ---------- XP e recompensa do chefão de inverno ---------- */
+var _xpForTier8=xpForTier;
+xpForTier=function(tier, foes){ if(tier==="winterboss") return 140; return _xpForTier8(tier, foes); };
+var _bigTier8=bigTier;
+bigTier=function(){ return _bigTier8() || (typeof C!=="undefined" && C && C.tier==="winterboss"); };
+
+/* ---------- as salas de fim de ano entram nas portas da masmorra ---------- */
+function winterRoomDef(kind){
+  if(kind==="winterlights") return {kind:kind, icon:"🎄", title:"Sala das Luzes de Natal", desc:"Um andar inteiro enfeitado: milhares de luzinhas bruxas piscam no escuro da masmorra."};
+  if(kind==="winterworkshop") return {kind:kind, icon:"🧝", title:"Oficina dos Elfos", desc:"Martelinhos, sinos e brinquedos voadores: os elfos trabalham sem parar pro fim de ano."};
+  return {kind:kind, icon:"🦌", title:"Celeiro das Renas", desc:"Cheiro de feno e guizos tilintando. As renas do trenó descansam — e observam você."};
+}
+var WINTER_ROOM_KINDS=["winterlights","winterworkshop","winterstable"];
+var _genOptions8=genOptions;
+genOptions=function(f){
+  var opts=_genOptions8(f);
+  try{
+    if(opts.length===3 && f>=3 && floorKind(f)==="normal"){
+      var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
+      if(Math.random() < (natal? 0.55 : 0.18)){
+        opts[rnd(3)]=winterRoomDef(pick(WINTER_ROOM_KINDS));
+      }
+      if(f>=25 && Math.random() < (natal? 0.20 : 0.06)){
+        opts[rnd(3)]={kind:"winterbossroom", icon:"👑", title:"Trono do Rei do Inverno", desc:"Um frio que não é deste mundo guarda este andar. O chefão natalino espera no trono de gelo."};
+      }
+    }
+  }catch(e){}
+  return opts;
+};
+var _enterRoom8=enterRoom;
+enterRoom=function(kind){
+  if(kind==="winterlights"){ showWinterLights(true); return; }
+  if(kind==="winterworkshop"){ showWinterWorkshop(true); return; }
+  if(kind==="winterstable"){ showWinterStable(true); return; }
+  if(kind==="winterbossroom"){ startWinterBossCombat(false); return; }
+  _enterRoom8(kind);
+};
+function markWinterRoom(k){
+  try{
+    if(!S) return;
+    S.winterRooms=S.winterRooms||{};
+    if(!S.winterRooms[k]){ S.winterRooms[k]=true; META.winterRoomsSeen++; saveMeta(); }
+    if(S.winterRooms.lights && S.winterRooms.workshop && S.winterRooms.stable) unlock("espirito-natal");
+    saveGame();
+  }catch(e){}
+}
+function winterRoomDone(bodyId, fromDoor){
+  var nx=document.getElementById(bodyId);
+  if(nx){ nx.style.display="inline-block"; nx.onclick=function(){ if(S && S.hp<=0){ endGame(false); return; } leaveSpecialRoom(fromDoor); }; }
+  updateTop();
+  if(S && S.hp<=0) endGame(false);
+}
+
+/* ---------- SALA 1: SALA DAS LUZES DE NATAL ---------- */
+function showWinterLights(fromDoor){
+  markWinterRoom("lights");
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="winter-panel"><div class="winter-lights">✦ 🎄 ✦ ✨ ✦ 🎄 ✦</div><h2 class="sec-title center">Sala das Luzes de Natal</h2><p class="sec-sub center">Um andar inteiro da masmorra enfeitado para o fim de ano: milhares de luzinhas bruxas flutuam no ar, formando guirlandas, estrelas e um rastro dourado que some corredor adentro. No centro, uma árvore encantada pisca devagar, como se respirasse.</p>'+
+  '<div class="center"><span class="diebox" id="wl-die">d20</span></div>'+
+  '<div class="big-choices"><button class="big-choice" id="wl-a"><h3>✨ Seguir o rastro dourado (d20)</h3><p>As luzes mais brilhantes parecem chamar você. 11 ou mais: elas escondem um presente. Menos: luzinha bruxa também dá choque.</p></button>'+
+  '<button class="big-choice" id="wl-b"><h3>🎄 Descansar sob a árvore encantada</h3><p>Sem risco: o calor das luzes cura 14 de vida e o espírito natalino vale +10 pontos pra sua casa.</p></button></div>'+
+  '<p class="sec-sub center" id="wl-result" style="margin-top:14px"></p>'+
+  '<div class="center"><button class="btn" id="wl-next" style="display:none">Continuar descendo</button></div></div>';
+  show("scr-panel");
+  tone(880,0.3,"sine",0.06,0); tone(1174,0.35,"sine",0.05,0.12);
+  function done(msg, roll){
+    var die=document.getElementById("wl-die"); if(die) die.textContent=roll||"✦";
+    document.getElementById("wl-result").innerHTML=msg;
+    document.getElementById("wl-a").disabled=true; document.getElementById("wl-b").disabled=true;
+    winterRoomDone("wl-next", fromDoor);
+  }
+  document.getElementById("wl-b").onclick=function(){
+    healPlayer(14); S.housePoints+=10;
+    done("Você senta sob a árvore, fecha os olhos e deixa o calor das luzinhas trabalhar: <b>cura 14 de vida</b> e <b>+10 pontos</b> pra sua casa. Quando abre os olhos, uma luzinha pousa no seu ombro e apaga, feliz.","🎄");
+  };
+  document.getElementById("wl-a").onclick=function(){
+    var die=document.getElementById("wl-die"); die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("wl-a").disabled=true; document.getElementById("wl-b").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20);
+      if(r>=11){
+        S.deck.push(mkCard("luzesNatal")); var g=40+rollDie(20); S.gold+=g; S.goldEarned+=g;
+        done("d20 = "+r+" — o rastro dourado te leva a um embrulho esquecido atrás da árvore: a carta <b>Luzes de Natal</b> entrou no seu baralho e havia <b>+"+g+" Galeões</b> na caixinha!", r);
+      } else {
+        hurtPlayer(7,true);
+        done("d20 = "+r+" — ZÁS! As luzinhas se enrolam em você e descarregam magia estática de uma vez: você perde 7 de vida, com o cabelo todo pra cima.", r);
+      }
+    }, 550);
+  };
+}
+
+/* ---------- SALA 2: OFICINA DOS ELFOS ---------- */
+function showWinterWorkshop(fromDoor){
+  markWinterRoom("workshop");
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="winter-panel"><div class="center" style="font-size:2.6rem">🧝</div><h2 class="sec-title center">Oficina dos Elfos</h2><p class="sec-sub center">Escondida num andar da masmorra, a oficina ferve: elfos domésticos aposentados de Hogwarts martelam brinquedos, enrolam fitas e discutem em vozes fininhas. O chefe deles aponta pra você: “Mãos extras! A lista de presentes não espera!”</p>'+
+  '<div class="center"><span class="diebox" id="ww-die">d20</span></div>'+
+  '<div class="big-choices"><button class="big-choice" id="ww-a"><h3>🔨 Ajudar na bancada (d20)</h3><p>11 ou mais: trabalho bem feito, recompensa de mestre artesão. Menos: brinquedo bruxo defeituoso explode na sua cara.</p></button>'+
+  '<button class="big-choice" id="ww-b"><h3>🎁 Pedir um presente embrulhado</h3><p>Sem risco: os elfos te entregam um presente fechado e uma gorjeta em Galeões pela visita.</p></button></div>'+
+  '<p class="sec-sub center" id="ww-result" style="margin-top:14px"></p>'+
+  '<div class="center"><button class="btn" id="ww-next" style="display:none">Continuar descendo</button></div></div>';
+  show("scr-panel");
+  tone(660,0.25,"triangle",0.07,0); tone(880,0.3,"triangle",0.06,0.12);
+  function done(msg, roll){
+    var die=document.getElementById("ww-die"); if(die) die.textContent=roll||"✦";
+    document.getElementById("ww-result").innerHTML=msg;
+    document.getElementById("ww-a").disabled=true; document.getElementById("ww-b").disabled=true;
+    winterRoomDone("ww-next", fromDoor);
+  }
+  document.getElementById("ww-b").onclick=function(){
+    S.deck.push(mkCard("neveEterna")); S.gold+=25; S.goldEarned+=25;
+    done("Os elfos embrulham rapidinho e te entregam o pacote com um laço perfeito: dentro, a carta <b>Presente de Natal</b> — e <b>+25 Galeões</b> de gorjeta na sua mão. “Volte no ano que vem!”","🎁");
+  };
+  document.getElementById("ww-a").onclick=function(){
+    var die=document.getElementById("ww-die"); die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("ww-a").disabled=true; document.getElementById("ww-b").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20);
+      if(r>=11){
+        S.deck.push(mkCard("nevasca")); addPotion("vida");
+        done("d20 = "+r+" — suas mãos voam: trenós, bonecos que andam, um pomo que canta. O chefe elfo assente, impressionado: a carta <b>Nevasca Eterna</b> e um <b>Elixir de Vida</b> são seus, “pagamento de mestre”.", r);
+      } else {
+        hurtPlayer(8,true);
+        done("d20 = "+r+" — BOOM. Um trem de brinquedo encantado descarrila direto em você: perde 8 de vida. Os elfos fingem que não viram nada e varrem os cacos pra debaixo do tapete.", r);
+      }
+    }, 550);
+  };
+}
+
+/* ---------- SALA 3: CELEIRO DAS RENAS ---------- */
+function showWinterStable(fromDoor){
+  markWinterRoom("stable");
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="winter-panel"><div class="center" style="font-size:2.6rem">🦌</div><h2 class="sec-title center">Celeiro das Renas</h2><p class="sec-sub center">Um celeiro quente e cheiroso a feno no meio da masmorra gelada. Nove renas de trenó descansam nas baias, os guizos tilintando a cada respiração. A maior delas — nariz brilhando em vermelho — te encara como quem propõe um negócio.</p>'+
+  '<div class="center"><span class="diebox" id="ws-die">d20</span></div>'+
+  '<div class="big-choices"><button class="big-choice" id="ws-a"><h3>🥕 Alimentar as renas</h3><p>Sem risco: cenouras mágicas em troca de calor, descanso e uma poção que elas guardavam no feno.</p></button>'+
+  '<button class="big-choice" id="ws-b"><h3>🛷 Passeio de trenó (d20)</h3><p>10 ou mais: um voo rasante sobre a masmorra rende Galeões caídos dos telhados. Menos: o trenó bate numa chaminé.</p></button></div>'+
+  '<p class="sec-sub center" id="ws-result" style="margin-top:14px"></p>'+
+  '<div class="center"><button class="btn" id="ws-next" style="display:none">Continuar descendo</button></div></div>';
+  show("scr-panel");
+  tone(740,0.25,"sine",0.06,0); tone(988,0.3,"sine",0.05,0.14);
+  function done(msg, roll){
+    var die=document.getElementById("ws-die"); if(die) die.textContent=roll||"✦";
+    document.getElementById("ws-result").innerHTML=msg;
+    document.getElementById("ws-a").disabled=true; document.getElementById("ws-b").disabled=true;
+    winterRoomDone("ws-next", fromDoor);
+  }
+  document.getElementById("ws-a").onclick=function(){
+    healPlayer(12); addPotion("cura"); S.housePoints+=10;
+    done("As renas comem da sua mão, uma a uma, e o celeiro inteiro parece suspirar de calor: você <b>cura 12 de vida</b>, acha uma <b>Poção de Cura</b> escondida no feno e ganha <b>+10 pontos</b> pra sua casa pela bondade.","🥕");
+  };
+  document.getElementById("ws-b").onclick=function(){
+    var die=document.getElementById("ws-die"); die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("ws-a").disabled=true; document.getElementById("ws-b").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20);
+      if(r>=10){
+        var g=70+rollDie(20); S.gold+=g; S.goldEarned+=g;
+        done("d20 = "+r+" — o trenó decola, raspa os telhados da masmorra e sacode <b>+"+g+" Galeões</b> esquecidos nas calhas direto pro seu bolso. A rena do nariz vermelho pisca pra você.", r);
+      } else {
+        hurtPlayer(9,true);
+        done("d20 = "+r+" — CRASH. O trenó bate numa chaminé, gira três vezes e te devolve ao celeiro de cabeça pra baixo: perde 9 de vida. As renas fingem que estavam dormindo.", r);
+      }
+    }, 550);
+  };
+}
+
+/* ---------- O CHEFÃO: REI DO INVERNO ---------- */
+function startWinterBossCombat(fromHub){
+  if(!S || S.finished){ toast("👑 O Rei do Inverno espera dentro da masmorra — comece uma descida para enfrentá-lo!"); return; }
+  S.winterBossFree=!!fromHub;
+  C={ tier:"winterboss", foes:[makeFoe(WINTER_BOSS,1)], drawPile:shuffle(S.deck.slice()), hand:[], discard:[],
+      energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false, tookDamage:false,
+      counterReflect:false, counterDark:false };
+  if(S.bonusDmg) C.strBonus+=S.bonusDmg;
+  if(hasAlly("luna")){ C.foes.forEach(function(f){ f.weak=2; }); }
+  show("scr-combat");
+  document.getElementById("log").innerHTML="";
+  log("👑 O <b>Rei do Inverno</b> se levanta do Trono de Gelo, coroa de estalactites e um manto de neve que nunca derrete. “O fim de ano é MEU, bruxinho. Cada luzinha que você acendeu nesta masmorra… eu apago.” O frio morde como um bicho: vença-o e leve o <b>Cetro de Gelo Eterno</b> e as cartas <b>Nevasca Eterna</b> e <b>Luzes de Natal</b>!","sys");
+  tone(110,0.9,"sawtooth",0.07,0,55); tone(880,0.4,"sine",0.05,0.3);
+  startTurn(true);
+  try{ var ez=document.querySelector(".enemy-zone .enemy"); if(ez) ez.classList.add("winterboss"); }catch(e){}
+}
+var _finishRoom8=finishRoom;
+finishRoom=function(){
+  try{
+    if(C && C.tier==="winterboss" && S && S.winterBossFree){
+      S.winterBossFree=false; saveGame(); showMap(); return;
+    }
+  }catch(e){}
+  _finishRoom8();
+};
+var _combatWin8=combatWin;
+combatWin=function(){
+  var tier=(typeof C!=="undefined" && C)? C.tier:null;
+  var foeNames=(typeof C!=="undefined" && C)? C.foes.map(function(f){ return f.name; }) : [];
+  _combatWin8();
+  try{
+    if(foeNames.indexOf(WINTER_ELITE.name)>=0) unlock("krampus");
+    if(tier==="winterboss" && S && !S.winterBossWon){
+      S.winterBossWon=true; META.winterBossWins++; saveMeta();
+      unlock("rei-inverno");
+      if(!hasRelic("cetro-gelo")) S.relics.push({id:"cetro-gelo", name:"Cetro de Gelo Eterno", text:"Troféu do Rei do Inverno: no início de cada combate, o ar congela ao seu redor e todos os inimigos causam 2 a menos no primeiro ataque."});
+      S.deck.push(mkCard("nevasca")); S.deck.push(mkCard("luzesNatal"));
+      toast("👑 <b>O REI DO INVERNO CAIU!</b> Recompensas de fim de ano: <b>Cetro de Gelo Eterno</b> + as cartas <b>Nevasca Eterna</b> e <b>Luzes de Natal</b> no seu baralho!");
+      saveGame();
+    }
+  }catch(e){}
+};
+
+/* ---------- Cetro de Gelo + invasão natalina nos combates comuns ---------- */
+var _startCombat8=startCombat;
+startCombat=function(tier){
+  _startCombat8(tier);
+  try{
+    if(!C || C.over || !S) return;
+    var touched=false;
+    if(hasRelic("cetro-gelo")){
+      C.foes.forEach(function(f){ if(f.hp>0) f.weak=Math.max(f.weak||0,2); });
+      log("❄️ O <b>Cetro de Gelo Eterno</b> congela o ar: os inimigos causam 2 a menos no primeiro ataque.","sys");
+      touched=true;
+    }
+    if(currentSeason()==="natal" && tier==="battle" && Math.random()<0.4){
+      var wf=makeFoe(pick(WINTER_CREATURES), 1+Math.floor(S.floor/4));
+      C.foes.push(wf); chooseIntent(wf);
+      log("🎄 <b>Fim de ano na masmorra!</b> "+wf.art+" <b>"+wf.name+"</b> surge entre guirlandas e neve mágica — a temporada de Natal assombra esta sala!","sys");
+      touched=true;
+    }
+    if(touched) renderCombat();
+  }catch(e){}
+};
+
+/* ---------- as cartas novas aparecem mais nas recompensas de Natal ---------- */
+var _rewardChoices8=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices8(rareBoost);
+  try{
+    var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
+    if(natal && Math.random()<0.45) out[0]=mkCard(Math.random()<0.5? "nevasca" : "luzesNatal");
+    else if(Math.random()<0.12) out[0]=mkCard(Math.random()<0.5? "nevasca" : "luzesNatal");
+  }catch(e){}
+  return out;
+};
+
+/* ---------- PAINEL DO EVENTO + botões no hub da tela inicial ---------- */
+function showWinterEvent(from){
+  openHub(from);
+  var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
+  var inRun=!!(S && !S.finished);
+  var html='<h2 class="sec-title">🎄 Evento de Fim de Ano</h2><p class="sec-sub">A expansão de inverno chegou à masmorra — e fica o ano inteiro como conteúdo raro. '+(natal? "<b>A temporada de Natal está ATIVA:</b> as salas e criaturas de inverno aparecem muito mais, e as cartas novas pintam nas recompensas toda hora!" : "Fora da temporada de Natal, as salas de inverno aparecem de vez em quando nas portas; em dezembro (ou ligando a temporada 🎄 Natal no painel de temporadas) elas tomam conta da masmorra.")+'</p>'+
+  '<div class="divider">os três novos andares temáticos</div>'+
+  '<div class="shop-grid">'+
+  '<div class="shop-item"><h4>🎄 Sala das Luzes de Natal</h4><p>Siga o rastro dourado das luzinhas (d20) atrás da carta Luzes de Natal e Galeões — ou descanse sob a árvore encantada e cure 14 de vida.</p>'+(inRun? '<button class="btn small" id="wv-lights">Visitar a sala</button>' : '<span class="chip">Aparece nas portas da masmorra</span>')+'</div>'+
+  '<div class="shop-item"><h4>🧝 Oficina dos Elfos</h4><p>Ajude na bancada (d20) e ganhe a carta Nevasca Eterna e um Elixir de Vida — ou peça um presente embrulhado sem risco.</p>'+(inRun? '<button class="btn small" id="wv-workshop">Visitar a oficina</button>' : '<span class="chip">Aparece nas portas da masmorra</span>')+'</div>'+
+  '<div class="shop-item"><h4>🦌 Celeiro das Renas</h4><p>Alimente as renas (cura, poção e pontos) ou voe de trenó (d20) atrás de Galeões nos telhados.</p>'+(inRun? '<button class="btn small" id="wv-stable">Visitar o celeiro</button>' : '<span class="chip">Aparece nas portas da masmorra</span>')+'</div>'+
+  '</div>'+
+  '<div class="divider">criaturas novas de inverno</div>'+
+  '<p class="sec-sub">⛄ <b>Boneco de Neve Amaldiçoado</b> (32 de vida) · 🧝 <b>Duende Travesso do Natal</b> (24) · 🦌 <b>Rena Possuída</b> (36) · ❄️ <b>Espírito do Inverno</b> (29) — já espreitam nos duelos comuns, com vida e dano escalando com o andar e o seu nível, como todos os monstros. E nas câmaras de elite ronda 🐐 <b>Krampus, o Terror do Natal</b> (72 de vida), o elite novo da expansão.</p>'+
+  '<div class="divider">o chefão natalino</div>'+
+  '<div class="shop-item" style="border-color:#9fd8ff"><h4>👑 Rei do Inverno — 150 de vida</h4><p>Lança de Gelo Eterno, Nevasca Real e um coração que congela tudo. Ele guarda o <b>Trono de Gelo</b> (porta rara a partir do andar 26, bem mais comum no Natal). Recompensas da vitória: <b>Cetro de Gelo Eterno</b>, as cartas <b>Nevasca Eterna</b> 🌨️ e <b>Luzes de Natal</b> 🎄, 140 XP e o ouro de chefão. Vitórias suas contra ele: <b>'+META.winterBossWins+'</b>.</p>'+(inRun? '<button class="btn small danger" id="wv-boss">Enfrentar o Rei do Inverno agora 👑</button>' : '<span class="chip">Comece uma descida para enfrentá-lo</span>')+'</div>'+
+  '<div class="divider">as duas cartas novas</div>'+
+  '<p class="sec-sub">🌨️ <b>Nevasca Eterna</b> — ataque, custo 2: 10 de dano (+d6) em TODOS os inimigos e eles causam 2 a menos no próximo ataque.<br>🎄 <b>Luzes de Natal</b> — defesa, custo 1: 7 de Escudo e cura 6 de vida.<br>As duas entram no monte de recompensas, na loja, no monte de montar baralho e nas trocas — e na temporada de Natal aparecem bem mais.</p>'+
+  hubBackBtn();
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  if(inRun){
+    document.getElementById("wv-lights").onclick=function(){ showWinterLights(false); };
+    document.getElementById("wv-workshop").onclick=function(){ showWinterWorkshop(false); };
+    document.getElementById("wv-stable").onclick=function(){ showWinterStable(false); };
+    document.getElementById("wv-boss").onclick=function(){ startWinterBossCombat(true); };
+  }
+}
+var _refreshHub8=refreshHub;
+refreshHub=function(){
+  _refreshHub8();
+  try{
+    var grid=document.querySelector("#hub-start .hub-grid");
+    if(grid){
+      var b=document.getElementById("hub-winter");
+      if(!b){ b=document.createElement("button"); b.className="btn ghost"; b.id="hub-winter"; b.textContent="🎄 Evento de Fim de Ano"; grid.appendChild(b); }
+      b.onclick=function(){ showWinterEvent("scr-start"); };
+    }
+    var host=document.getElementById("hub-start");
+    if(host && !document.getElementById("hub-hint8")){
+      var p=document.createElement("p");
+      p.id="hub-hint8"; p.className="sec-sub center"; p.style.marginTop="10px";
+      p.innerHTML="🎄 <b>Expansão de fim de ano:</b> 3 salas novas (Luzes de Natal, Oficina dos Elfos, Celeiro das Renas), o chefão <b>Rei do Inverno</b>, 4 criaturas de inverno + o elite <b>Krampus</b> e as cartas <b>Nevasca Eterna</b> 🌨️ e <b>Luzes de Natal</b> 🎄 — tudo aparece muito mais na temporada de Natal!";
+      host.appendChild(p);
+    }
+  }catch(e){}
+};
+refreshHub();
+</script>
   </body>
 </html>
