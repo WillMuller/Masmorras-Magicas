@@ -4130,5 +4130,585 @@ refreshHub=function(){
 applySeasonVisual();
 refreshHub();
 </script>
+<style>
+  /* ===== EXPANSÃO 6: corujas, Ojesed, poções, Beco do Tranco, torneio ===== */
+  .owl-banner{ background:linear-gradient(180deg,#3a2c14,#241a0c); border:2px solid #b89b5e; border-radius:16px; padding:16px; text-align:center; }
+  .owl-letter{ background:linear-gradient(180deg,#ecdcb2,#dcc48f); color:#3a2a12; border-radius:8px; padding:16px; text-align:left; box-shadow:inset 0 0 40px rgba(146,110,52,.35); font-family:Georgia,serif; line-height:1.6; }
+  .owl-letter h3{ color:#4a3312; margin-bottom:6px; }
+  .mirror-frame{ border:10px solid #8a6d2f; border-radius:12px; background:linear-gradient(180deg,#1a2440,#0d1424 60%,#1a2440); box-shadow:0 0 44px rgba(140,180,255,.28), inset 0 0 60px rgba(120,160,255,.18); padding:22px 16px; text-align:center; animation:mirrorGlow 3s ease-in-out infinite; }
+  @keyframes mirrorGlow{ 0%,100%{ box-shadow:0 0 26px rgba(140,180,255,.20), inset 0 0 50px rgba(120,160,255,.14);} 50%{ box-shadow:0 0 52px rgba(140,180,255,.40), inset 0 0 70px rgba(120,160,255,.24);} }
+  .mirror-frame .vision-art{ font-size:3.4rem; display:block; margin-bottom:8px; }
+  .kt-panel{ background:linear-gradient(180deg,#0a0a12,#05050a); border:2px solid #4a1030; border-radius:16px; padding:18px; }
+  .kt-panel .sec-title{ color:#e08bb0; }
+  .seq-row{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:12px 0; }
+  .seq-chip{ background:var(--panel2); border:2px solid var(--line); border-radius:12px; padding:9px 12px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.9rem; text-align:center; min-width:86px; }
+  .seq-chip.done{ border-color:var(--green); background:#14301f; }
+  .seq-chip.next{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+  .ing-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  @media (max-width:520px){ .ing-grid{ grid-template-columns:1fr 1fr; } }
+  .timerbar{ height:12px; background:#0a0716; border-radius:99px; overflow:hidden; margin-top:10px; border:1px solid var(--line); }
+  .timerbar > div{ height:100%; background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); transition:width .25s linear; }
+  .bracket{ display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px; }
+  .bracket-round{ background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .bracket-round h4{ margin:0 0 8px; font-size:.95rem; color:var(--gold2); }
+  .bracket-match{ display:flex; justify-content:space-between; gap:8px; padding:7px 10px; border-radius:8px; background:var(--panel); margin-top:6px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.88rem; }
+  .bracket-match .win{ color:var(--gold2); font-weight:bold; }
+  .bracket-match .lose{ color:var(--muted); text-decoration:line-through; }
+  .bracket-match.me{ border:1px solid var(--gold); }
+  @media (prefers-reduced-motion: reduce){ .mirror-frame{ animation:none; } }
+</style>
+<script>
+"use strict";
+/* ============================================================
+   EXPANSÃO 6: Corujas Mensageiras, Espelho de Ojesed, Aula de
+   Poções com Snape, Beco do Tranco e Torneio de Duelos
+   ============================================================ */
+CARDS.dueloFinal={name:"Duelo do Campeão", type:"atk", cost:2, art:"🏆", dmg:17, weak:3, text:"CARTA LENDÁRIA DO TORNEIO DE DUELOS: causa 17 de dano (+d6) e o inimigo causa 3 a menos no próximo ataque.", rare:true};
+if(typeof LEGENDARY_KEYS!=="undefined" && LEGENDARY_KEYS.indexOf("dueloFinal")<0) LEGENDARY_KEYS.push("dueloFinal");
+POTIONS.essenciaSnape={name:"Essência de Snape", art:"🖤", text:"Poção rara da aula: cura 20 de vida e +3 de dano neste combate", use:function(){ healPlayer(20); if(typeof C!=="undefined" && C){ C.strBonus+=3; log("A Essência de Snape ferve nas suas veias: +3 de dano neste combate.","heal"); } }};
+if(META.owlDone===undefined) META.owlDone=0;
+if(META.tournWins===undefined) META.tournWins=0;
+if(META.potionClassWins===undefined) META.potionClassWins=0;
+if(META.mirrorVisits===undefined) META.mirrorVisits=0;
+if(META.ktCaught===undefined) META.ktCaught=0;
+saveMeta();
+
+/* ---------- salas novas nas portas da masmorra ---------- */
+var _genOptions6=genOptions;
+genOptions=function(f){
+  var opts=_genOptions6(f);
+  try{
+    if(opts.length===3 && f>=2){
+      var r=Math.random(), ix=rnd(3);
+      if(r<0.08) opts[ix]={kind:"mirror", icon:"🪞", title:"Espelho de Ojesed", desc:"Uma sala rara e silenciosa: o espelho mostra o seu maior desejo."};
+      else if(r<0.16) opts[ix]={kind:"potionsclass", icon:"🧪", title:"Aula de Poções", desc:"Snape, um caldeirão e uma receita pra decorar sob pressão."};
+      else if(r<0.24 && f>=7) opts[ix]={kind:"knockturn", icon:"🌑", title:"Beco do Tranco", desc:"Itens proibidos, bem mais baratos — se os Aurores não te pegarem."};
+      else if(r<0.30 && f>=10) opts[ix]={kind:"dueltourn", icon:"🏆", title:"Torneio de Duelos", desc:"O campeonato da escola: 8 bruxos, mata-mata até a final."};
+    }
+  }catch(e){}
+  return opts;
+};
+var _enterRoom6=enterRoom;
+enterRoom=function(kind){
+  if(kind==="mirror"){ showMirrorRoom(true); return; }
+  if(kind==="potionsclass"){ showPotionsClass(true); return; }
+  if(kind==="knockturn"){ showKnockturn(true); return; }
+  if(kind==="dueltourn"){ showDuelTournament(true); return; }
+  _enterRoom6(kind);
+};
+function leaveSpecialRoom(fromDoor){
+  if(fromDoor){ advanceFloor(); }
+  else if(S && !S.finished){ showMap(); }
+  else { show("scr-start"); }
+}
+
+/* ============================================================
+   1) CORUJAS MENSAGEIRAS — carta misteriosa: missão ou presente
+   ============================================================ */
+var OWL_MISSIONS=[
+  {type:"kills", need:3, text:"Derrote 3 criaturas da masmorra", rewardGold:90},
+  {type:"combats", need:2, text:"Vença 2 combates", rewardGold:110},
+  {type:"kills", need:5, text:"Derrote 5 criaturas da masmorra", rewardGold:160},
+  {type:"combats", need:3, text:"Vença 3 combates", rewardGold:180}
+];
+function owlNewLetter(){
+  if(Math.random()<0.5){
+    var gifts=[
+      {label:"50 Galeões num saquinho de couro", run:function(){ S.gold+=50; S.goldEarned+=50; return "+50 Galeões no seu bolso!"; }},
+      {label:"uma Felix Felicis enrolada num pergaminho", run:function(){ addPotion("felix"); return "A poção Felix Felicis entrou no seu bolso!"; }},
+      {label:"um ingrediente raro para a bancada", run:function(){ var k=pick(Object.keys(INGREDIENTS)); S.ingredients=S.ingredients||{}; S.ingredients[k]=(S.ingredients[k]||0)+2; return "Você ganhou 2× "+INGREDIENTS[k].art+" "+INGREDIENTS[k].name+"!"; }},
+      {label:"um feitiço enrolado com uma fita preta", run:function(){ var k=pick(CARD_POOL); S.deck.push(mkCard(k)); return "A carta "+CARDS[k].name+" entrou no seu baralho!"; }}
+    ];
+    var g=pick(gifts);
+    return {kind:"gift", gift:g, sender:pick(["um remetente sem nome","H.","um amigo que não assina","a coruja mais velha de Hogwarts"])};
+  }
+  var m=pick(OWL_MISSIONS);
+  return {kind:"mission", mission:{type:m.type, need:m.need, prog:0, text:m.text, rewardGold:m.rewardGold}, sender:pick(["um remetente sem nome","H.","um amigo que não assina","a coruja mais velha de Hogwarts"])};
+}
+function showOwlLetter(){
+  if(!S || S.finished || !S.owlLetter) return;
+  var L=S.owlLetter;
+  var body=document.getElementById("panel-body");
+  var inner='<div class="owl-banner"><div style="font-size:2.8rem">🦉</div><h2 class="sec-title">Uma coruja pousou na sua frente!</h2><p class="sec-sub" style="margin-bottom:12px">Ela larga uma carta no seu colo, pia uma vez e some pelo corredor. Sem remetente claro — só uma letra rabiscada: <b>'+L.sender+'</b>.</p>'+
+  '<div class="owl-letter"><h3>✉️ A carta misteriosa</h3>';
+  if(L.kind==="gift"){
+    inner+='<p>“Você vai precisar disto antes do que imagina. Não pergunte como eu sei.”</p><p>Amarrado à carta, vinha <b>'+L.gift.label+'</b>.</p></div>'+
+    '<div class="center" style="margin-top:14px"><button class="btn" id="owl-claim" style="font-size:1.02rem">Aceitar o presente</button></div>';
+  } else {
+    inner+='<p>“Tenho um trabalho pra você, bruxo: <b>'+L.mission.text.toLowerCase()+'</b>. Faça isso e '+L.mission.rewardGold+' Galeões aparecem no seu cofre. Sem perguntas.”</p></div>'+
+    '<div class="center" style="margin-top:14px"><button class="btn" id="owl-accept" style="font-size:1.02rem">Aceitar a missão 🦉</button> <button class="btn ghost" id="owl-refuse">Rasgar a carta</button></div>';
+  }
+  inner+='</div>';
+  body.innerHTML=inner; show("scr-panel");
+  tone(740,0.25,"sine",0.08,0); tone(988,0.3,"sine",0.07,0.15);
+  if(L.kind==="gift"){
+    document.getElementById("owl-claim").onclick=function(){
+      var msg=L.gift.run(); S.owlLetter=null; updateTop(); saveGame();
+      toast("🦉 Presente da coruja: "+msg);
+      showMap();
+    };
+  } else {
+    document.getElementById("owl-accept").onclick=function(){
+      S.owlMission=L.mission; S.owlLetter=null; saveGame();
+      toast("🦉 Missão da coruja aceita: <b>"+S.owlMission.text+"</b> — recompensa de "+S.owlMission.rewardGold+" Galeões!");
+      showMap();
+    };
+    document.getElementById("owl-refuse").onclick=function(){
+      S.owlLetter=null; saveGame();
+      toast("A coruja te olha com profundo julgamento… e voa embora.");
+      showMap();
+    };
+  }
+}
+function owlMissionProgress(type, n){
+  if(!S || !S.owlMission || S.finished) return;
+  var m=S.owlMission;
+  if(m.type!==type) return;
+  m.prog=Math.min(m.need, m.prog+n);
+  if(m.prog>=m.need){
+    S.owlMission=null; META.owlDone++; saveMeta();
+    grantRewardGold(m.rewardGold);
+    toast("🦉 <b>Missão da coruja cumprida!</b> "+m.rewardGold+" Galeões apareceram no seu bolso, como prometido.");
+    jingle(true); saveGame();
+  } else {
+    toast("🦉 Missão da coruja: "+m.text+" — "+m.prog+" de "+m.need+".");
+    saveGame();
+  }
+}
+var _combatWin6=combatWin;
+combatWin=function(){
+  var foes=(typeof C!=="undefined" && C)? C.foes.length:0;
+  _combatWin6();
+  try{ owlMissionProgress("kills", foes); owlMissionProgress("combats", 1); }catch(e){}
+};
+var _showMap6=showMap;
+showMap=function(){
+  _showMap6();
+  try{
+    if(!S || S.finished) return;
+    var ms=document.getElementById("map-status");
+    if(ms && S.owlMission && !document.getElementById("owl-mission-line")){
+      var d=document.createElement("div"); d.id="owl-mission-line";
+      d.innerHTML="🦉 <span><b>Missão da coruja:</b> "+S.owlMission.text+" — "+S.owlMission.prog+" de "+S.owlMission.need+" · recompensa: <b>"+S.owlMission.rewardGold+" Galeões</b></span>";
+      ms.appendChild(d);
+    }
+    if(S.owlLetter && S.owlLetterFloor!==S.floor){
+      S.owlLetterFloor=S.floor;
+      setTimeout(function(){ if(S && !S.finished && S.owlLetter) showOwlLetter(); }, 650);
+      return;
+    }
+    if(!S.owlLetter && S.floor>=1 && S.owlCheckedFloor!==S.floor){
+      S.owlCheckedFloor=S.floor;
+      if(Math.random()<0.17){
+        S.owlLetter=owlNewLetter(); saveGame();
+        setTimeout(function(){ if(S && !S.finished && S.owlLetter) showOwlLetter(); }, 650);
+      }
+    }
+  }catch(e){}
+};
+var _newGame6=newGame;
+newGame=function(house, opts){
+  _newGame6(house, opts);
+  try{ if(S){ S.owlLetter=null; S.owlMission=null; S.owlCheckedFloor=-1; S.owlLetterFloor=-1; if(META.pendingPotions && META.pendingPotions.length){ META.pendingPotions.forEach(function(pk){ if(POTIONS[pk]) S.potions.push(pk); }); toast("🧪 Poções guardadas entraram no seu bolso!"); META.pendingPotions=[]; saveMeta(); } saveGame(); } }catch(e){}
+};
+
+/* ============================================================
+   2) ESPELHO DE OJESED — o maior desejo, um bônus diferente
+   ============================================================ */
+var MIRROR_VISIONS=[
+  {art:"🏆", title:"Você levantando a Taça das Casas", text:"Sua casa inteira grita o seu nome no Salão Principal. O desejo esquenta o peito — e vira pontos de verdade.", bonus:"+25 pontos pra sua casa", run:function(){ S.housePoints+=25; return "+25 pontos na Copa das Casas!"; }},
+  {art:"🪙", title:"Você nadando em Galeões", text:"Cofres e cofres de ouro de Gringotes, todos com o seu nome. Ao acordar do transe, suas mãos pesam…", bonus:"+120 Galeões", run:function(){ S.gold+=120; S.goldEarned+=120; return "+120 Galeões no seu bolso!"; }},
+  {art:"❤️", title:"Sua família, orgulhosa e segura", text:"Todos que você ama, sorrindo, sem perigo nenhum no mundo. A imagem te devolve as forças.", bonus:"Cura 25 de vida", run:function(){ var r=Math.min(25,S.maxHp-S.hp); S.hp+=r; return "Você curou "+r+" de vida!"; }},
+  {art:"🌟", title:"Você, o bruxo mais famoso do mundo", text:"Retratos seus em todos os corredores. No bolso do seu eu do espelho, um feitiço brilha dourado…", bonus:"Uma carta rara DOURADA", run:function(){ var n=grantRewardCard(); return "A carta rara dourada "+n+" entrou no seu baralho!"; }},
+  {art:"💪", title:"Você, invencível", text:"Um você maior, sem um arranhão, rindo no meio da batalha. A sensação fica no corpo.", bonus:"+10 de vida máxima", run:function(){ S.maxHp+=10; S.hp+=10; return "+10 de vida máxima (e 10 de vida)!"; }},
+  {art:"🧪", title:"Você cercado de poções lendárias", text:"Prateleiras infinitas de frascos brilhantes com o seu nome no rótulo. Um deles rola pra fora do espelho…", bonus:"Elixir de Vida + Felix Felicis", run:function(){ addPotion("vida"); addPotion("felix"); return "Um Elixir de Vida e uma Felix Felicis entraram no seu bolso!"; }}
+];
+function showMirrorRoom(fromDoor){
+  if(!S || S.finished){ show("scr-start"); return; }
+  META.mirrorVisits++; saveMeta();
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<h2 class="sec-title center">O Espelho de Ojesed</h2><p class="sec-sub center">Uma sala que não devia existir. No centro, um espelho altíssimo com uma inscrição: <i>“Ojesed uo soever oreitna ede ojuil orai euqnes…”</i> — ele não mostra o seu rosto. Mostra o seu <b>maior desejo</b>.</p>'+
+  '<div class="mirror-frame"><span class="vision-art">🪞</span><p style="color:#cfe0ff; margin:0; line-height:1.6">A superfície ondula como água prateada…</p></div>'+
+  '<div class="center" style="margin-top:16px"><button class="btn" id="mir-look" style="font-size:1.05rem; padding:12px 22px">Olhar fundo no espelho</button></div><div id="mir-after"></div>';
+  show("scr-panel");
+  document.getElementById("mir-look").onclick=function(){
+    var v=pick(MIRROR_VISIONS);
+    document.querySelector(".mirror-frame").innerHTML='<span class="vision-art">'+v.art+'</span><h3 style="color:#ffe9ad; margin-bottom:6px">'+v.title+'</h3><p style="color:#dbe7ff; margin:0 auto; max-width:460px; line-height:1.6">'+v.text+'</p><p style="margin:12px 0 0"><span class="chip good" style="font-size:.85rem; padding:5px 12px">O espelho te concede: '+v.bonus+'</span></p>';
+    document.getElementById("mir-look").style.display="none";
+    tone(880,0.5,"sine",0.07,0); tone(1174,0.6,"sine",0.06,0.2);
+    document.getElementById("mir-after").innerHTML='<div class="center" style="margin-top:14px"><button class="btn" id="mir-claim">Receber o presente do espelho</button></div>';
+    document.getElementById("mir-claim").onclick=function(){
+      var msg=v.run(); updateTop(); saveGame();
+      toast("🪞 Espelho de Ojesed: "+msg);
+      document.getElementById("mir-after").innerHTML='<p class="sec-sub center" style="margin-top:12px">A imagem desbota. Dumbledore diria: <i>“Não vale a pena viver sonhando e se esquecer de viver.”</i> A sala some atrás de você.</p><div class="center"><button class="btn" id="mir-leave">Seguir descendo</button></div>';
+      document.getElementById("mir-leave").onclick=function(){ leaveSpecialRoom(fromDoor); };
+    };
+  };
+}
+
+/* ============================================================
+   3) AULA DE POÇÕES COM SNAPE — ordem certa, contra o relógio
+   ============================================================ */
+var PC_INGS=[
+  {k:"asfodelo", name:"Flor de Asfódelo", art:"🌸"},
+  {k:"mandragora", name:"Raiz de Mandrágora", art:"🌿"},
+  {k:"bezoar", name:"Pedra Bezoar", art:"🪨"},
+  {k:"fenix", name:"Pena de Fênix", art:"🪶"},
+  {k:"unicornio", name:"Chifre de Unicórnio", art:"🦄"},
+  {k:"acromantula", name:"Veneno de Acromântula", art:"🕷️"},
+  {k:"salamandra", name:"Olho de Salamandra", art:"🦎"},
+  {k:"morcego", name:"Asa de Morcego", art:"🦇"}
+];
+var PC=null;
+function pcCleanup(){ if(PC && PC.timer){ clearInterval(PC.timer); PC.timer=null; } if(PC && PC.memoTimer){ clearInterval(PC.memoTimer); PC.memoTimer=null; } }
+function showPotionsClass(fromDoor){
+  pcCleanup();
+  var len=4+((S && S.floor>=25)?1:0);
+  var pool=PC_INGS.slice(); var seq=[];
+  for(var i=0;i<len;i++){ seq.push(pool.splice(rnd(pool.length),1)[0]); }
+  PC={seq:seq, idx:0, errors:0, timeLeft:25, timer:null, memoTimer:null, fromDoor:fromDoor, phase:"memo", memoLeft:7};
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="center"><span class="portrait-frame" style="font-size:2.2rem">🧑‍🏫</span></div>'+
+  '<h2 class="sec-title center" style="margin-top:10px">Aula de Poções — Prof. Snape</h2>'+
+  '<div class="speech-bubble" style="margin-top:10px"><p style="margin:0; line-height:1.55">“Vou ditar a receita <b>uma única vez</b>. Decore a <b>ordem exata</b> dos ingredientes. Depois, misture contra o relógio: <b>25 segundos</b>, no máximo <b>2 erros</b>. Se acertar… talvez… eu tenha uma poção rara guardada para alunos <i>competentes</i>.”</p></div>'+
+  '<p class="sec-sub center" style="margin-top:12px">Memorize — some em <b id="pc-memo">7</b>s:</p>'+
+  '<div class="seq-row" id="pc-seq">'+seq.map(function(g,i){ return '<span class="seq-chip"><b>'+(i+1)+'º</b><br><span style="font-size:1.5rem">'+g.art+'</span><br>'+g.name+'</span>'; }).join("")+'</div>'+
+  '<div class="center"><button class="btn" id="pc-start">Já decorei — começar a misturar 🧪</button></div>';
+  show("scr-panel");
+  tone(300,0.4,"triangle",0.06,0);
+  PC.memoTimer=setInterval(function(){
+    PC.memoLeft--;
+    var el=document.getElementById("pc-memo"); if(el) el.textContent=Math.max(0,PC.memoLeft);
+    if(PC.memoLeft<=0){ pcCleanup(); pcStartMixing(); }
+  },1000);
+  document.getElementById("pc-start").onclick=function(){ pcCleanup(); pcStartMixing(); };
+}
+function pcStartMixing(){
+  if(!PC || PC.phase==="mix") return;
+  PC.phase="mix";
+  var body=document.getElementById("panel-body");
+  var shuffled=shuffle(PC_INGS.slice());
+  body.innerHTML='<h2 class="sec-title center">Misturando… 🧪</h2><p class="sec-sub center">Toque nos ingredientes <b>na ordem da receita</b>. Snape observa cada movimento, de braços cruzados.</p>'+
+  '<div class="seq-row" id="pc-progress">'+PC.seq.map(function(g,i){ return '<span class="seq-chip" data-prog="'+i+'">?</span>'; }).join("")+'</div>'+
+  '<p class="sans center" style="margin:6px 0 0">⏱ Tempo: <b id="pc-time">25</b>s · Erros: <b id="pc-err">0</b> / 2</p>'+
+  '<div class="timerbar"><div id="pc-bar" style="width:100%"></div></div>'+
+  '<div class="ing-grid">'+shuffled.map(function(g){ return '<button class="big-choice" data-ing="'+g.k+'"><h3>'+g.art+" "+g.name+'</h3></button>'; }).join("")+'</div>'+
+  '<p class="sec-sub center" id="pc-msg" style="margin-top:12px"></p>';
+  show("scr-panel");
+  body.querySelectorAll("[data-ing]").forEach(function(b){
+    b.onclick=function(){ pcTap(b.getAttribute("data-ing"), b); };
+  });
+  PC.timer=setInterval(function(){
+    PC.timeLeft--;
+    var t=document.getElementById("pc-time"); if(t) t.textContent=Math.max(0,PC.timeLeft);
+    var bar=document.getElementById("pc-bar"); if(bar) bar.style.width=Math.max(0,PC.timeLeft/25*100)+"%";
+    if(PC.timeLeft<=0){ pcFinish(false, "O tempo acabou. Snape nem pisca: “Lento. E desatento. A poção vira fumaça roxa.”"); }
+  },1000);
+}
+function pcTap(k, btn){
+  if(!PC || PC.phase!=="mix") return;
+  var want=PC.seq[PC.idx];
+  var prog=document.querySelector('[data-prog="'+PC.idx+'"]');
+  if(k===want.k){
+    if(prog){ prog.classList.add("done"); prog.innerHTML=want.art+" "+want.name; }
+    PC.idx++;
+    tone(500+PC.idx*90,0.2,"sine",0.09,0);
+    if(PC.idx>=PC.seq.length){ pcFinish(true); return; }
+    var msg=document.getElementById("pc-msg"); if(msg) msg.textContent="Isso… o caldeirão borbulha na cor certa. Faltam "+(PC.seq.length-PC.idx)+".";
+  } else {
+    PC.errors++;
+    var e=document.getElementById("pc-err"); if(e) e.textContent=PC.errors;
+    tone(160,0.3,"sawtooth",0.08,0);
+    btn.style.borderColor="var(--red)";
+    var msg2=document.getElementById("pc-msg");
+    if(PC.errors>2){ pcApplyFailPenalty(); pcFinish(false, "Terceiro erro. O caldeirão transborda numa nuvem verde e Snape suspira: “Patético. Menos 15 pontos pra sua casa.”"); return; }
+    if(msg2) msg2.innerHTML="Snape arqueia a sobrancelha: “<b>"+want.name+"</b> não é o próximo, é? Erro "+PC.errors+" de 2.";
+  }
+}
+function pcApplyFailPenalty(){ if(S && !S.finished){ S.housePoints=Math.max(0,S.housePoints-15); } }
+function pcFinish(won, failMsg){
+  pcCleanup();
+  var fromDoor=PC? PC.fromDoor:false;
+  PC=null;
+  var body=document.getElementById("panel-body");
+  if(won){
+    META.potionClassWins++; saveMeta();
+    var got=[];
+    if(S && !S.finished){
+      S.potions.push("essenciaSnape"); got.push("Essência de Snape");
+      if(Math.random()<0.5){ S.potions.push("vida"); got.push("Elixir de Vida"); }
+      S.housePoints+=15;
+      updateTop(); saveGame();
+    } else {
+      META.pendingPotions=META.pendingPotions||[]; META.pendingPotions.push("essenciaSnape"); saveMeta();
+      got.push("Essência de Snape (guardada pra próxima descida)");
+    }
+    jingle(true);
+    body.innerHTML='<div class="center" style="font-size:2.6rem">🧪</div><h2 class="sec-title center">A poção perfeita!</h2><p class="sec-sub center">O caldeirão brilha num dourado impecável. Snape examina, franze o nariz… e, quase contra a vontade, desliza um frasco negro pra você: <b>'+got.join(" + ")+'</b> — poção rara, só pra quem acerta a receita sob pressão. <b>+15 pontos</b> pra sua casa. Vitórias na aula: '+META.potionClassWins+'.</p><div class="center"><button class="btn" id="pc-leave">Sair da aula</button></div>';
+  } else {
+    if(S && !S.finished){ hurtPlayer(4,true); updateTop(); saveGame(); }
+    body.innerHTML='<div class="center" style="font-size:2.6rem">💨</div><h2 class="sec-title center">A aula acabou mal</h2><p class="sec-sub center">'+(failMsg||"A poção falhou.")+' A fumaça te faz tossir: <b>−4 de vida</b>. Snape já virou as costas — mas a bancada continua aqui na masmorra, se quiser tentar de novo outro dia.</p><div class="center"><button class="btn" id="pc-leave">Sair da aula</button> <button class="btn ghost" id="pc-retry">Tentar de novo</button></div>';
+    var rt=document.getElementById("pc-retry");
+    if(rt) rt.onclick=function(){ showPotionsClass(fromDoor); };
+  }
+  show("scr-panel");
+  document.getElementById("pc-leave").onclick=function(){
+    if(S && S.hp<=0){ endGame(false); return; }
+    leaveSpecialRoom(fromDoor);
+  };
+}
+
+/* ============================================================
+   4) BECO DO TRANCO — proibido, barato… e perigoso
+   ============================================================ */
+function showKnockturn(fromDoor){
+  if(!S || S.finished){ show("scr-start"); return; }
+  var body=document.getElementById("panel-body");
+  var darkCards=["avada","crucio","imperio","sectumsempra"];
+  var items=[];
+  darkCards.forEach(function(k){ items.push({type:"card", key:k, price:Math.round((70+rnd(30))*0.55)}); });
+  items.push({type:"potion", key:"explosiva", price:Math.round(45*0.55)});
+  items.push({type:"potion", key:"essenciaSnape", price:Math.round(60*0.55)});
+  var availR=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
+  if(availR.length) items.push({type:"relic", key:pick(availR).id, price:Math.round(230*0.55)});
+  var html='<div class="kt-panel"><div class="center" style="font-size:2.4rem">🌑</div><h2 class="sec-title center">Beco do Tranco</h2>'+
+  '<p class="sec-sub center">Uma travessa escura, onde as vitrines não têm nome e ninguém faz perguntas. Tudo aqui custa <b>uns 45% menos</b> que no Beco Diagonal — mas a cada compra você rola o risco: <b>d20 ≤ 4 e os Aurores te pegam</b>: o item é confiscado, o ouro fica, e ainda sai multa e vergonha. Você tem <span class="price">'+S.gold+' Galeões</span>.</p>'+
+  '<div class="center"><span class="diebox" id="kt-die">d20</span></div><div class="shop-grid">';
+  items.forEach(function(it,i){
+    var name, desc;
+    if(it.type==="card"){ name=CARDS[it.key].art+" "+CARDS[it.key].name; desc=CARDS[it.key].text; }
+    else if(it.type==="potion"){ name=POTIONS[it.key].art+" "+POTIONS[it.key].name; desc=POTIONS[it.key].text; }
+    else { var r=RELICS.filter(function(x){ return x.id===it.key; })[0]; name="✦ "+r.name; desc=r.text; }
+    html+='<div class="shop-item"><h4>'+name+'</h4><p>'+desc+'</p><button class="btn small danger" data-kt="'+i+'">Comprar escondido · <span class="price">'+it.price+' G</span></button></div>';
+  });
+  html+='</div><p class="sec-sub center" id="kt-result" style="margin-top:12px"></p><div class="center" style="margin-top:10px"><button class="btn" id="kt-leave">Sair do Beco do Tranco</button></div></div>';
+  body.innerHTML=html; show("scr-panel");
+  var closed=false;
+  items.forEach(function(it,i){
+    var btn=body.querySelector('[data-kt="'+i+'"]');
+    if(!btn) return;
+    btn.onclick=function(){
+      if(closed) return;
+      if(S.gold<it.price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
+      S.gold-=it.price;
+      btn.disabled=true;
+      var die=document.getElementById("kt-die"); die.classList.add("rolling"); die.textContent="…";
+      setTimeout(function(){
+        die.classList.remove("rolling");
+        var r=rollDie(20); die.textContent=r;
+        var res=document.getElementById("kt-result");
+        if(r<=4){
+          closed=true; META.ktCaught++; saveMeta();
+          var fine=Math.min(S.gold,40); S.gold-=fine;
+          S.housePoints=Math.max(0,S.housePoints-15);
+          hurtPlayer(6,true);
+          res.innerHTML="d20 = "+r+" — <b>OS AURORES TE PEGARAM!</b> O item foi confiscado, você pagou <b>"+fine+" Galeões de multa</b>, perdeu <b>15 pontos</b> da casa e 6 de vida na confusão. O beco inteiro finge que não te conhece. Vezes pego: "+META.ktCaught+".";
+          body.querySelectorAll("[data-kt]").forEach(function(b){ b.disabled=true; });
+          tone(140,0.6,"sawtooth",0.12,0,80);
+        } else {
+          if(it.type==="card") S.deck.push(mkCard(it.key));
+          else if(it.type==="potion") S.potions.push(it.key);
+          else { var rr=RELICS.filter(function(x){ return x.id===it.key; })[0]; if(rr){ S.relics.push(rr); checkHallows(); } }
+          btn.textContent="Na sua bolsa ✓";
+          res.innerHTML="d20 = "+r+" — ninguém viu nada. O item proibido some na sua capa e o vendedor já olha pra outro lado.";
+          tone(660,0.25,"sine",0.09,0);
+        }
+        updateTop(); saveGame();
+        var sp=body.querySelector(".kt-panel .sec-sub .price"); if(sp) sp.textContent=S.gold+" Galeões";
+        if(S.hp<=0) endGame(false);
+      }, 550);
+    };
+  });
+  document.getElementById("kt-leave").onclick=function(){
+    if(S.hp<=0){ endGame(false); return; }
+    leaveSpecialRoom(fromDoor);
+  };
+  updateTop();
+}
+
+/* ============================================================
+   5) TORNEIO DE DUELOS — 8 bruxos, mata-mata, troféu e lendária
+   ============================================================ */
+var DT=null;
+var DT_NAMES=["Hermione Granger","Draco Malfoy","Cedrico Diggory","Gina Weasley","Luna Lovegood","Rony Weasley","Neville Longbottom"];
+function dtDraw(p,n){ for(var i=0;i<n;i++){ if(!p.deck.length){ p.deck=shuffle(p.discard.slice()); p.discard=[]; if(!p.deck.length) break; } p.hand.push(p.deck.pop()); } }
+function showDuelTournament(fromDoor){
+  var others=shuffle(DT_NAMES.slice());
+  DT={fromDoor:fromDoor, round:0, roundNames:["Quartas de final","Semifinal","A GRANDE FINAL"], others:others, npcWinners:{}, duel:null, over:false};
+  others.forEach(function(n,i){ DT.npcWinners[n]=true; });
+  dtSimulateNpc(0);
+  dtRenderBracket();
+}
+function dtAliveOthers(){ return DT.others.filter(function(n){ return DT.npcWinners[n]; }); }
+function dtSimulateNpc(round){
+  var alive=dtAliveOthers();
+  if(round===0){
+    // 3 partidas entre os 6 NPCs que não enfrentam você nas quartas
+    var rest=alive.filter(function(n){ return n!==DT.others[0]; });
+    DT.npcResults=DT.npcResults||{};
+    var winners=[];
+    for(var i=0;i+1<rest.length;i+=2){ var w=Math.random()<0.5? rest[i]:rest[i+1]; winners.push(w); DT.npcResults[rest[i]+" x "+rest[i+1]]=w; }
+    DT.others.forEach(function(n){ DT.npcWinners[n]= winners.indexOf(n)>=0 || n===DT.others[0]; });
+  } else {
+    var alive2=dtAliveOthers().filter(function(n){ return n!==DT.currentFoe; });
+    var w2=alive2.length? pick(alive2):null;
+    DT.others.forEach(function(n){ if(n!==DT.currentFoe) DT.npcWinners[n]= (n===w2); });
+    DT.npcFinalist=w2;
+  }
+}
+function dtRenderBracket(){
+  openHub(DT && DT.fromDoor? "scr-map":"scr-start");
+  var foe=DT.round===0? DT.others[0] : (DT.round===1? (dtAliveOthers().filter(function(n){ return n!==DT.others[0]; })[0] || pick(DT_NAMES)) : (DT.npcFinalist || pick(DT_NAMES)));
+  if(DT.round===1 && !foe) foe=pick(DT_NAMES);
+  DT.currentFoe=foe;
+  var html='<h2 class="sec-title">🏆 Torneio de Duelos de Hogwarts</h2><p class="sec-sub">O campeonato da escola: <b>8 bruxos</b>, mata-mata. Vença as quartas, a semi e a final pra levantar o <b>Troféu do Torneio</b> e a carta lendária <b>Duelo do Campeão</b>. Torneios vencidos: <b>'+META.tournWins+'</b>.</p><div class="bracket">';
+  html+='<div class="bracket-round"><h4>Chaveamento — 8 bruxos</h4>';
+  html+='<div class="bracket-match me"><span>🪄 <b>Você</b></span><span>×</span><span>🎩 '+DT.others[0]+'</span></div>';
+  var rest=DT.others.slice(1);
+  for(var i=0;i+1<rest.length;i+=2){ html+='<div class="bracket-match"><span>🎩 '+rest[i]+'</span><span>×</span><span>🎩 '+rest[i+1]+'</span></div>'; }
+  html+='</div>';
+  if(DT.npcResults){
+    html+='<div class="bracket-round"><h4>Resultados das outras lutas</h4>';
+    Object.keys(DT.npcResults).forEach(function(k){ html+='<div class="bracket-match"><span>'+k+'</span><span class="win">venceu: '+DT.npcResults[k]+'</span></div>'; });
+    html+='</div>';
+  }
+  html+='<div class="bracket-round"><h4>Próxima luta — '+DT.roundNames[DT.round]+'</h4><div class="bracket-match me"><span>🪄 <b>Você</b></span><span>×</span><span>🎩 <b>'+foe+'</b> · vida '+(34+DT.round*10)+'</span></div></div>';
+  html+='</div><div class="choices"><button class="btn" id="dt-fight" style="font-size:1.05rem">Entrar na arena ⚔️</button><button class="btn ghost" id="dt-quit">Abandonar o torneio</button></div>';
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  document.getElementById("dt-fight").onclick=function(){ dtStartDuel(); };
+  document.getElementById("dt-quit").onclick=function(){ var fd=DT.fromDoor; DT=null; leaveSpecialRoom(fd); };
+}
+function dtStartDuel(){
+  var hp=34+DT.round*10;
+  DT.duel={foe:DT.currentFoe, foeHp:hp, foeMax:hp, foeBlock:0, foePoison:0, hp:40, maxHp:40, block:0, poison:0,
+    deck:shuffle(myDeckKeys().map(mkCard)), hand:[], discard:[], energy:3, turn:1, over:false,
+    log:["🏆 "+DT.roundNames[DT.round]+": "+DT.currentFoe+" gira a varinha. “Boa sorte. Vai precisar.”"]};
+  dtDraw(DT.duel,5);
+  dtRenderDuel();
+}
+function dtRenderDuel(){
+  openHub("scr-start");
+  var D=DT.duel;
+  var html='<h2 class="sec-title">🏆 '+DT.roundNames[DT.round]+' — turno '+D.turn+'</h2>'+
+  '<div class="enemy-zone"><div class="enemy"><div class="art">🎩</div><h3>'+D.foe+'</h3><div class="ehp"><div style="width:'+Math.max(0,D.foeHp/D.foeMax*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,D.foeHp)+' / '+D.foeMax+' de vida'+(D.foeBlock?' · Escudo '+D.foeBlock:"")+(D.foePoison?' · Veneno '+D.foePoison:"")+'</div></div></div>'+
+  '<p class="sans" style="text-align:center; margin-top:10px">Você: <b>'+Math.max(0,D.hp)+' / '+D.maxHp+'</b> de vida · Escudo '+D.block+' · Energia: <b>'+D.energy+'</b> · Compra: '+D.deck.length+'</p><div class="duel-hand">';
+  D.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-dtp="'+i+'" '+(d.cost>D.energy||D.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  html+='</div><div class="log" style="height:96px; margin-top:10px">'+D.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="dt-end" '+(D.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="dt-flee">Desistir da luta</button></div>';
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-dtp]").forEach(function(b){ b.onclick=function(){ dtPlay(parseInt(b.getAttribute("data-dtp"),10)); }; });
+  document.getElementById("dt-end").onclick=dtEndTurn;
+  document.getElementById("dt-flee").onclick=function(){ var fd=DT.fromDoor; DT=null; toast("Você abandonou o torneio. A torcida vaia baixinho…"); leaveSpecialRoom(fd); };
+  var lg=body.querySelector(".log"); if(lg) lg.scrollTop=lg.scrollHeight;
+}
+function dtPlay(i){
+  var D=DT.duel, c=D.hand[i], d=CARDS[c.key];
+  if(!d || d.cost>D.energy || D.over) return;
+  D.energy-=d.cost; D.hand.splice(i,1); D.discard.push(c);
+  spellSound(c.key); if(typeof spellFX==="function") spellFX(c.key);
+  META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
+  if(d.dmg){ var roll=rollDie(6); var dmg=(c.gold? Math.ceil(d.dmg*1.5):d.dmg)+roll; if(roll===6) dmg*=2; var ab=Math.min(D.foeBlock,dmg); D.foeBlock-=ab; dmg-=ab; D.foeHp-=dmg; D.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) D.foePoison+=d.poison; if(d.weak) D.foeWeak=d.weak; if(d.execute && D.foeHp>0 && D.foeHp<=16) D.foeHp=0; }
+  if(d.block){ D.block+=d.block; D.log.push("Escudo: +"+d.block+"."); }
+  if(d.heal){ var r=Math.min(d.heal,D.maxHp-D.hp); D.hp+=r; D.log.push("Você cura "+r+" de vida."); }
+  if(d.draw) dtDraw(D,d.draw);
+  if(d.energy) D.energy+=d.energy;
+  if(d.stun){ D.foeStunned=true; D.log.push(D.foe+" petrificado(a)!"); }
+  if(d.weakAll) D.foeWeak=Math.max(D.foeWeak||0,d.weakAll);
+  if(d.cleanse) D.poison=0;
+  if(D.foeHp<=0){ dtWinDuel(); return; }
+  dtRenderDuel();
+}
+function dtEndTurn(){
+  var D=DT.duel;
+  if(D.foePoison>0){ D.foeHp-=D.foePoison; D.log.push(D.foe+" sofre "+D.foePoison+" de veneno."); D.foePoison--; if(D.foeHp<=0){ dtWinDuel(); return; } }
+  if(D.foeStunned){ D.foeStunned=false; D.log.push(D.foe+" perde o turno, petrificado(a)."); }
+  else {
+    var r=Math.random();
+    if(r<0.58){ var dmg=Math.max(1, 5+DT.round*2+rollDie(6)-(D.foeWeak||0)); var ab=Math.min(D.block,dmg); D.block-=ab; dmg-=ab; D.hp-=dmg; D.log.push(D.foe+" ataca: <span class='dmg'>"+dmg+" de dano</span> em você."); }
+    else if(r<0.78){ D.foeBlock+=8; D.log.push(D.foe+" ergue um escudo (+8)."); }
+    else if(r<0.92){ var h=Math.min(6, D.foeMax-D.foeHp); D.foeHp+=h; D.log.push(D.foe+" se cura em "+h+"."); }
+    else { D.poison+=2; D.log.push(D.foe+" te envenena (2)!"); }
+    D.foeWeak=0;
+  }
+  if(D.hp<=0){ dtLoseDuel(); return; }
+  if(D.poison>0){ D.hp-=D.poison; D.log.push("O veneno te corrói: "+D.poison+" de dano."); D.poison--; if(D.hp<=0){ dtLoseDuel(); return; } }
+  while(D.hand.length) D.discard.push(D.hand.pop());
+  D.energy=3; D.block=0; D.turn++; dtDraw(D,5);
+  dtRenderDuel();
+}
+function dtLoseDuel(){
+  var D=DT.duel; D.over=true; jingle(false);
+  var fd=DT.fromDoor, foe=D.foe, rn=DT.roundNames[DT.round];
+  DT=null;
+  openHub("scr-start");
+  document.getElementById("hub-body").innerHTML='<div class="center" style="font-size:2.6rem">🎩</div><h2 class="sec-title center">'+foe+' venceu</h2><p class="sec-sub center">Você caiu na <b>'+rn+'</b> do Torneio de Duelos. A torcida aplaude os dois — e o troféu fica pra próxima.</p><div class="choices"><button class="btn" id="dt-back">Voltar</button></div>';
+  document.getElementById("dt-back").onclick=function(){ leaveSpecialRoom(fd); };
+}
+function dtWinDuel(){
+  var D=DT.duel; D.over=true; jingle(true);
+  var gold=40+DT.round*30;
+  grantRewardGold(gold);
+  var wasFinal=DT.round>=2, foe=D.foe, fd=DT.fromDoor;
+  if(!wasFinal){
+    DT.round++;
+    if(DT.round===2) dtSimulateNpc(1);
+    openHub("scr-start");
+    document.getElementById("hub-body").innerHTML='<div class="center" style="font-size:2.6rem">⚔️</div><h2 class="sec-title center">Você venceu '+foe+'!</h2><p class="sec-sub center">A torcida explode! Prêmio da luta: <span class="price">+'+gold+' Galeões</span>. Você avança no mata-mata — falta pouco pro troféu.</p><div class="choices"><button class="btn" id="dt-next">Ver a chave e a próxima luta ▸</button></div>';
+    document.getElementById("dt-next").onclick=function(){ dtRenderBracket(); };
+    return;
+  }
+  META.tournWins++; saveMeta();
+  var cardMsg="";
+  if(S && !S.finished){
+    S.deck.push({key:"dueloFinal", up:false, gold:true});
+    if(!hasRelic("trofeu-duelos")) S.relics.push({id:"trofeu-duelos", name:"Troféu do Torneio de Duelos", text:"Prêmio do campeão do Torneio de Duelos da escola: respeito eterno nos corredores — e a carta lendária Duelo do Campeão, na versão dourada."});
+    cardMsg="A carta lendária <b>Duelo do Campeão</b> (versão dourada!) entrou no seu baralho e o <b>Troféu do Torneio</b> foi pros seus artefatos.";
+    updateTop(); saveGame();
+  } else {
+    META.pendingCards=META.pendingCards||[]; META.pendingCards.push({key:"dueloFinal", gold:true}); saveMeta();
+    cardMsg="A carta lendária <b>Duelo do Campeão</b> (versão dourada!) entra no seu baralho na próxima descida.";
+  }
+  DT=null;
+  openHub("scr-start");
+  document.getElementById("hub-body").innerHTML='<div class="center" style="font-size:3rem">🏆</div><h2 class="sec-title center">CAMPEÃO DO TORNEIO DE DUELOS!</h2><p class="sec-sub center">Você venceu '+foe+' na final, diante da escola inteira! Prêmio da final: <span class="price">+'+gold+' Galeões</span>. '+cardMsg+' Torneios vencidos: <b>'+META.tournWins+'</b>.</p><div class="choices"><button class="btn" id="dt-share">📸 Gerar cartão da vitória</button><button class="btn ghost" id="dt-done">Voltar</button></div>';
+  document.getElementById("dt-share").onclick=function(){ shareVictoryCard("Campeão do Torneio de Duelos!","Mata-mata de 8 bruxos · Masmorras Mágicas",["Venci a final contra "+foe,"Prêmio: Troféu + carta lendária Duelo do Campeão","Torneios vencidos: "+META.tournWins]); };
+  document.getElementById("dt-done").onclick=function(){ leaveSpecialRoom(fd); };
+}
+
+/* ---------- botões novos no hub da tela inicial ---------- */
+var _refreshHub6=refreshHub;
+refreshHub=function(){
+  _refreshHub6();
+  try{
+    var grid=document.querySelector("#hub-start .hub-grid");
+    if(grid){
+      var adds=[
+        ["hub-owl","🦉 Corujas mensageiras", function(){
+          if(S && !S.finished && S.owlLetter){ showOwlLetter(); }
+          else if(S && !S.finished && S.owlMission){ toast("🦉 Missão da coruja em andamento: <b>"+S.owlMission.text+"</b> — "+S.owlMission.prog+" de "+S.owlMission.need+"."); }
+          else if(S && !S.finished){ if(!S.owlLetter){ S.owlLetter=owlNewLetter(); saveGame(); } showOwlLetter(); }
+          else toast("🦉 As corujas entregam cartas <b>durante a descida</b> — comece uma e fique de olho: missões cumpridas até hoje: "+META.owlDone+".");
+        }],
+        ["hub-mirror","🪞 Espelho de Ojesed", function(){ if(S && !S.finished) showMirrorRoom(false); else toast("🪞 O Espelho de Ojesed fica numa <b>sala rara da masmorra</b> — comece uma descida e procure a porta do espelho. Visitas até hoje: "+META.mirrorVisits+"."); }],
+        ["hub-potions","🧪 Aula de Poções (Snape)", function(){ showPotionsClass(false); }],
+        ["hub-kt","🌑 Beco do Tranco", function(){ if(S && !S.finished) showKnockturn(false); else toast("🌑 O Beco do Tranco abre <b>durante a descida</b> (a partir do andar 8, ou pelo botão com uma descida ativa). Vezes pego pelos Aurores: "+META.ktCaught+"."); }],
+        ["hub-tourn","🏆 Torneio de Duelos", function(){ showDuelTournament(false); }]
+      ];
+      adds.forEach(function(a){
+        var b=document.getElementById(a[0]);
+        if(!b){ b=document.createElement("button"); b.className="btn ghost"; b.id=a[0]; b.textContent=a[1]; grid.appendChild(b); }
+        b.onclick=a[2];
+      });
+    }
+    var host=document.getElementById("hub-start");
+    if(host && !document.getElementById("hub-hint6")){
+      var p=document.createElement("p");
+      p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária.";
+      host.appendChild(p);
+    }
+  }catch(e){}
+};
+refreshHub();
+</script>
   </body>
 </html>
