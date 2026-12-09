@@ -7,7 +7,7 @@
     <link rel="icon" href="data:," />
     <title>Masmorras Mágicas</title>
     <style>
-      button, [role="button"] { min-height: 2.25rem; }
+      button, [role="button"] { min-height: 2.25rem; touch-action: manipulation; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       :root{
@@ -61,7 +61,8 @@
         text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:14px;
         padding:14px; cursor:pointer; color:var(--ink); font-family:inherit; width:100%;
       }
-      .house:hover,.house:focus-visible{ border-color:var(--gold); outline:none; }
+      .house:focus-visible{ border-color:var(--gold); outline:none; }
+      .house:active{ border-color:var(--gold); background:var(--panel2); }
       .house h3{ font-size:1.15rem; margin-bottom:4px; }
       .house p{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.45; }
       .house .tag{ display:inline-block; margin-top:8px; font-size:.72rem; padding:3px 9px; border-radius:99px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
@@ -81,7 +82,8 @@
         background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
         border-radius:14px; padding:16px 12px; cursor:pointer; color:var(--ink); text-align:center; font-family:inherit; width:100%;
       }
-      .door:hover,.door:focus-visible{ border-color:var(--gold); outline:none; }
+      .door:focus-visible{ border-color:var(--gold); outline:none; }
+      .door:active{ border-color:var(--gold); filter:brightness(1.25); }
       .door .ic{ font-size:1.7rem; display:block; margin-bottom:6px; color:var(--gold2); }
       .door h3{ font-size:1.02rem; margin-bottom:4px; }
       .door p{ margin:0; color:var(--muted); font-size:.83rem; line-height:1.4; }
@@ -131,10 +133,10 @@
         background:var(--gold); color:#241a02; border:none; border-radius:12px; padding:10px 18px;
         font-weight:bold; font-size:1rem; cursor:pointer; font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
       }
-      .btn:hover{ background:var(--gold2); }
+      .btn:active{ background:var(--gold2); }
       .btn:disabled{ opacity:.45; cursor:not-allowed; }
       .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
-      .btn.ghost:hover{ border-color:var(--gold); background:transparent; }
+      .btn.ghost:active{ border-color:var(--gold); background:transparent; }
       .btn.small{ padding:7px 12px; font-size:.88rem; }
       .btn.danger{ background:var(--red); color:#fff; }
 
@@ -144,7 +146,8 @@
         background:linear-gradient(180deg,#2e2260,#1d1542); border:2px solid var(--line); color:var(--ink);
         font-family:inherit; position:relative; transition:transform .15s, border-color .15s; display:flex; flex-direction:column;
       }
-      .card:hover:not(:disabled), .card:focus-visible{ transform:translateY(-6px); border-color:var(--gold); outline:none; }
+      .card:focus-visible{ transform:translateY(-6px); border-color:var(--gold); outline:none; }
+      .card:active:not(:disabled){ transform:translateY(-4px); border-color:var(--gold); }
       .card:disabled{ opacity:.45; cursor:not-allowed; }
       .card .cost{
         position:absolute; top:-9px; left:-9px; width:30px; height:30px; border-radius:50%;
@@ -164,7 +167,7 @@
         background:#14301f; border:1px solid #2e7d4f; color:#c9f2d8; border-radius:99px; padding:7px 13px;
         cursor:pointer; font-size:.85rem; font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
       }
-      .potion:hover{ border-color:var(--green); }
+      .potion:active{ border-color:var(--green); background:#1c4630; }
       .relics{ display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
       .relic{ font-size:.72rem; background:#33265f; border:1px solid var(--line); color:#e6dcff; padding:3px 9px; border-radius:99px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
 
@@ -190,7 +193,8 @@
         background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:16px; cursor:pointer;
         color:var(--ink); text-align:left; font-family:inherit; width:100%;
       }
-      .big-choice:hover,.big-choice:focus-visible{ border-color:var(--gold); outline:none; }
+      .big-choice:focus-visible{ border-color:var(--gold); outline:none; }
+      .big-choice:active{ border-color:var(--gold); background:var(--panel); }
       .big-choice h3{ font-size:1.05rem; margin-bottom:5px; }
       .big-choice p{ margin:0; color:var(--muted); font-size:.88rem; line-height:1.45; }
       .diebox{
@@ -203,6 +207,19 @@
       .endstats{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:16px 0; }
       .endstats .stat{ min-width:110px; }
       footer{ text-align:center; color:var(--muted); font-size:.78rem; margin-top:20px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+
+      /* Hover só com mouse de verdade: no toque (iPhone/WKWebView), um :hover que
+         muda o visual faz o primeiro toque ser "engolido" e o clique só sair no
+         segundo toque — por isso as opções pareciam não responder. */
+      @media (hover:hover) and (pointer:fine){
+        .house:hover{ border-color:var(--gold); }
+        .door:hover{ border-color:var(--gold); }
+        .card:hover:not(:disabled){ transform:translateY(-6px); border-color:var(--gold); }
+        .big-choice:hover{ border-color:var(--gold); }
+        .btn:hover{ background:var(--gold2); }
+        .btn.ghost:hover{ border-color:var(--gold); background:transparent; }
+        .potion:hover{ border-color:var(--green); }
+      }
     </style>
   </head>
   <body>
