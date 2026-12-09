@@ -327,9 +327,6 @@
 
       /* ---------- NOVO: som, temporadas, história, visual, extras ---------- */
       #btn-sound{ position:fixed; top:10px; right:10px; z-index:120; background:var(--panel2); color:var(--gold2); border:1px solid var(--gold); border-radius:99px; padding:8px 14px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.85rem; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.5); }
-      #snow{ position:fixed; inset:0; pointer-events:none; z-index:80; overflow:hidden; display:none; }
-      #snow span{ position:absolute; top:-4vh; color:#fff; opacity:.85; animation:snowfall linear infinite; text-shadow:0 0 6px #bcd8ff; }
-      @keyframes snowfall{ to{ transform:translateY(108vh) rotate(300deg); } }
       body.season-halloween{ background:radial-gradient(900px 500px at 85% -10%, rgba(255,110,0,.20), transparent 60%), radial-gradient(700px 420px at -10% 110%, rgba(120,0,160,.18), transparent 55%), linear-gradient(180deg,#1c0f24,#0d0714 55%); }
       .season-banner{ border:1px solid var(--gold); border-radius:14px; padding:12px 14px; margin-top:16px; background:linear-gradient(180deg,#2b1d55,#1e1840); text-align:center; }
       .season-banner h3{ color:var(--gold2); margin-bottom:4px; }
@@ -2540,10 +2537,7 @@ function applySeasonVisual(){
   var s=currentSeason();
   document.body.classList.toggle("season-halloween", s==="halloween");
   var snow=document.getElementById("snow");
-  if(s==="natal"){
-    if(!snow){ snow=document.createElement("div"); snow.id="snow"; var fl=""; for(var i=0;i<26;i++){ fl+='<span style="left:'+(Math.random()*100)+'%; font-size:'+(10+Math.random()*14)+'px; animation-duration:'+(6+Math.random()*8)+'s; animation-delay:-'+(Math.random()*10)+'s">❄</span>'; } snow.innerHTML=fl; document.body.appendChild(snow); }
-    snow.style.display="block";
-  } else if(snow) snow.style.display="none";
+  if(snow) snow.remove();
 }
 var _rewardChoices=rewardChoices;
 rewardChoices=function(rareBoost){
@@ -3140,7 +3134,7 @@ function refreshHub(){
   var giftBtn = (s==="natal"||s==="halloween")? '<button class="btn" id="hub-gift">🎁 Presente do dia</button>' : "";
   var giftNote = META.giftDate===todayStr()? "Presente de hoje já coletado ✓" : "Um presente por dia durante a temporada!";
   host.innerHTML='<h2 class="center">✨ Extras da masmorra</h2>'+
-   '<div class="season-banner"><h3>'+seasonName()+'</h3><p>'+(s==="halloween"?"Dementadores em dobro nos combates e a carta exclusiva <b>Abóbora Explosiva</b> nas recompensas!":s==="natal"?"Neve caindo sobre Hogwarts, presente diário e a carta exclusiva <b>Presente de Natal</b> nas recompensas!":"Ative uma temporada abaixo pra jogar com os eventos especiais — ou espere outubro (Halloween) e dezembro (Natal).")+'</p><div class="seg" style="justify-content:center"><button class="btn ghost small" data-season="auto">Automática</button><button class="btn ghost small" data-season="halloween">🎃 Halloween</button><button class="btn ghost small" data-season="natal">🎄 Natal</button><button class="btn ghost small" data-season="nenhuma">Sem temporada</button></div>'+(giftBtn? '<div style="margin-top:10px">'+giftBtn+'<p style="margin-top:6px">'+giftNote+'</p></div>':"")+'</div>'+
+   '<div class="season-banner"><h3>'+seasonName()+'</h3><p>'+(s==="halloween"?"Dementadores em dobro nos combates e a carta exclusiva <b>Abóbora Explosiva</b> nas recompensas!":s==="natal"?"Presente diário e a carta exclusiva <b>Presente de Natal</b> nas recompensas!":"Ative uma temporada abaixo pra jogar com os eventos especiais — ou espere outubro (Halloween) e dezembro (Natal).")+'</p><div class="seg" style="justify-content:center"><button class="btn ghost small" data-season="auto">Automática</button><button class="btn ghost small" data-season="halloween">🎃 Halloween</button><button class="btn ghost small" data-season="natal">🎄 Natal</button><button class="btn ghost small" data-season="nenhuma">Sem temporada</button></div>'+(giftBtn? '<div style="margin-top:10px">'+giftBtn+'<p style="margin-top:6px">'+giftNote+'</p></div>':"")+'</div>'+
    '<div class="hub-grid">'+
    '<button class="btn ghost" id="hub-profile">🧙 Perfil e estatísticas</button>'+
    '<button class="btn ghost" id="hub-decks">🃏 Montar meu baralho</button>'+
