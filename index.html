@@ -300,7 +300,7 @@
         <div class="hero">
           <div class="crest">✦</div>
           <h1>Masmorras Mágicas</h1>
-          <p>Um bruxo, um baralho de feitiços e <strong>sessenta andares</strong> de masmorra sob a escola, divididos em <strong>6 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, destrua as <strong>7 Horcruxes</strong> escondidas pelo caminho, junte as <strong>Relíquias da Morte</strong>, recrute o Exército de Dumbledore — e consulte o <strong>Mapa do Maroto</strong> para planejar cada passo antes de encarar <strong>Você-Sabe-Quem</strong> no fundo do abismo.</p>
+          <p>Um bruxo, um baralho de feitiços e <strong>sessenta andares</strong> de masmorra sob a escola, divididos em <strong>6 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, destrua as <strong>7 Horcruxes</strong> escondidas pelo caminho, junte as <strong>Relíquias da Morte</strong>, recrute o Exército de Dumbledore — e junte Galeões para <strong>comprar o Mapa do Maroto</strong> no Beco Diagonal e planejar cada passo antes de encarar <strong>Você-Sabe-Quem</strong> no fundo do abismo.</p>
           <p style="margin-top:10px; font-size:.9rem;">Combate por turnos com cartas e dados de RPG: cada ataque rola um <strong>d6</strong> de dano extra — e tirar 6 é <strong>crítico</strong>.</p>
         </div>
         <div class="hatbox">
@@ -641,6 +641,7 @@ var EVENTS = [
 var S = null;   // estado da descida
 var C = null;   // estado do combate
 var TOTAL_FLOORS = 60;
+var MARAUDER_COST = 400;
 
 function rnd(n){ return Math.floor(Math.random()*n); }
 function pick(arr){ return arr[rnd(arr.length)]; }
@@ -662,7 +663,7 @@ function newGame(house){
   S = { house:house, hp:70, maxHp:70, gold:60, goldEarned:0, floor:0, kills:0,
         deck:starterDeck(), potions:[], relics:[], stoneUsed:false, pendingChoice:false,
         pets:[], allies:[], patronus:null, patronusKnown:false, horcruxes:0, bank:0,
-        housePoints:0, rivals:{}, profJust:false,
+        housePoints:0, rivals:{}, profJust:false, hasMarauder:false,
         stats:{potions:0, rests:0, quidditchBest:0}, route:[] };
   ["grif","sons","corv","lufa"].forEach(function(k){ if(k!==house) S.rivals[k]=0; });
   if(house==="grif"){ S.maxHp+=15; S.hp+=15; }
@@ -745,7 +746,7 @@ function showMap(){
     floorKind(next)==="final" ? "Atrás da última porta, Você-Sabe-Quem espera. Não há volta." :
     floorKind(next)==="boss" ? "Uma presença poderosa guarda este andar. Prepare o baralho." :
     floorKind(next)==="horcrux" ? "Uma parte da alma dele está escondida aqui, guardada por um vilão poderoso. Destrua todas as 7 antes do fim." :
-    "Três portas se abrem diante de você. Escolha por onde descer — ou abra o Mapa do Maroto e planeje o caminho inteiro.";
+    S.hasMarauder ? "Três portas se abrem diante de você. Escolha por onde descer — ou abra o Mapa do Maroto e planeje o caminho inteiro." : "Três portas se abrem diante de você. Escolha por onde descer. O Mapa do Maroto está à venda no Beco Diagonal por "+MARAUDER_COST+" Galeões — com ele, você planeja o caminho inteiro.";
   var prog=document.getElementById("progress"); prog.innerHTML="";
   for(var i=0;i<TOTAL_FLOORS;i++){
     var s=document.createElement("span");
@@ -768,7 +769,10 @@ function showMap(){
   if(S.pets.length) lines.push("🐾 <span><b>Pets:</b> "+S.pets.map(function(k){ return PETS[k].art+" "+PETS[k].name; }).join(" · ")+"</span>");
   if(S.allies.length) lines.push("🧑‍🤝‍🧑 <span><b>Exército de Dumbledore:</b> "+S.allies.map(function(k){ return ALLIES[k].name.split(" ")[0]; }).join(", ")+"</span>");
   if(S.bank>0) lines.push("🏦 <span><b>Cofre em Gringotes:</b> "+S.bank+" Galeões rendendo +5% por andar.</span>");
+  lines.push(S.hasMarauder ? "🗺️ <span><b>Mapa do Maroto:</b> seu — abra quando quiser e navegue pela masmorra.</span>" : "🗺️ <span><b>Mapa do Maroto:</b> ainda não é seu — à venda por <b>"+MARAUDER_COST+" Galeões</b> no Beco Diagonal.</span>");
   ms.innerHTML=lines.map(function(l){ return "<div>"+l+"</div>"; }).join("");
+  var mb=document.getElementById("btn-marauder");
+  if(mb) mb.textContent = S.hasMarauder ? "🗺️ Abrir o Mapa do Maroto" : "🗺️ Comprar o Mapa do Maroto · "+MARAUDER_COST+" G";
   var doors=document.getElementById("doors"); doors.innerHTML="";
   var opts=S.route[next];
   opts.forEach(function(o){
@@ -1065,6 +1069,8 @@ function renderCombat(){
     ca.innerHTML=parts.map(function(t){ return '<span class="relic">'+t+'</span>'; }).join("");
   }
   document.getElementById("btn-endturn").disabled = C.over;
+  var mcb=document.getElementById("btn-marauder-combat");
+  if(mcb) mcb.textContent = S.hasMarauder ? "🗺️ Ver o Mapa do Maroto" : "🗺️ Mapa do Maroto · "+MARAUDER_COST+" G (comprar)";
   updateTop();
 }
 function cardText(c){
@@ -1206,6 +1212,7 @@ function showShop(){
   var availP=Object.keys(PETS).filter(function(k){ return S.pets.indexOf(k)<0; });
   var shopPet = availP.length? pick(availP) : null;
   if(shopPet){ html+='<div class="shop-item"><h4>'+PETS[shopPet].art+" "+PETS[shopPet].name+'</h4><p>'+PETS[shopPet].text+'</p><button class="btn small" data-shop-pet="'+shopPet+'" data-price="'+PETS[shopPet].cost+'">Adotar · <span class="price">'+PETS[shopPet].cost+' G</span></button></div>'; }
+  if(!S.hasMarauder){ var mp=MARAUDER_COST; if(hasRelic("chave")) mp=Math.floor(mp*0.8); html+='<div class="shop-item" style="border-color:var(--gold)"><h4>🗺️ Mapa do Maroto</h4><p>Item único e lendário. Revela a masmorra inteira, mostra as pegadas se movendo e deixa você navegar tocando na sala do seu andar. Sem ele, nada de mapa.</p><button class="btn small" data-shop-marauder="1" data-price="'+mp+'">Comprar · <span class="price">'+mp+' G</span></button></div>'; } else { html+='<div class="shop-item"><h4>🗺️ Mapa do Maroto</h4><p>Você já tem o mapa. “Eu juro solenemente que não vou fazer nada de bom.”</p><span class="chip good">Já é seu</span></div>'; }
   html+='<div class="shop-item"><h4>🗑️ Esquecer feitiço</h4><p>Remove 1 carta fraca do baralho (a primeira Expelliarmus/Protego).</p><button class="btn small" data-shop-remove="1" data-price="50">Remover · <span class="price">50 G</span></button></div>';
   html+='</div>';
   html+='<div class="panel" style="background:var(--bg2); margin-top:14px; padding:14px"><h3 style="margin-bottom:4px">🏦 Banco Gringotes</h3><p style="color:var(--muted); font-size:.86rem; margin:0 0 10px; line-height:1.45">Os duendes guardam seu ouro num cofre fundo — e ele <b>rende +5% a cada andar</b> enquanto estiver lá. Cofre: <span class="price" id="bank-amt">'+S.bank+' G</span> · No bolso: <span class="price" id="bank-gold">'+S.gold+' G</span></p><div class="choices" style="justify-content:flex-start; margin-top:0"><button class="btn small" id="bank-dep">Depositar 100</button><button class="btn small" id="bank-depall">Depositar tudo</button><button class="btn small ghost" id="bank-wd">Sacar tudo</button></div></div>';
@@ -1228,6 +1235,8 @@ function showShop(){
   buy(body.querySelector('[data-shop-potion]'), function(){ S.potions.push(pk1); });
   if(shopRelic) buy(body.querySelector('[data-shop-relic]'), function(){ S.relics.push(shopRelic); checkHallows(); });
   if(shopPet) buy(body.querySelector('[data-shop-pet]'), function(){ S.pets.push(shopPet); if(S.pets.length>=3) unlock("domador"); });
+  var marauderBtn=body.querySelector('[data-shop-marauder]');
+  if(marauderBtn) buy(marauderBtn, function(){ S.hasMarauder=true; toast("🗺️ Você comprou o <b>Mapa do Maroto</b>!"); });
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
     if(idx>=0) S.deck.splice(idx,1);
@@ -1350,7 +1359,30 @@ function renderAch(){
 
 /* ================= MAPA DO MAROTO ================= */
 var MAP_NAV=true, fpTimer=null, fpWalkers=[];
+var MARAUDER_FROM="scr-map";
+function marauderPrice(){ var p=MARAUDER_COST; if(S && hasRelic("chave")) p=Math.floor(p*0.8); return p; }
+function showMarauderPurchase(fromNav){
+  MARAUDER_FROM = fromNav ? "scr-map" : "scr-combat";
+  var price=marauderPrice();
+  var canAfford=S.gold>=price;
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="center" style="font-size:2.6rem">🗺️</div><h2 class="sec-title center">O Mapa do Maroto</h2><p class="sec-sub center">Um pergaminho em branco… até você dizer as palavras certas. Ele revela a masmorra inteira, mostra as pegadas dos monstros se movendo em tempo real e deixa você navegar tocando na sala do seu andar — desviar de elites, correr atrás do tesouro e planejar o caminho até o chefão.</p><p class="sec-sub center">Mas ele <strong>não é de graça</strong>: os Marotos cobram caro. Você tem <span class="price">'+S.gold+' Galeões</span> e o mapa custa <span class="price">'+price+' Galeões</span>'+(price<MARAUDER_COST?' (com desconto da Chave de Gringotes)':'')+'.</p>'+(canAfford?'<div class="center"><button class="btn" id="btn-buy-marauder" style="font-size:1.05rem; padding:12px 22px">Comprar o Mapa do Maroto · '+price+' G</button></div>':'<div class="center"><p class="sec-sub" style="margin-bottom:10px">Faltam <b>'+(price-S.gold)+' Galeões</b>. Vença duelos, abra cofres, jogue Quadribol, guarde ouro em Gringotes — e volte aqui ou passe no Beco Diagonal.</p><button class="btn" disabled style="opacity:.5">Comprar · '+price+' G</button></div>')+'<p class="sec-sub center" id="marauder-msg" style="margin-top:12px"></p><div class="center" style="margin-top:10px"><button class="btn ghost" id="btn-marauder-back">Voltar sem o mapa</button></div>';
+  show("scr-panel");
+  var buyBtn=document.getElementById("btn-buy-marauder");
+  if(buyBtn) buyBtn.onclick=function(){
+    if(S.gold<price) return;
+    S.gold-=price; S.hasMarauder=true; updateTop();
+    toast("🗺️ Mapa do Maroto comprado! “Eu juro solenemente…”");
+    openMap(fromNav);
+  };
+  document.getElementById("btn-marauder-back").onclick=function(){
+    if(MARAUDER_FROM==="scr-combat" && C){ show("scr-combat"); renderCombat(); }
+    else showMap();
+  };
+  updateTop();
+}
 function openMap(nav){
+  if(!S || !S.hasMarauder){ showMarauderPurchase(nav); return; }
   MAP_NAV=nav;
   var ov=document.getElementById("mm-overlay");
   var oath=document.getElementById("mm-oath");
