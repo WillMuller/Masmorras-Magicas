@@ -281,6 +281,46 @@
       .map-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
       .map-status{ margin-top:14px; display:flex; flex-direction:column; gap:5px; font-size:.86rem; color:var(--muted); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.45; }
       .map-status b{ color:var(--ink); }
+
+      /* ---------- varinhas, modos e salvamento ---------- */
+      .pick-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      @media (max-width:520px){ .pick-grid{ grid-template-columns:1fr; } }
+      .pick{ text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 14px; cursor:pointer; color:var(--ink); font-family:inherit; width:100%; }
+      .pick h3{ font-size:1.02rem; margin-bottom:3px; }
+      .pick p{ margin:0; color:var(--muted); font-size:.86rem; line-height:1.45; }
+      .pick .tag{ display:inline-block; margin-top:7px; font-size:.72rem; padding:3px 9px; border-radius:99px; background:#33265f; color:#d9ccff; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+      .pick.sel{ border:2px solid var(--gold); background:var(--panel2); }
+      .pick:active{ border-color:var(--gold); }
+      .seg{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+      .seg .btn.sel{ background:var(--gold2); box-shadow:0 0 0 2px var(--gold) inset; }
+      .save-banner{ background:linear-gradient(180deg,#2b1d55,#1e1840); border:2px solid var(--gold); border-radius:16px; padding:16px; text-align:center; margin-top:20px; }
+      .save-banner h2{ color:var(--gold2); font-size:1.25rem; margin-bottom:5px; }
+      .save-banner p{ color:var(--muted); margin:0 auto 12px; max-width:480px; line-height:1.5; font-size:.92rem; }
+      .mode-actions{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+
+      /* ---------- mascote 3D da casa ---------- */
+      .mascot-wrap{ display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-top:14px; }
+      .mascot-stage{ perspective:420px; flex:none; width:74px; height:74px; display:flex; align-items:center; justify-content:center; position:relative; }
+      .mascot3d{ font-size:2.9rem; line-height:1; display:inline-block; transform-style:preserve-3d; animation:mascotIdle 2.6s ease-in-out infinite; filter:drop-shadow(0 10px 6px rgba(0,0,0,.55)) drop-shadow(3px 0 0 rgba(0,0,0,.28)) drop-shadow(-3px 0 0 rgba(255,255,255,.10)); }
+      .mascot3d.small{ font-size:2.1rem; }
+      .mascot-shadow{ position:absolute; bottom:2px; left:50%; transform:translateX(-50%); width:44px; height:9px; border-radius:50%; background:rgba(0,0,0,.45); animation:mascotShadow 2.6s ease-in-out infinite; }
+      @keyframes mascotIdle{ 0%,100%{ transform:rotateY(-16deg) translateY(0) rotateZ(-2deg);} 50%{ transform:rotateY(16deg) translateY(-7px) rotateZ(2deg);} }
+      @keyframes mascotShadow{ 0%,100%{ transform:translateX(-50%) scaleX(1); opacity:.8;} 50%{ transform:translateX(-50%) scaleX(.72); opacity:.5;} }
+      .mascot3d.react-win{ animation:mascotWin .8s ease; }
+      @keyframes mascotWin{ 0%{ transform:translateY(0) rotateY(0);} 30%{ transform:translateY(-22px) rotateY(180deg) scale(1.18);} 60%{ transform:translateY(0) rotateY(320deg);} 100%{ transform:translateY(0) rotateY(360deg);} }
+      .mascot3d.react-hurt{ animation:mascotHurt .55s ease; }
+      @keyframes mascotHurt{ 0%,100%{ transform:translateX(0); filter:grayscale(0);} 20%{ transform:translateX(-8px) rotateZ(-9deg); filter:grayscale(.7) sepia(.6) hue-rotate(-35deg);} 45%{ transform:translateX(8px) rotateZ(8deg);} 70%{ transform:translateX(-5px) rotateZ(-5deg); filter:grayscale(.4);} }
+      .mascot-say{ font-size:.9rem; color:var(--ink); line-height:1.45; }
+      .mascot-say .who{ display:block; font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; margin-bottom:2px; }
+      @media (prefers-reduced-motion: reduce){ .mascot3d,.mascot-shadow{ animation:none !important; } }
+      @media (hover:hover) and (pointer:fine){ .pick:hover{ border-color:var(--gold); } }
+
+      /* ---------- ranking ---------- */
+      .rank-table{ width:100%; border-collapse:collapse; margin-top:12px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.92rem; }
+      .rank-table th,.rank-table td{ padding:9px 8px; text-align:left; border-bottom:1px solid var(--line); }
+      .rank-table th{ color:var(--muted); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; }
+      .rank-table tr.me td{ background:#33265f; color:var(--gold2); font-weight:bold; }
+      .rank-table .pos{ font-size:1.05rem; }
     </style>
   </head>
   <body>
@@ -303,6 +343,42 @@
           <p>Um bruxo, um baralho de feitiços e <strong>sessenta andares</strong> de masmorra sob a escola, divididos em <strong>6 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, destrua as <strong>7 Horcruxes</strong> escondidas pelo caminho, junte as <strong>Relíquias da Morte</strong>, recrute o Exército de Dumbledore — e junte Galeões para <strong>comprar o Mapa do Maroto</strong> no Beco Diagonal e planejar cada passo antes de encarar <strong>Você-Sabe-Quem</strong> no fundo do abismo.</p>
           <p style="margin-top:10px; font-size:.9rem;">Combate por turnos com cartas e dados de RPG: cada ataque rola um <strong>d6</strong> de dano extra — e tirar 6 é <strong>crítico</strong>.</p>
         </div>
+        <div class="save-banner" id="save-banner" style="display:none">
+          <h2>💾 Descida salva</h2>
+          <p id="save-info">Você tem uma descida em andamento salva neste aparelho.</p>
+          <button class="btn" id="btn-continue" style="font-size:1.05rem; padding:12px 22px;">Continuar a descida ▸</button>
+          <div style="margin-top:10px"><button class="btn ghost small" id="btn-del-save">Apagar progresso salvo</button></div>
+        </div>
+        <div class="hatbox" style="text-align:left">
+          <h2 class="center">🪄 Monte a sua varinha — Olivaras</h2>
+          <p class="center">“É a varinha que escolhe o bruxo.” Escolha <strong>madeira, núcleo, comprimento e cor</strong> — cada combinação muda os bônus da varinha no jogo: dano, energia, sorte no d20, vida e escudo.</p>
+          <h3 style="margin-top:14px; font-size:.95rem;">Madeira</h3>
+          <div class="pick-grid" id="wand-wood"></div>
+          <h3 style="margin-top:14px; font-size:.95rem;">Núcleo</h3>
+          <div class="pick-grid" id="wand-core"></div>
+          <h3 style="margin-top:14px; font-size:.95rem;">Comprimento</h3>
+          <div class="seg" id="wand-len"></div>
+          <h3 style="margin-top:14px; font-size:.95rem;">Cor e visual</h3>
+          <div class="seg" id="wand-color"></div>
+          <div class="center" style="margin-top:16px">
+            <div id="wand-preview" style="font-size:2rem; letter-spacing:.1em;">🪄</div>
+            <p id="wand-summary" style="margin:6px auto 0; font-size:.9rem;"></p>
+          </div>
+        </div>
+        <div class="hatbox" style="text-align:left">
+          <h2 class="center">⚔️ Modo de jogo</h2>
+          <p class="center">O modo vale para a próxima descida normal. Depois de zerar, o <strong>Novo Jogo+</strong> recomeça com monstros ainda mais fortes — mantendo suas cartas e artefatos.</p>
+          <div class="seg" style="justify-content:center" id="mode-seg">
+            <button class="btn ghost sel" data-mode="normal">Normal</button>
+            <button class="btn ghost" data-mode="hard">😤 Difícil · monstros +50% de vida e +2 de dano</button>
+          </div>
+          <div class="mode-actions">
+            <button class="btn" id="btn-daily">📅 Desafio Diário</button>
+            <button class="btn danger" id="btn-rush">☠ Chefão Rush</button>
+            <button class="btn ghost" id="btn-rank-start">🏅 Ranking da turma</button>
+          </div>
+          <p class="center" id="daily-info" style="margin:10px auto 0; font-size:.86rem; color:var(--muted);"></p>
+        </div>
         <div class="hatbox">
           <div class="hat-art">🎩</div>
           <h2>O Chapéu Seletor</h2>
@@ -313,10 +389,10 @@
         <div class="divider">ou escolha você mesmo</div>
         <h2 class="sec-title center" style="margin-top:6px;">Escolha a sua casa</h2>
         <div class="houses">
-          <button class="house h-grif" data-house="grif"><h3>Grifinória</h3><p>Coração valente aguenta mais porrada. Começa com vida máxima maior.</p><span class="tag">+15 de vida máxima</span></button>
-          <button class="house h-sons" data-house="sons"><h3>Sonserina</h3><p>Ambição vira dano. Seus feitiços de ataque acertam mais forte.</p><span class="tag">+2 de dano em ataques</span></button>
-          <button class="house h-corv" data-house="corv"><h3>Corvinal</h3><p>Mente afiada, mão cheia. Você compra uma carta a mais em todo turno.</p><span class="tag">+1 carta por turno</span></button>
-          <button class="house h-lufa" data-house="lufa"><h3>Lufa-Lufa</h3><p>Lealdade que cura. Recupera vida ao vencer cada combate e começa com uma poção.</p><span class="tag">Cura 4 ao vencer · +1 poção</span></button>
+          <button class="house h-grif" data-house="grif"><span class="mascot-stage" style="width:56px;height:56px;float:right"><span class="mascot3d small">🦁</span><span class="mascot-shadow"></span></span><h3>Grifinória</h3><p>Coração valente aguenta mais porrada. Começa com vida máxima maior.</p><span class="tag">+15 de vida máxima</span></button>
+          <button class="house h-sons" data-house="sons"><span class="mascot-stage" style="width:56px;height:56px;float:right"><span class="mascot3d small">🐍</span><span class="mascot-shadow"></span></span><h3>Sonserina</h3><p>Ambição vira dano. Seus feitiços de ataque acertam mais forte.</p><span class="tag">+2 de dano em ataques</span></button>
+          <button class="house h-corv" data-house="corv"><span class="mascot-stage" style="width:56px;height:56px;float:right"><span class="mascot3d small">🦅</span><span class="mascot-shadow"></span></span><h3>Corvinal</h3><p>Mente afiada, mão cheia. Você compra uma carta a mais em todo turno.</p><span class="tag">+1 carta por turno</span></button>
+          <button class="house h-lufa" data-house="lufa"><span class="mascot-stage" style="width:56px;height:56px;float:right"><span class="mascot3d small">🦡</span><span class="mascot-shadow"></span></span><h3>Lufa-Lufa</h3><p>Lealdade que cura. Recupera vida ao vencer cada combate e começa com uma poção.</p><span class="tag">Cura 4 ao vencer · +1 poção</span></button>
         </div>
         <div class="center" style="margin-top:18px"><button class="btn ghost" id="btn-ach-start">🏆 Ver conquistas</button></div>
       </section>
@@ -339,9 +415,15 @@
         <div class="progress" id="progress"></div>
         <div class="doors" id="doors"></div>
         <div id="relic-row" class="relics" style="margin-top:16px"></div>
+        <div class="mascot-wrap" id="mascot-map-wrap" style="display:none">
+          <div class="mascot-stage"><span class="mascot3d" id="mascot-map-art">🦁</span><span class="mascot-shadow"></span></div>
+          <div class="mascot-say"><span class="who" id="mascot-map-who">Mascote da casa</span><span id="mascot-map-say">Estou com você até o fundo da masmorra.</span></div>
+        </div>
         <div class="map-actions">
           <button class="btn" id="btn-marauder">🗺️ Abrir o Mapa do Maroto</button>
           <button class="btn ghost" id="btn-ach-map">🏆 Conquistas</button>
+          <button class="btn ghost" id="btn-rank-map">🏅 Ranking</button>
+          <button class="btn ghost" id="btn-save-exit">💾 Salvar e sair</button>
         </div>
         <div class="map-status" id="map-status"></div>
       </section>
@@ -362,6 +444,10 @@
           <div class="hand" id="hand"></div>
           <div class="log" id="log"></div>
           <div class="relics" id="combat-allies"></div>
+          <div class="mascot-wrap" id="mascot-combat-wrap" style="display:none; margin-top:0">
+            <div class="mascot-stage"><span class="mascot3d" id="mascot-combat-art">🦁</span><span class="mascot-shadow"></span></div>
+            <div class="mascot-say"><span class="who" id="mascot-combat-who">Mascote da casa</span><span id="mascot-combat-say">Vamos!</span></div>
+          </div>
           <div class="center"><button class="btn ghost small" id="btn-marauder-combat">🗺️ Ver o Mapa do Maroto</button></div>
         </div>
       </section>
@@ -381,6 +467,21 @@
         </div>
       </section>
 
+      <!-- RANKING -->
+      <section class="screen" id="scr-rank">
+        <div class="panel">
+          <h2 class="sec-title">🏅 Ranking da turma</h2>
+          <p class="sec-sub">Você contra seus amigos de Hogwarts: quem desceu mais fundo, quem zerou mais rápido e quem coleciona mais conquistas lendárias. Seus recordes ficam salvos neste aparelho.</p>
+          <div class="seg" id="rank-seg">
+            <button class="btn ghost sel" data-rank="floor">🌑 Mais longe</button>
+            <button class="btn ghost" data-rank="time">⏱ Zerou mais rápido</button>
+            <button class="btn ghost" data-rank="legendary">🌟 Conquistas lendárias</button>
+          </div>
+          <div id="rank-body"></div>
+          <div class="center" style="margin-top:16px"><button class="btn" id="btn-rank-back">Voltar</button></div>
+        </div>
+      </section>
+
       <!-- FIM -->
       <section class="screen" id="scr-end">
         <div class="panel center">
@@ -393,6 +494,7 @@
             <div class="stat deck"><div class="lbl">Inimigos derrotados</div><div class="val" id="end-kills">0</div></div>
           </div>
           <div id="end-extra" style="margin-bottom:6px"></div>
+          <button class="btn danger" id="btn-ngplus" style="display:none; margin-right:8px">✦ Novo Jogo+</button>
           <button class="btn" id="btn-again">Descer de novo</button>
         </div>
       </section>
@@ -448,10 +550,12 @@ var CARDS = {
   reparo:{name:"Reparo", type:"skill", cost:1, art:"🔧", heal:5, block:5, text:"Conserta tudo: cura 5 de vida e ganha 5 de Escudo."},
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
-  herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."}
+  herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
+  reversio:{name:"Reversio", type:"skill", cost:1, art:"↩️", counter:"reflect", text:"CONTRA-FEITIÇO: anula o próximo feitiço inimigo e REFLETE metade do dano de volta ao conjurador."},
+  protegoHorribilis:{name:"Protego Horribilis", type:"def", cost:1, art:"🔰", block:5, counter:"dark", text:"Ganha 5 de Escudo. CONTRA-FEITIÇO: bloqueia totalmente o próximo feitiço sombrio inimigo (Crucio, Avada Kedavra, maldições e Sectumsempra).", rare:true}
 };
 var CARD_POOL = Object.keys(CARDS).filter(function(k){ return !CARDS[k].rare; });
-var RARE_POOL = ["avada","bombarda","patronum","petrificus","crucio","imperio"];
+var RARE_POOL = ["avada","bombarda","patronum","petrificus","crucio","imperio","protegoHorribilis"];
 
 var POTIONS = {
   cura:{name:"Poção de Cura", art:"🧪", text:"Cura 15 de vida", use:function(){ healPlayer(15); }},
@@ -600,9 +704,228 @@ var ACHIEVEMENTS = [
   {id:"escolhido", tier:"lendaria", name:"O Escolhido", desc:"Derrote Lord Voldemort sem sofrer nenhum dano no duelo final. Só o Escolhido conseguiria."},
   {id:"perfeito", tier:"lendaria", name:"Descida Perfeita", desc:"Zere o jogo sem usar nenhuma poção e sem descansar nenhuma vez."},
   {id:"colecionador", tier:"lendaria", name:"Colecionador Supremo", desc:"Termine uma descida com 10 artefatos ou mais no bolso."},
-  {id:"familia", tier:"lendaria", name:"Ninguém Luta Sozinho", desc:"Derrote Voldemort com o Exército de Dumbledore completo e pelo menos 1 pet ao seu lado."}
+  {id:"familia", tier:"lendaria", name:"Ninguém Luta Sozinho", desc:"Derrote Voldemort com o Exército de Dumbledore completo e pelo menos 1 pet ao seu lado."},
+  {id:"contrafeiticeiro", tier:"rara", name:"Mestre dos Contra-Feitiços", desc:"Anule, bloqueie ou reflita 3 feitiços inimigos numa única descida com Reversio ou Protego Horribilis."}
 ];
 var ACH = { unlocked:{} };
+
+/* ================= VARINHAS PERSONALIZÁVEIS ================= */
+var WAND_WOODS = {
+  azevinho:{name:"Azevinho", desc:"Protetora e fiel em duelos — a madeira da varinha do Harry.", bonus:{dmg:1}},
+  carvalho:{name:"Carvalho", desc:"Firme como uma muralha de Hogwarts.", bonus:{startBlock:6}},
+  salgueiro:{name:"Salgueiro", desc:"Flexível, rápida e cheia de truques.", bonus:{luck:1}},
+  teixo:{name:"Teixo", desc:"A madeira de Você-Sabe-Quem. Poderosa — e cobra seu preço.", bonus:{dmg:2, maxHp:-5}}
+};
+var WAND_CORES = {
+  fenix:{name:"Pena de fênix", desc:"Poder bruto e uma lealdade raríssima.", bonus:{dmg:2}},
+  dragao:{name:"Fibra de coração de dragão", desc:"Magia que simplesmente não acaba.", bonus:{energy:1}},
+  unicornio:{name:"Pelo de unicórnio", desc:"A sorte sorri para quem empunha esta varinha.", bonus:{luck:3}},
+  testralio:{name:"Pelo de testrálio", desc:"Só quem já viu a morte entende esta varinha.", bonus:{dmg:1, luck:1}}
+};
+var WAND_LENS = {
+  curta:{name:"Curta · 24 cm", desc:"Ágil e esperta, perfeita para reflexos.", bonus:{luck:2}},
+  classica:{name:"Clássica · 28 cm", desc:"O equilíbrio dos grandes duelistas.", bonus:{dmg:1}},
+  longa:{name:"Longa · 33 cm", desc:"Um canal enorme de magia bruta.", bonus:{firstEnergy:1}}
+};
+var WAND_COLORS = {
+  mogno:{name:"Mogno avermelhado", css:"#c05a30", desc:"Quente e resistente.", bonus:{maxHp:5}},
+  ebano:{name:"Ébano negro", css:"#4a4a58", desc:"Sombria e cortante.", bonus:{dmg:1}},
+  marfim:{name:"Marfim claro", css:"#e8dcc0", desc:"Clara como um dia de sorte.", bonus:{luck:1}},
+  violeta:{name:"Violeta arcano", css:"#9b6dd6", desc:"Pulsa com magia protetora.", bonus:{startBlock:4}}
+};
+var BUILD_WAND = {wood:"azevinho", core:"fenix", len:"classica", color:"mogno"};
+function wandParts(w){ return [WAND_WOODS[w.wood], WAND_CORES[w.core], WAND_LENS[w.len], WAND_COLORS[w.color]]; }
+function wandBonus(w){
+  w = w || (S && S.wand) || BUILD_WAND;
+  var b={dmg:0, energy:0, firstEnergy:0, luck:0, maxHp:0, startBlock:0};
+  wandParts(w).forEach(function(p){ var pb=p.bonus||{}; Object.keys(b).forEach(function(k){ b[k]+= pb[k]||0; }); });
+  return b;
+}
+function wandName(w){ w=w||(S&&S.wand)||BUILD_WAND; return "Varinha de "+WAND_WOODS[w.wood].name.toLowerCase()+", núcleo de "+WAND_CORES[w.core].name.toLowerCase()+", "+WAND_LENS[w.len].name.toLowerCase()+", acabamento em "+WAND_COLORS[w.color].name.toLowerCase(); }
+function bonusText(b){
+  var out=[];
+  if(b.dmg) out.push((b.dmg>0?"+":"")+b.dmg+" de dano");
+  if(b.energy) out.push("+"+b.energy+" de Energia por turno");
+  if(b.firstEnergy) out.push("+"+b.firstEnergy+" de Energia no 1º turno");
+  if(b.luck) out.push((b.luck>0?"+":"")+b.luck+" de sorte em todo d20");
+  if(b.maxHp) out.push((b.maxHp>0?"+":"")+b.maxHp+" de vida máxima");
+  if(b.startBlock) out.push("+"+b.startBlock+" de Escudo no início de cada combate");
+  return out.length? out.join(" · ") : "sem bônus";
+}
+function renderWandBuilder(){
+  function fillPick(elId, dict, key){
+    var el=document.getElementById(elId); if(!el) return; el.innerHTML="";
+    Object.keys(dict).forEach(function(k){
+      var p=dict[k];
+      var btn=document.createElement("button");
+      btn.className="pick"+(BUILD_WAND[key]===k?" sel":"");
+      btn.innerHTML="<h3>"+p.name+"</h3><p>"+p.desc+"</p><span class='tag'>"+bonusText(p.bonus)+"</span>";
+      btn.onclick=function(){ BUILD_WAND[key]=k; renderWandBuilder(); };
+      el.appendChild(btn);
+    });
+  }
+  function fillSeg(elId, dict, key){
+    var el=document.getElementById(elId); if(!el) return; el.innerHTML="";
+    Object.keys(dict).forEach(function(k){
+      var p=dict[k];
+      var btn=document.createElement("button");
+      btn.className="btn ghost"+(BUILD_WAND[key]===k?" sel":"");
+      btn.textContent=p.name+" · "+bonusText(p.bonus);
+      btn.onclick=function(){ BUILD_WAND[key]=k; renderWandBuilder(); };
+      el.appendChild(btn);
+    });
+  }
+  fillPick("wand-wood", WAND_WOODS, "wood");
+  fillPick("wand-core", WAND_CORES, "core");
+  fillSeg("wand-len", WAND_LENS, "len");
+  fillSeg("wand-color", WAND_COLORS, "color");
+  var pv=document.getElementById("wand-preview");
+  if(pv) pv.innerHTML='<span style="color:'+WAND_COLORS[BUILD_WAND.color].css+'; text-shadow:0 0 14px '+WAND_COLORS[BUILD_WAND.color].css+'">🪄</span> <span style="font-size:1.1rem">✦</span>';
+  var sm=document.getElementById("wand-summary");
+  if(sm) sm.innerHTML="<b>"+wandName(BUILD_WAND)+"</b><br>Bônus totais: "+bonusText(wandBonus(BUILD_WAND));
+}
+
+/* ================= SALVAR PROGRESSO + RECORDES ================= */
+var SAVE_KEY="masmorras-magicas-save-v6", META_KEY="masmorras-magicas-meta-v6";
+var META={bestFloor:0, fastestWin:0, wins:0, dailyDone:{}};
+try{ var _m=JSON.parse(localStorage.getItem(META_KEY)||"null"); if(_m) META=_m; }catch(e){}
+function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
+function saveGame(){
+  if(!S || S.finished) return;
+  try{ localStorage.setItem(SAVE_KEY, JSON.stringify({S:S, unlocked:ACH.unlocked, savedAt:Date.now()})); }catch(e){}
+}
+function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
+function readSave(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); }catch(e){ return null; } }
+function legendaryCount(){ var n=0; ACHIEVEMENTS.forEach(function(a){ if(a.tier==="lendaria" && ACH.unlocked[a.id]) n++; }); return n; }
+function restoreSave(){
+  var data=readSave(); if(!data || !data.S) return false;
+  S=data.S; ACH.unlocked=data.unlocked||{};
+  document.getElementById("topbar").style.display="flex";
+  renderMascots(); updateTop();
+  toast("💾 Progresso restaurado — bom retorno à masmorra!");
+  if(S.mode==="bosrush"){ startRushBattle(); }
+  else showMap();
+  return true;
+}
+function refreshStartMeta(){
+  var banner=document.getElementById("save-banner");
+  var data=readSave();
+  if(banner){
+    if(data && data.S){
+      banner.style.display="block";
+      var d=data.S;
+      document.getElementById("save-info").textContent="Casa "+(HOUSE_NAMES[d.house]||d.house)+" · andar "+(Math.min(d.floor+1,60))+" de 60 · "+(d.deck?d.deck.length:0)+" cartas · "+Object.keys(data.unlocked||{}).length+" conquistas · modo "+modeLabel(d)+(d.ngLevel?" · Novo Jogo+"+d.ngLevel:"")+". Salvo neste aparelho — feche e volte quando quiser.";
+    } else banner.style.display="none";
+  }
+  var di=document.getElementById("daily-info");
+  if(di){
+    var mod=DAILY_MODS[dailyModIndex()];
+    di.innerHTML="Hoje ("+todayStr()+"): <b>"+mod.name+"</b> — "+mod.desc+" Masmorra gerada pela semente do dia, igual pra todo mundo hoje."+(META.dailyDone[todayStr()]?" <b>Recompensa exclusiva de hoje já coletada ✓</b>":" Vença um chefão no desafio para coletar a <b>recompensa exclusiva do dia</b>.");
+  }
+}
+function modeLabel(s){
+  if(!s) return "Normal";
+  if(s.mode==="daily") return "Desafio Diário";
+  if(s.mode==="bosrush") return "Chefão Rush";
+  if(s.mode==="hard") return "Difícil";
+  return "Normal";
+}
+
+/* ================= DESAFIO DIÁRIO ================= */
+function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+var DAILY_MODS=[
+  {name:"Dia de Fogo", desc:"Seus ataques causam +2 de dano.", dmg:2},
+  {name:"Dia da Sorte", desc:"+2 de sorte em todo d20.", luck:2},
+  {name:"Dia de Ouro", desc:"Combates rendem +50% de Galeões.", gold:1.5},
+  {name:"Dia da Vitalidade", desc:"+20 de vida máxima.", maxHp:20},
+  {name:"Dia da Energia", desc:"+1 de Energia em todo turno.", energy:1}
+];
+function dailyModIndex(){ var n=Math.floor(Date.now()/86400000); return ((n%DAILY_MODS.length)+DAILY_MODS.length)%DAILY_MODS.length; }
+function dailyMod(){ return DAILY_MODS[dailyModIndex()]; }
+function dailyLuck(){ return (S && S.mode==="daily")? (dailyMod().luck||0):0; }
+var seedRand=null;
+function mulberry32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function hashStr(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+
+/* ================= MASCOTES DAS CASAS ================= */
+var MASCOTS={
+  grif:{art:"🦁", name:"Leão da Grifinória", idle:"Coragem, bruxo. Eu rugo por você.", win:["RUGIDO DE VITÓRIA! 🦁","É assim que um leão luta!","Grifinória se orgulha de você!"], hurt:["Ai! Segura firme, bruxo!","Um leão não desiste — levanta!","Doeu, mas a gente continua!"]},
+  sons:{art:"🐍", name:"Serpente da Sonserina", idle:"Astúcia vence força bruta. Eu observo tudo.", win:["Sssimplesmente perfeito. 🐍","Vitória com estilo, como deve ser.","Sonserina aplaude em silêncio."], hurt:["Sss… isso vai ter volta.","Recue, recomponha, revide.","Uma serpente ferida é mais perigosa."]},
+  corv:{art:"🦅", name:"Águia da Corvinal", idle:"Calculei 14 desfechos. Em 13, você vence.", win:["Exatamente como eu calculei. 🦅","Brilhante. Simplesmente brilhante.","Corvinal registra: vitória elegante."], hurt:["Recalibrando a estratégia…","Interessante. E doloroso.","Anotado: evitar isso da próxima vez."]},
+  lufa:{art:"🦡", name:"Texugo da Lufa-Lufa", idle:"Estou bem aqui do seu ladinho, sempre.", win:["A gente conseguiu! 🦡","Viu? Quem trabalha junto, vence!","Lufa-Lufa comemora com você!"], hurt:["Ai, ai… tô aqui, não desiste!","Respira. Eu seguro sua mão.","Você é mais forte do que pensa!"]}
+};
+function renderMascots(){
+  if(!S) return;
+  var m=MASCOTS[S.house]; if(!m) return;
+  [["mascot-map-wrap","mascot-map-art","mascot-map-who","mascot-map-say"],["mascot-combat-wrap","mascot-combat-art","mascot-combat-who","mascot-combat-say"]].forEach(function(ids){
+    var wrap=document.getElementById(ids[0]); if(!wrap) return;
+    wrap.style.display="flex";
+    document.getElementById(ids[1]).textContent=m.art;
+    document.getElementById(ids[2]).textContent="Mascote · "+m.name;
+    document.getElementById(ids[3]).textContent=m.idle;
+  });
+}
+function mascotReact(kind){
+  if(!S) return;
+  var m=MASCOTS[S.house]; if(!m) return;
+  var line=pick(kind==="win"? m.win : m.hurt);
+  ["mascot-map-art","mascot-combat-art"].forEach(function(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.classList.remove("react-win","react-hurt"); void el.offsetWidth;
+    el.classList.add(kind==="win"?"react-win":"react-hurt");
+    setTimeout(function(){ el.classList.remove("react-win","react-hurt"); }, 900);
+  });
+  ["mascot-map-say","mascot-combat-say"].forEach(function(id){ var el=document.getElementById(id); if(el) el.textContent=line; });
+}
+
+/* ================= RANKING ================= */
+var FRIENDS=[
+  {name:"Cedrico Diggory", floor:58, time:2400, legendary:4},
+  {name:"Hermione Granger", floor:52, time:2640, legendary:3},
+  {name:"Gina Weasley", floor:47, time:3180, legendary:2},
+  {name:"Draco Malfoy", floor:44, time:0, legendary:1},
+  {name:"Luna Lovegood", floor:41, time:0, legendary:2},
+  {name:"Rony Weasley", floor:39, time:0, legendary:1},
+  {name:"Neville Longbottom", floor:33, time:0, legendary:0}
+];
+var RANK_FROM="scr-start", RANK_CAT="floor";
+function fmtTime(sec){ if(!sec) return "—"; var m=Math.floor(sec/60), s=sec%60; return m+"min "+String(s).padStart(2,"0")+"s"; }
+function showRank(from){ if(from) RANK_FROM=from; renderRank(); show("scr-rank"); }
+function renderRank(){
+  var rows=FRIENDS.map(function(f){ return {name:f.name, floor:f.floor, time:f.time, legendary:f.legendary, me:false}; });
+  rows.push({name:"Você", floor:META.bestFloor, time:META.fastestWin, legendary:legendaryCount(), me:true});
+  if(RANK_CAT==="floor") rows.sort(function(a,b){ return b.floor-a.floor; });
+  else if(RANK_CAT==="legendary") rows.sort(function(a,b){ return b.legendary-a.legendary || b.floor-a.floor; });
+  else rows.sort(function(a,b){ var ta=a.time||999999, tb=b.time||999999; return ta-tb; });
+  var val=function(r){ return RANK_CAT==="floor"? ("andar "+r.floor+" / 60") : RANK_CAT==="legendary"? (r.legendary+" lendária(s)") : (r.time? "zerou em "+fmtTime(r.time) : "ainda não zerou"); };
+  var medals=["🥇","🥈","🥉"];
+  var html='<table class="rank-table"><tr><th>#</th><th>Bruxo</th><th>'+(RANK_CAT==="floor"?"Mais longe":RANK_CAT==="legendary"?"Conquistas lendárias":"Zerou mais rápido")+'</th></tr>';
+  rows.forEach(function(r,i){ html+='<tr class="'+(r.me?"me":"")+'"><td class="pos">'+(medals[i]||(i+1)+"º")+'</td><td>'+r.name+(r.me?" (você)":"")+'</td><td>'+val(r)+'</td></tr>'; });
+  html+='</table><p class="sec-sub" style="margin-top:10px">Seus recordes: andar mais longe <b>'+META.bestFloor+'</b> · vitórias <b>'+META.wins+'</b> · melhor tempo <b>'+fmtTime(META.fastestWin)+'</b> · conquistas lendárias <b>'+legendaryCount()+'</b>.</p>';
+  document.getElementById("rank-body").innerHTML=html;
+  document.querySelectorAll("#rank-seg .btn").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-rank")===RANK_CAT); });
+}
+
+/* ================= MODOS: DIFÍCIL, NOVO JOGO+, CHEFÃO RUSH ================= */
+var PENDING_MODE="normal";
+function foeScale(){ if(!S) return 1; return 1 + (S.mode==="hard"?0.5:0) + (S.ngLevel||0)*0.4 + (S.mode==="bosrush"? (S.rushStep||0)*0.06 : 0); }
+function foeDmgBonus(){ if(!S) return 0; return (S.mode==="hard"?2:0) + (S.ngLevel||0); }
+function startRushBattle(){
+  if(!S) return;
+  if((S.rushStep||0)>=BOSSES.length){ endGame(true); return; }
+  var body=document.getElementById("panel-body");
+  var b=BOSSES[S.rushStep];
+  body.innerHTML='<div class="center" style="font-size:2.6rem">'+b.art+'</div><h2 class="sec-title center">Chefão Rush — '+(S.rushStep+1)+' de '+BOSSES.length+'</h2><p class="sec-sub center">Sem salas, sem descanso, sem piedade: só chefões, um atrás do outro. Próximo: <b>'+b.name+'</b> ('+Math.round(b.hp*foeScale())+' de vida). Entre um chefão e outro você recupera 25% da vida e escolhe um feitiço.</p><div class="center"><button class="btn danger" id="btn-rush-go" style="font-size:1.05rem; padding:12px 22px">Enfrentar '+b.name+'</button></div>';
+  show("scr-panel");
+  document.getElementById("btn-rush-go").onclick=function(){ startCombat("rush"); };
+  saveGame();
+}
+function startNGPlus(){
+  if(!S) return;
+  var keep={house:S.house, deck:JSON.parse(JSON.stringify(S.deck)), relics:JSON.parse(JSON.stringify(S.relics)), wand:JSON.parse(JSON.stringify(S.wand||BUILD_WAND)), mode:(S.mode==="hard"?"hard":"normal"), ng:(S.ngLevel||0)+1};
+  newGame(keep.house, {mode:keep.mode, ngLevel:keep.ng, keepDeck:keep.deck, keepRelics:keep.relics, wand:keep.wand});
+  toast("✦ Novo Jogo+"+keep.ng+": monstros bem mais fortes — mas suas cartas e artefatos ficaram!");
+}
 
 var EVENTS = [
   {title:"A Fonte dos Desejos", art:"⛲", text:"Uma fonte antiga borbulha com água prateada. Uma placa diz: “jogue uma moeda”.",
@@ -643,10 +966,17 @@ var C = null;   // estado do combate
 var TOTAL_FLOORS = 60;
 var MARAUDER_COST = 400;
 
-function rnd(n){ return Math.floor(Math.random()*n); }
+function rnd(n){ var r=(typeof seedRand!=="undefined" && seedRand)? seedRand() : Math.random(); return Math.floor(r*n); }
 function pick(arr){ return arr[rnd(arr.length)]; }
 function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function rollDie(sides){ return 1+rnd(sides); }
+function rollDie(sides){
+  var r=1+rnd(sides);
+  if(sides===20 && typeof S!=="undefined" && S){
+    r+= wandBonus().luck + dailyLuck();
+    if(S.relics && S.relics.some(function(x){ return x.id==="diaria"; })) r+=1;
+  }
+  return r;
+}
 function mkCard(key){ return {key:key, up:false}; }
 function hasRelic(id){ return S.relics.some(function(r){ return r.id===id; }); }
 function addPotion(k){ S.potions.push(k); }
@@ -659,19 +989,31 @@ function starterDeck(){
   return d;
 }
 
-function newGame(house){
+function newGame(house, opts){
+  opts=opts||{};
+  var mode=opts.mode||PENDING_MODE||"normal";
+  var wand=opts.wand? JSON.parse(JSON.stringify(opts.wand)) : JSON.parse(JSON.stringify(BUILD_WAND));
+  var wb=wandBonus(wand);
   S = { house:house, hp:70, maxHp:70, gold:60, goldEarned:0, floor:0, kills:0,
-        deck:starterDeck(), potions:[], relics:[], stoneUsed:false, pendingChoice:false,
+        deck:opts.keepDeck? JSON.parse(JSON.stringify(opts.keepDeck)) : starterDeck(), potions:[], relics:opts.keepRelics? JSON.parse(JSON.stringify(opts.keepRelics)) : [], stoneUsed:false, pendingChoice:false,
         pets:[], allies:[], patronus:null, patronusKnown:false, horcruxes:0, bank:0,
         housePoints:0, rivals:{}, profJust:false, hasMarauder:false,
-        stats:{potions:0, rests:0, quidditchBest:0}, route:[] };
+        stats:{potions:0, rests:0, quidditchBest:0}, route:[],
+        mode:mode, ngLevel:opts.ngLevel||0, wand:wand, rushStep:0, startedAt:Date.now(), finished:false, dailyDate:(mode==="daily"? todayStr() : null) };
   ["grif","sons","corv","lufa"].forEach(function(k){ if(k!==house) S.rivals[k]=0; });
   if(house==="grif"){ S.maxHp+=15; S.hp+=15; }
   if(house==="lufa"){ S.potions.push("cura"); }
+  S.maxHp+=wb.maxHp; S.hp+=wb.maxHp;
+  if(mode==="daily"){ S.maxHp+= (dailyMod().maxHp||0); S.hp+= (dailyMod().maxHp||0); }
+  if(mode==="daily"){ seedRand=mulberry32(hashStr("masmorras-"+todayStr())); }
   for(var f=0;f<TOTAL_FLOORS;f++) S.route.push(genOptions(f));
+  seedRand=null;
   document.getElementById("topbar").style.display="flex";
+  renderMascots();
+  if(mode==="bosrush"){ saveGame(); startRushBattle(); updateTop(); return; }
   showMap();
   updateTop();
+  saveGame();
 }
 
 function updateTop(){
@@ -734,6 +1076,7 @@ function genOptions(f){
 }
 function showMap(){
   show("scr-map");
+  renderMascots(); saveGame();
   var next=S.floor; // próximo andar a enfrentar (0-based)
   document.getElementById("map-title").innerHTML =
     '<span class="act-badge">'+actOf(next).name+'</span><br>' +
@@ -770,6 +1113,8 @@ function showMap(){
   if(S.allies.length) lines.push("🧑‍🤝‍🧑 <span><b>Exército de Dumbledore:</b> "+S.allies.map(function(k){ return ALLIES[k].name.split(" ")[0]; }).join(", ")+"</span>");
   if(S.bank>0) lines.push("🏦 <span><b>Cofre em Gringotes:</b> "+S.bank+" Galeões rendendo +5% por andar.</span>");
   lines.push(S.hasMarauder ? "🗺️ <span><b>Mapa do Maroto:</b> seu — abra quando quiser e navegue pela masmorra.</span>" : "🗺️ <span><b>Mapa do Maroto:</b> ainda não é seu — à venda por <b>"+MARAUDER_COST+" Galeões</b> no Beco Diagonal.</span>");
+  lines.push("🪄 <span><b>Sua varinha:</b> "+wandName()+" — "+bonusText(wandBonus())+". Troque madeira, núcleo, comprimento ou cor na Olivaras do Beco Diagonal.</span>");
+  lines.push("⚔️ <span><b>Modo:</b> "+modeLabel(S)+(S.ngLevel?" · <b>Novo Jogo+"+S.ngLevel+"</b> (monstros bem mais fortes)":"")+(S.mode==="daily"?" · "+dailyMod().name+" ("+S.dailyDate+")":"")+" · 💾 <b>Progresso salvo automaticamente</b> neste aparelho.</span>");
   ms.innerHTML=lines.map(function(l){ return "<div>"+l+"</div>"; }).join("");
   var mb=document.getElementById("btn-marauder");
   if(mb) mb.textContent = S.hasMarauder ? "🗺️ Abrir o Mapa do Maroto" : "🗺️ Comprar o Mapa do Maroto · "+MARAUDER_COST+" G";
@@ -789,6 +1134,7 @@ function enterRoom(kind){
   if(kind==="battle") startCombat("battle");
   else if(kind==="elite") startCombat("elite");
   else if(kind==="boss") startCombat(f===TOTAL_FLOORS-1?"final":"boss");
+  else if(kind==="rush") startCombat("rush");
   else if(kind==="horcrux") startCombat("horcrux");
   else if(kind==="forest") startCombat("forest");
   else if(kind==="shop") showShop();
@@ -826,13 +1172,16 @@ function startCombat(tier){
   else if(tier==="forest"){ foes.push(makeFoe(pick(ELITES),2+Math.floor(S.floor/6))); foes.push(makeFoe(pick(ENEMIES),2+Math.floor(S.floor/5))); }
   else if(tier==="horcrux"){ foes.push(makeFoe(HORCRUXES[HORCRUX_FLOORS.indexOf(S.floor)].guardian,1)); }
   else if(tier==="boss"){ foes.push(makeFoe(BOSSES[Math.min(4, Math.floor(S.floor/10))],1)); }
+  else if(tier==="rush"){ foes.push(makeFoe(BOSSES[Math.min(5, S.rushStep||0)],1)); }
   else { foes.push(makeFoe(BOSSES[5],1)); }
   C = { tier:tier, foes:foes, drawPile:shuffle(S.deck.slice()), hand:[], discard:[],
-        energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false, tookDamage:false };
+        energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false, tookDamage:false,
+        counterReflect:false, counterDark:false };
   if(hasAlly("luna")){ C.foes.forEach(function(f){ f.weak=2; }); }
   show("scr-combat");
   document.getElementById("log").innerHTML="";
   log(tier==="final" ? "Lord Voldemort se ergue das sombras. “Você veio morrer, garoto?”" :
+      tier==="rush" ? "Chefão Rush — "+(S.rushStep+1)+" de "+BOSSES.length+": o chefão avança sem dar tempo de respirar!" :
       tier==="boss" ? "Um chefão bloqueia a passagem!" :
       tier==="horcrux" ? "O guardião da Horcrux surge para proteger a alma do Lorde das Trevas!" :
       tier==="forest" ? "A Floresta Proibida cospe suas piores criaturas em você!" :
@@ -842,10 +1191,15 @@ function startCombat(tier){
   startTurn(true);
 }
 function makeFoe(base, lvl){
-  var hp = base.hp + (lvl-1)*8 + rnd(5);
+  var hp = Math.round((base.hp + (lvl-1)*8 + rnd(5)) * foeScale());
   return { name:base.name, art:base.art, hp:hp, maxHp:hp, moves:base.moves, intent:null,
-           block:0, poison:0, weak:0, str:0, stunned:false, boss:(base.hp>=48) };
+           block:0, poison:0, weak:0, str:0, stunned:false, boss:(base.hp>=48), dmgBonus:foeDmgBonus() };
 }
+/* ---------- contra-feitiços ---------- */
+function foeMoveIsSpell(m){ return /Crucio|Avada|Maldi|Sectumsempra|Feitiço|Fogo Negro|Legião|Explosão Arcana|Corte Sombrio|Corte Silencioso|Dreno|Toque Flamejante|Sopro Sombrio|Visão do Futuro|Duelo Sombrio|Duelo Lendário|Grito Espectral/i.test(m[0]); }
+function foeMoveIsDark(m){ return /Crucio|Avada|Maldi|Sectumsempra/i.test(m[0]); }
+var COUNTER_PAIRS={"Avada Kedavra":"Protego Horribilis","Crucio":"Reversio","Sectumsempra":"Protego Horribilis","Maldição":"Reversio","Feitiço Sombrio":"Reversio","Fogo Negro":"Protego Horribilis","Legião Sombria":"Reversio"};
+function counterNameFor(m){ var keys=Object.keys(COUNTER_PAIRS); for(var i=0;i<keys.length;i++){ if(m[0].indexOf(keys[i])===0) return COUNTER_PAIRS[keys[i]]; } return "seu contra-feitiço"; }
 function chooseIntent(f){
   if(f.stunned){ f.intent={label:"Petrificado — perde o turno", kind:"stun"}; return; }
   var m=pick(f.moves);
@@ -854,15 +1208,19 @@ function chooseIntent(f){
 function moveLabel(f,m){
   if(m[2]==="block") return m[0]+": ganha "+m[3]+" de Escudo";
   if(m[2]==="str") return m[0]+": fica mais forte";
-  var d=m[1]+f.str-(f.weak||0);
+  var d=m[1]+f.str+(f.dmgBonus||0)-(f.weak||0);
   var s=m[0]+": "+Math.max(0,d)+" de dano";
   if(m[2]==="poison") s+=" + veneno";
   if(m[2]==="weak") s+=" + fraqueza";
+  if(m[1]>0 && foeMoveIsSpell(m)) s+=" · ✦ feitiço (contra-feitiço pode anular)";
   return s;
 }
 function startTurn(first){
   C.turn++;
-  C.energy=3; C.block=0;
+  var wb=wandBonus();
+  C.energy=3 + wb.energy + (S.mode==="daily"? (dailyMod().energy||0):0); C.block=0;
+  if(C.turn===1 && wb.firstEnergy){ C.energy+=wb.firstEnergy; log("Sua varinha longa canaliza magia extra: +"+wb.firstEnergy+" de Energia neste turno.","sys"); }
+  if(C.turn===1 && wb.startBlock){ C.block+=wb.startBlock; log("Sua varinha te protege: +"+wb.startBlock+" de Escudo.","sys"); }
   if(C.turn===1 && hasRelic("firebolt")){ C.energy+=1; log("A Firebolt acelera sua magia: +1 de Energia neste turno.","sys"); }
   if(!first && C.playerWeak){ C.energy=2; C.playerWeak=false; log("A fraqueza pesa: apenas 2 de Energia neste turno.","sys"); }
   if(first && hasRelic("capa")){ C.block+=6; log("A Capa da Invisibilidade te cobre: +6 de Escudo.","sys"); }
@@ -909,7 +1267,7 @@ function playCard(idx){
   if(def.cost>C.energy){ log("Energia insuficiente para "+def.name+".","sys"); return; }
   C.energy-=def.cost;
   C.hand.splice(idx,1); C.discard.push(c);
-  var dmgBonus = (S.house==="sons"?2:0) + (hasRelic("varinha")?1:0) + (hasRelic("taca")?1:0) + C.strBonus;
+  var dmgBonus = (S.house==="sons"?2:0) + (hasRelic("varinha")?1:0) + (hasRelic("taca")?1:0) + C.strBonus + wandBonus().dmg + (S.mode==="daily"? (dailyMod().dmg||0):0) + (hasRelic("diaria")?1:0);
   if(def.dmg){
     var targets = def.all ? C.foes.filter(function(f){return f.hp>0;}) : [firstAliveFoe()];
     targets.forEach(function(f){
@@ -933,6 +1291,8 @@ function playCard(idx){
   if(def.stun){ var f=firstAliveFoe(); if(f){ f.stunned=true; chooseIntent(f); log(f.name+" foi petrificado e perderá o turno!","sys"); } }
   if(def.weakAll){ C.foes.forEach(function(f){ f.weak=Math.max(f.weak||0,def.weakAll); }); log("Todos os inimigos ficam confusos e mais fracos.","sys"); }
   if(def.cleanse){ log("O Patronus afasta as trevas: venenos e fraquezas removidos.","heal"); }
+  if(def.counter==="reflect"){ C.counterReflect=true; log("Você arma o contra-feitiço <b>Reversio</b>: o próximo feitiço inimigo será ANULADO e metade do dano volta pra ele.","sys"); }
+  if(def.counter==="dark"){ C.counterDark=true; log("Você ergue <b>Protego Horribilis</b>: o próximo feitiço sombrio inimigo será totalmente BLOQUEADO.","sys"); }
   checkCombatEnd();
   renderCombat();
 }
@@ -945,7 +1305,7 @@ function hurtFoe(f, dmg){
 }
 function hurtPlayer(dmg, ignoreBlock){
   if(!ignoreBlock && C && C.block>0){ var absorbed=Math.min(C.block,dmg); C.block-=absorbed; dmg-=absorbed; if(absorbed>0) log("Seu escudo absorve "+absorbed+" de dano.","sys"); }
-  if(dmg>0){ S.hp-=dmg; if(C && !C.over) C.tookDamage=true; log("Você sofre <span class='dmg'>"+dmg+" de dano</span>."); }
+  if(dmg>0){ S.hp-=dmg; if(C && !C.over) C.tookDamage=true; log("Você sofre <span class='dmg'>"+dmg+" de dano</span>."); if(S.hp>0) mascotReact("hurt"); }
   if(S.hp<=0){
     if(hasRelic("pedra") && !S.stoneUsed){ S.stoneUsed=true; S.hp=Math.floor(S.maxHp*0.3); log("A Pedra da Ressurreição brilha: você volta à vida com "+S.hp+" de vida!","sys"); }
   }
@@ -972,7 +1332,18 @@ function endTurn(){
     if(m[2]==="block"){ f.block+=m[3]; log(f.name+" usa "+m[0]+" e ganha "+m[3]+" de Escudo.","sys"); }
     else if(m[2]==="str"){ f.str+=m[3]; log(f.name+" usa "+m[0]+" e fica mais forte (+"+m[3]+").","sys"); }
     else {
-      var dmg=Math.max(0, m[1]+f.str-(f.weak||0)-(hasPet("gato")?1:0));
+      var dmg=Math.max(0, m[1]+f.str+(f.dmgBonus||0)-(f.weak||0)-(hasPet("gato")?1:0));
+      if(foeMoveIsSpell(m) && (C.counterReflect || (C.counterDark && foeMoveIsDark(m)))){
+        var wasReflect=C.counterReflect;
+        if(wasReflect) C.counterReflect=false; else C.counterDark=false;
+        S.stats.counters=(S.stats.counters||0)+1;
+        if(S.stats.counters>=3) unlock("contrafeiticeiro");
+        log(f.name+" conjura <b>"+m[0]+"</b> — mas <b>"+counterNameFor(m)+"</b> "+(wasReflect?"ANULA o feitiço no ar!":"BLOQUEIA o feitiço sombrio por completo!"),"sys");
+        if(wasReflect){ var rd=Math.max(1, Math.floor(dmg/2)); hurtFoe(f, rd); log("O feitiço volta contra o conjurador: <span class='dmg'>"+rd+" de dano refletido</span> em "+f.name+"!","dmg"); mascotReact("win"); }
+        f.weak=0;
+        if(checkCombatEnd()){ /* vitória por reflexão */ }
+        return;
+      }
       log(f.name+" usa <b>"+m[0]+"</b>.","sys");
       hurtPlayer(dmg);
       if(m[2]==="poison"){ if(hasRelic("bezoar")){ log("O Bezoar neutraliza o veneno em você!","heal"); } else { C.playerPoison=(C.playerPoison||0)+m[3]; log("Você foi envenenado! ("+C.playerPoison+")","dmg"); } }
@@ -996,6 +1367,7 @@ function combatWin(){
   if(C.over) return; C.over=true;
   var dead=C.foes.length; S.kills+=dead;
   var gold = C.tier==="battle"? 18+rnd(15) : C.tier==="elite"? 45+rnd(20) : C.tier==="boss"? 80 : C.tier==="horcrux"? 90 : C.tier==="forest"? 70+rnd(30) : 150;
+  if(S.mode==="daily") gold=Math.floor(gold*(dailyMod().gold||1));
   if(hasRelic("pomo")) gold=Math.floor(gold*1.25);
   if(hasRelic("taca")) gold=Math.floor(gold*1.1);
   S.gold+=gold; S.goldEarned+=gold;
@@ -1003,9 +1375,16 @@ function combatWin(){
   S.housePoints+=pts;
   if(S.house==="lufa"){ S.hp=Math.min(S.maxHp,S.hp+4); }
   unlock("primeira-vitoria");
+  mascotReact("win");
+  if(S.floor+1>META.bestFloor){ META.bestFloor=S.floor+1; saveMeta(); }
   if(S.kills>=25) unlock("cacador");
-  if(C.tier==="boss") unlock("chefao");
-  if((C.tier==="boss"||C.tier==="horcrux") && !C.tookDamage) unlock("intocavel");
+  if(C.tier==="boss"||C.tier==="rush") unlock("chefao");
+  if(S.mode==="daily" && (C.tier==="boss"||C.tier==="horcrux"||C.tier==="final"||C.tier==="rush") && !META.dailyDone[todayStr()] && !hasRelic("diaria")){
+    META.dailyDone[todayStr()]=true; saveMeta();
+    S.relics.push({id:"diaria", name:"Amuleto do Dia "+todayStr(), text:"RECOMPENSA EXCLUSIVA do Desafio Diário de "+todayStr()+": +1 de dano em ataques e +1 de sorte em todo d20 nesta descida."});
+    toast("📅 Recompensa exclusiva do dia coletada: <b>Amuleto do Dia</b>!");
+  }
+  if((C.tier==="boss"||C.tier==="horcrux"||C.tier==="rush") && !C.tookDamage) unlock("intocavel");
   if(C.tier==="final" && !C.tookDamage) unlock("escolhido");
   if(C.tier==="horcrux"){
     S.horcruxes++;
@@ -1039,7 +1418,12 @@ function renderCombat(){
     zone.appendChild(d);
   });
   document.getElementById("energy-orb").textContent=C.energy;
-  document.getElementById("block-badge").textContent = C.block>0 ? "Escudo: "+C.block : (C.playerPoison>0 ? "Envenenado: "+C.playerPoison : "");
+  var bb=[];
+  if(C.block>0) bb.push("Escudo: "+C.block);
+  if(C.playerPoison>0) bb.push("Envenenado: "+C.playerPoison);
+  if(C.counterReflect) bb.push("↩️ Reversio armado");
+  if(C.counterDark) bb.push("🔰 Protego Horribilis armado");
+  document.getElementById("block-badge").textContent = bb.join(" · ");
   document.getElementById("pile-draw").textContent=C.drawPile.length;
   document.getElementById("pile-discard").textContent=C.discard.length;
   var hand=document.getElementById("hand"); hand.innerHTML="";
@@ -1090,7 +1474,7 @@ function rewardChoices(rareBoost){
   while(out.length<3){ var k=pick(pool); if(out.indexOf(k)<0) out.push(k); }
   return out.map(mkCard);
 }
-function bigTier(){ return C.tier==="elite"||C.tier==="boss"||C.tier==="final"||C.tier==="horcrux"||C.tier==="forest"; }
+function bigTier(){ return C.tier==="elite"||C.tier==="boss"||C.tier==="final"||C.tier==="horcrux"||C.tier==="forest"||C.tier==="rush"; }
 function showReward(gold){
   var body=document.getElementById("panel-body");
   var choices=rewardChoices(C.tier==="elite"||C.tier==="forest"||C.tier==="horcrux");
@@ -1150,6 +1534,13 @@ function gainCardChoice(fromEvent){
 function finishRoom(){
   if(S.hp<=0){ endGame(false); return; }
   if(C && C.tier==="final"){ endGame(true); return; }
+  if(S.mode==="bosrush" && C && C.tier==="rush"){
+    S.rushStep=(S.rushStep||0)+1; S.floor=S.rushStep;
+    if(S.rushStep>=BOSSES.length){ endGame(true); return; }
+    var healR=Math.floor(S.maxHp*0.25); S.hp=Math.min(S.maxHp, S.hp+healR);
+    toast("☠ Chefão derrotado! Você recupera "+healR+" de vida. Faltam "+(BOSSES.length-S.rushStep)+"…");
+    saveGame(); startRushBattle(); return;
+  }
   advanceFloor();
 }
 
@@ -1213,6 +1604,7 @@ function showShop(){
   var shopPet = availP.length? pick(availP) : null;
   if(shopPet){ html+='<div class="shop-item"><h4>'+PETS[shopPet].art+" "+PETS[shopPet].name+'</h4><p>'+PETS[shopPet].text+'</p><button class="btn small" data-shop-pet="'+shopPet+'" data-price="'+PETS[shopPet].cost+'">Adotar · <span class="price">'+PETS[shopPet].cost+' G</span></button></div>'; }
   if(!S.hasMarauder){ var mp=MARAUDER_COST; if(hasRelic("chave")) mp=Math.floor(mp*0.8); html+='<div class="shop-item" style="border-color:var(--gold)"><h4>🗺️ Mapa do Maroto</h4><p>Item único e lendário. Revela a masmorra inteira, mostra as pegadas se movendo e deixa você navegar tocando na sala do seu andar. Sem ele, nada de mapa.</p><button class="btn small" data-shop-marauder="1" data-price="'+mp+'">Comprar · <span class="price">'+mp+' G</span></button></div>'; } else { html+='<div class="shop-item"><h4>🗺️ Mapa do Maroto</h4><p>Você já tem o mapa. “Eu juro solenemente que não vou fazer nada de bom.”</p><span class="chip good">Já é seu</span></div>'; }
+  html+='<div class="shop-item" style="border-color:var(--purple)"><h4>🪄 Olivaras — Retocar a varinha</h4><p>Sua varinha atual: '+wandName()+'. Troque a madeira, o núcleo, o comprimento ou a cor — cada troca muda os bônus na hora. 100 G por troca.</p><button class="btn small" data-shop-wand="1">Abrir a Olivaras</button></div>';
   html+='<div class="shop-item"><h4>🗑️ Esquecer feitiço</h4><p>Remove 1 carta fraca do baralho (a primeira Expelliarmus/Protego).</p><button class="btn small" data-shop-remove="1" data-price="50">Remover · <span class="price">50 G</span></button></div>';
   html+='</div>';
   html+='<div class="panel" style="background:var(--bg2); margin-top:14px; padding:14px"><h3 style="margin-bottom:4px">🏦 Banco Gringotes</h3><p style="color:var(--muted); font-size:.86rem; margin:0 0 10px; line-height:1.45">Os duendes guardam seu ouro num cofre fundo — e ele <b>rende +5% a cada andar</b> enquanto estiver lá. Cofre: <span class="price" id="bank-amt">'+S.bank+' G</span> · No bolso: <span class="price" id="bank-gold">'+S.gold+' G</span></p><div class="choices" style="justify-content:flex-start; margin-top:0"><button class="btn small" id="bank-dep">Depositar 100</button><button class="btn small" id="bank-depall">Depositar tudo</button><button class="btn small ghost" id="bank-wd">Sacar tudo</button></div></div>';
@@ -1237,6 +1629,8 @@ function showShop(){
   if(shopPet) buy(body.querySelector('[data-shop-pet]'), function(){ S.pets.push(shopPet); if(S.pets.length>=3) unlock("domador"); });
   var marauderBtn=body.querySelector('[data-shop-marauder]');
   if(marauderBtn) buy(marauderBtn, function(){ S.hasMarauder=true; toast("🗺️ Você comprou o <b>Mapa do Maroto</b>!"); });
+  var wandBtn=body.querySelector('[data-shop-wand]');
+  if(wandBtn) wandBtn.onclick=function(){ showWandShop(); };
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
     if(idx>=0) S.deck.splice(idx,1);
@@ -1245,6 +1639,39 @@ function showShop(){
   document.getElementById("bank-depall").onclick=function(){ if(S.gold>0){ S.bank+=S.gold; S.gold=0; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("bank-wd").onclick=function(){ if(S.bank>0){ S.gold+=S.bank; S.bank=0; updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("btn-leave-shop").onclick=function(){ advanceFloor(); };
+  updateTop();
+}
+
+/* ================= OLIVARAS (trocar a varinha) ================= */
+var WAND_SWAP_COST=100;
+function showWandShop(){
+  var body=document.getElementById("panel-body");
+  var groups=[["wood","Madeira",WAND_WOODS],["core","Núcleo",WAND_CORES],["len","Comprimento",WAND_LENS],["color","Cor e visual",WAND_COLORS]];
+  var html='<h2 class="sec-title">🪄 Olivaras</h2><p class="sec-sub">“Curioso… muito curioso.” Sua varinha atual: <b>'+wandName()+'</b> — bônus: '+bonusText(wandBonus())+'. Você tem <span class="price">'+S.gold+' Galeões</span>. Cada troca custa <span class="price">'+WAND_SWAP_COST+' G</span> e vale na hora.</p>';
+  groups.forEach(function(g){
+    html+='<h3 style="margin-top:14px">'+g[1]+'</h3><div class="shop-grid">';
+    Object.keys(g[2]).forEach(function(k){
+      var p=g[2][k]; var cur=S.wand[g[0]]===k;
+      html+='<div class="shop-item"><h4>'+(g[0]==="color"? '<span style="color:'+p.css+'">🪄</span> ':"")+p.name+'</h4><p>'+p.desc+'<br><b>'+bonusText(p.bonus)+'</b></p>'+(cur?'<span class="chip good">Na sua varinha</span>':'<button class="btn small" data-wandswap="'+g[0]+':'+k+'">Trocar · <span class="price">'+WAND_SWAP_COST+' G</span></button>')+'</div>';
+    });
+    html+='</div>';
+  });
+  html+='<div class="center" style="margin-top:16px"><button class="btn" id="btn-wandshop-back">Voltar ao Beco Diagonal</button></div>';
+  body.innerHTML=html; show("scr-panel");
+  body.querySelectorAll("[data-wandswap]").forEach(function(btn){
+    btn.onclick=function(){
+      if(S.gold<WAND_SWAP_COST){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
+      var parts=btn.getAttribute("data-wandswap").split(":");
+      var oldMax=wandBonus().maxHp;
+      S.gold-=WAND_SWAP_COST; S.wand[parts[0]]=parts[1];
+      var diff=wandBonus().maxHp-oldMax;
+      if(diff!==0){ S.maxHp+=diff; S.hp=Math.max(1, Math.min(S.maxHp, S.hp+diff)); }
+      updateTop(); saveGame();
+      toast("🪄 Varinha retocada: "+wandName());
+      showWandShop();
+    };
+  });
+  document.getElementById("btn-wandshop-back").onclick=function(){ showShop(); };
   updateTop();
 }
 
@@ -1337,6 +1764,7 @@ function toast(msg){
 function unlock(id){
   if(ACH.unlocked[id]) return;
   ACH.unlocked[id]=true;
+  saveGame();
   var a=null;
   ACHIEVEMENTS.forEach(function(x){ if(x.id===id) a=x; });
   if(a) toast("🏆 Conquista desbloqueada: <b>"+a.name+"</b>");
@@ -1715,6 +2143,17 @@ function endQuidditch(){
 
 /* ================= FIM ================= */
 function endGame(won){
+  S.finished=true; clearSave();
+  if(S.floor+1>META.bestFloor){ META.bestFloor=S.floor+1; }
+  if(S.mode==="bosrush" && (S.rushStep||0)>META.bestFloor){ META.bestFloor=S.rushStep||0; }
+  if(won){
+    META.wins++;
+    var secs=Math.max(1, Math.round((Date.now()-(S.startedAt||Date.now()))/1000));
+    if(!META.fastestWin || secs<META.fastestWin) META.fastestWin=secs;
+  }
+  saveMeta();
+  var ngb=document.getElementById("btn-ngplus");
+  if(ngb) ngb.style.display = won? "inline-block":"none";
   show("scr-end");
   document.getElementById("end-art").textContent = won? "🏆" : "💀";
   document.getElementById("end-title").textContent = won? "A masmorra é sua!" : "Você caiu no andar "+(S.floor+1);
@@ -1787,13 +2226,42 @@ document.querySelectorAll(".house").forEach(function(b){
   b.onclick=function(){ newGame(b.getAttribute("data-house")); };
 });
 document.getElementById("btn-endturn").onclick=endTurn;
-document.getElementById("btn-again").onclick=function(){ show("scr-start"); };
+document.getElementById("btn-again").onclick=function(){ PENDING_MODE="normal"; document.querySelectorAll("#mode-seg .btn").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-mode")==="normal"); }); show("scr-start"); refreshStartMeta(); };
 document.getElementById("btn-marauder").onclick=function(){ openMap(true); };
 document.getElementById("btn-marauder-combat").onclick=function(){ openMap(false); };
 document.getElementById("mm-close").onclick=function(){ closeMap(); };
 document.getElementById("btn-ach-start").onclick=function(){ showAch("scr-start"); };
 document.getElementById("btn-ach-map").onclick=function(){ showAch("scr-map"); };
 document.getElementById("btn-ach-back").onclick=function(){ show(ACH_FROM); };
+
+/* ================= NOVOS MODOS: LIGAR BOTÕES ================= */
+document.querySelectorAll("#mode-seg .btn").forEach(function(b){
+  b.onclick=function(){ PENDING_MODE=b.getAttribute("data-mode"); document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.toggle("sel", x===b); }); toast(PENDING_MODE==="hard" ? "😤 Modo Difícil ligado: monstros com +50% de vida e +2 de dano. Agora escolha sua casa!" : "Modo Normal. Escolha sua casa para descer!"); };
+});
+document.getElementById("btn-daily").onclick=function(){
+  PENDING_MODE="daily";
+  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); });
+  toast("📅 Desafio Diário de hoje: "+dailyMod().name+"! Escolha sua casa (ou o Chapéu) para entrar na masmorra do dia.");
+  window.scrollTo(0, document.querySelector(".houses").offsetTop-60);
+};
+document.getElementById("btn-rush").onclick=function(){
+  PENDING_MODE="bosrush";
+  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); });
+  toast("☠ Chefão Rush armado: só os "+BOSSES.length+" chefões, um atrás do outro! Escolha sua casa para começar.");
+  window.scrollTo(0, document.querySelector(".houses").offsetTop-60);
+};
+document.getElementById("btn-rank-start").onclick=function(){ showRank("scr-start"); };
+document.getElementById("btn-rank-map").onclick=function(){ showRank("scr-map"); };
+document.getElementById("btn-rank-back").onclick=function(){ show(RANK_FROM); };
+document.querySelectorAll("#rank-seg .btn").forEach(function(b){
+  b.onclick=function(){ RANK_CAT=b.getAttribute("data-rank"); renderRank(); };
+});
+document.getElementById("btn-continue").onclick=function(){ if(!restoreSave()){ toast("Nenhum progresso salvo encontrado."); refreshStartMeta(); } };
+document.getElementById("btn-del-save").onclick=function(){ clearSave(); refreshStartMeta(); toast("Progresso salvo apagado."); };
+document.getElementById("btn-save-exit").onclick=function(){ saveGame(); show("scr-start"); refreshStartMeta(); toast("💾 Progresso salvo! Pode fechar o jogo e continuar depois."); };
+document.getElementById("btn-ngplus").onclick=function(){ startNGPlus(); };
+renderWandBuilder();
+refreshStartMeta();
 </script>
   </body>
 </html>

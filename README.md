@@ -16,16 +16,33 @@ Abra o arquivo [`index.html`](index.html) no navegador — não precisa instalar
 
 ## 🗺️ Mapa do Maroto
 
-Abra o mapa a qualquer momento com a frase “Eu juro solenemente que não vou fazer nada de bom” e veja a masmorra inteira: salas, tesouro, loja, elites, Horcruxes e chefões, com as pegadas de monstros e professores andando em tempo real. Escolha para onde ir pelo mapa e feche com “Malfeito feito”.
+O Mapa do Maroto é comprado por 400 Galeões (320 com a Chave de Gringotes) no Beco Diagonal. Depois de comprado, abra o mapa a qualquer momento com a frase “Eu juro solenemente que não vou fazer nada de bom” e veja a masmorra inteira: salas, tesouro, loja, elites, Horcruxes e chefões, com as pegadas de monstros e professores andando em tempo real. Escolha para onde ir pelo mapa e feche com “Malfeito feito”.
 
-## 🪄 Feitiços
+## 🦁 Mascotes das casas
+
+Cada casa tem seu mascote animado em 3D: o leão da Grifinória, a serpente da Sonserina, a águia da Corvinal e o texugo da Lufa-Lufa. Eles aparecem na escolha da casa, no mapa e no combate, comemorando vitórias e reagindo ao dano.
+
+## 🪄 Varinhas personalizáveis
+
+Monte sua varinha na Olivaras: madeira, núcleo, comprimento e cor. Cada combinação dá bônus diferentes de dano, energia, sorte no d20, vida e escudo. Troque peças no Beco Diagonal por 100 Galeões.
+
+## 🪄 Feitiços e contra-feitiços
 
 - **Expelliarmus** — desarma o inimigo
 - **Protego** — levanta um escudo
 - **Sectumsempra** — dano cortante
 - **Avada Kedavra** — o feitiço mais poderoso do jogo
 - **Expecto Patronum** — contra Dementadores, com o animal do Patrono sorteado
+- **Contra-feitiços** — Reversio reflete e anula feitiços inimigos, Protego Horribilis bloqueia feitiços sombrios
 - E muitos outros no seu baralho
+
+## 💾 Progresso salvo, modos e desafios
+
+- **Salvar o progresso**: a descida, as cartas, os artefatos e as conquistas ficam salvos neste aparelho, com o botão “Continuar a descida”
+- **Modo Difícil** (monstros com +50% de vida e +2 de dano) e **Novo Jogo+** após zerar, mantendo cartas e artefatos
+- **Desafio Diário**: masmorra diferente todo dia, com modificador rotativo e a recompensa exclusiva Amuleto do Dia
+- **Ranking da turma**: contra Hermione, Rony, Cedrico e outros, por andar mais longe, tempo mais rápido e conquistas lendárias
+- **Chefão Rush**: os 6 chefões em sequência, sem parar
 
 ## 🐉 Criaturas e vilões
 
