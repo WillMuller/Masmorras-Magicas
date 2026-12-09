@@ -61,7 +61,23 @@ Criaturas, elites como o **Basilisco** e o **Dragão**, e chefões como **Umbrid
 
 Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lado no combate.
 
-## 🎵 Trilha sonora, temporadas e modo história
+## 🎓 Tutorial, animações e acabamento
+
+- **Tutorial interativo**: Dumbledore guia os 3 primeiros andares, ensinando cartas, energia e mapa, com botão de pular
+- **Animações de feitiço em tela cheia**: clarão da cor do feitiço, partículas, tremida, Expelliarmus empurrando o inimigo e Avada Kedavra com clarão verde
+- **Loja do Dia**: 3 ofertas com desconto que mudam todo dia no Beco Diagonal, mais Forja Dourada
+- **Chefão secreto**: O Eco Sem Nome, que só desperta ao zerar sem usar nenhuma poção, e dá a carta única Eco do Escolhido
+- **Modo cooperativo local**: dois bruxos com baralhos próprios contra 3 monstros no mesmo celular
+- **Vassouras desbloqueáveis**: Nimbus 2000, Nimbus 2001 e Firebolt, com esquiva e velocidade
+- **Bancada de poções**: ingredientes achados na masmorra e 6 receitas para criar as próprias poções
+- **Missões semanais**: 3 por semana, com recompensa em Galeões e carta rara dourada
+- **Final alternativo**: ao destruir as 7 Horcruxes, Voldemort fica enfraquecido e o desfecho muda
+- **Duelo rápido de varinhas** contra colegas, valendo moedas
+- **Sala Precisa**: surge quando a vida está crítica, com cura, carta rara dourada ou atalho para o chefão
+- **Cartas douradas**: efeito +50% e brilho animado
+- **Títulos de bruxo**: Aprendiz, Auror, Mestre das Artes das Trevas e Lenda Viva, no perfil e no topo
+- **Acabamento**: tela de carregamento, aviso offline, balanceamento por andar, acessibilidade (texto maior, contraste alto, cores alternativas), backup do save por código e tela de fim com estatísticas completas
+- **Visual novo**: tema de cores por casa, brasão animado no topo, fundo de masmorra com tochas, poeira e névoa, fontes de pergaminho, cartas raras com borda dourada, retratos falantes dos professores, velas flutuantes, chuva no Halloween e neve no Natal, e Mapa do Maroto com tinta se desenhando
 
 - **Trilha sonora e efeitos**: música de fundo de masmorra, som diferente para cada feitiço, jingle de vitória e som do Chapéu Seletor, com botão de ligar e desligar
 - **Eventos de temporada**: Halloween com Dementadores em dobro e a carta exclusiva Abóbora Explosiva; Natal com neve em Hogwarts, presente diário e a carta Presente de Natal (dá para ativar manualmente na tela inicial)
