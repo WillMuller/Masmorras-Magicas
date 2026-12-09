@@ -61,7 +61,22 @@ Criaturas, elites como o **Basilisco** e o **Dragão**, e chefões como **Umbrid
 
 Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lado no combate.
 
-## 🎲 Mecânicas de D&D
+## 🎵 Trilha sonora, temporadas e modo história
+
+- **Trilha sonora e efeitos**: música de fundo de masmorra, som diferente para cada feitiço, jingle de vitória e som do Chapéu Seletor, com botão de ligar e desligar
+- **Eventos de temporada**: Halloween com Dementadores em dobro e a carta exclusiva Abóbora Explosiva; Natal com neve em Hogwarts, presente diário e a carta Presente de Natal (dá para ativar manualmente na tela inicial)
+- **Modo história**: cenas de diálogo no começo de cada um dos 6 atos — Dumbledore, Snape, Hagrid, McGonagall e Hermione
+- **Guarda-roupa**: 5 capas e roupas desbloqueáveis, só de visual, e o bruxo personalizado aparece no mapa
+- **Cartão de vitória**: ao zerar, vencer um duelo ou a Câmara Secreta, gere um cartão em imagem para baixar e mandar no WhatsApp
+
+## 🃏 Baralhos, duelos e trocas
+
+- **Construtor de baralhos**: monte seu baralho carta por carta (10–30 cartas, até 3 cópias), salve vários baralhos nomeados e escolha qual usar na descida
+- **Duelo contra amigos**: duelo por turnos no mesmo aparelho, com tela de “passe o celular”, cada um com seu baralho
+- **Troca de cartas**: gere um código de uma carta repetida, mande no WhatsApp, e o amigo cola o código para receber — e te devolve um código com a carta dele
+- **Pets lendários raros**: Fawkes, Unicórnio Prateado e Testrálio Real, caríssimos, que só aparecem às vezes na Cabana do Hagrid
+- **Câmara Secreta**: entrada escondida no mapa abre uma masmorra de 5 guardiões dentro da masmorra, com a carta e o troféu exclusivos Presa do Basilisco
+- **Perfil**: estatísticas completas — cartas jogadas, monstros derrotados, descidas, vitórias, feitiço favorito, melhor tempo, duelos e Câmaras vencidas
 
 - Rolagem de **d20** nos eventos da masmorra
 - Rolagem de **d6** em cada ataque, com crítico no 6

@@ -321,6 +321,57 @@
       .rank-table th{ color:var(--muted); font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; }
       .rank-table tr.me td{ background:#33265f; color:var(--gold2); font-weight:bold; }
       .rank-table .pos{ font-size:1.05rem; }
+
+      /* ---------- NOVO: som, temporadas, história, visual, extras ---------- */
+      #btn-sound{ position:fixed; top:10px; right:10px; z-index:120; background:var(--panel2); color:var(--gold2); border:1px solid var(--gold); border-radius:99px; padding:8px 14px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.85rem; cursor:pointer; box-shadow:0 4px 16px rgba(0,0,0,.5); }
+      #snow{ position:fixed; inset:0; pointer-events:none; z-index:80; overflow:hidden; display:none; }
+      #snow span{ position:absolute; top:-4vh; color:#fff; opacity:.85; animation:snowfall linear infinite; text-shadow:0 0 6px #bcd8ff; }
+      @keyframes snowfall{ to{ transform:translateY(108vh) rotate(300deg); } }
+      body.season-halloween{ background:radial-gradient(900px 500px at 85% -10%, rgba(255,110,0,.20), transparent 60%), radial-gradient(700px 420px at -10% 110%, rgba(120,0,160,.18), transparent 55%), linear-gradient(180deg,#1c0f24,#0d0714 55%); }
+      .season-banner{ border:1px solid var(--gold); border-radius:14px; padding:12px 14px; margin-top:16px; background:linear-gradient(180deg,#2b1d55,#1e1840); text-align:center; }
+      .season-banner h3{ color:var(--gold2); margin-bottom:4px; }
+      .season-banner p{ color:var(--muted); margin:0; font-size:.88rem; line-height:1.45; }
+      .hub-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      @media (max-width:520px){ .hub-grid{ grid-template-columns:1fr 1fr; } }
+      .dlg-overlay{ position:fixed; inset:0; z-index:110; background:rgba(5,3,12,.88); display:none; align-items:flex-end; justify-content:center; padding:12px; }
+      .dlg-overlay.on{ display:flex; }
+      .dlg-box{ width:100%; max-width:640px; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:2px solid var(--gold); border-radius:16px; padding:18px; margin-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      .dlg-who{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+      .dlg-who .art{ font-size:2.4rem; }
+      .dlg-who .nm{ font-size:1.1rem; color:var(--gold2); }
+      .dlg-who .rl{ font-size:.72rem; color:var(--muted); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+      .dlg-text{ line-height:1.6; font-size:1rem; min-height:4.6em; }
+      .dlg-prog{ color:var(--muted); font-size:.75rem; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; margin-top:8px; }
+      .wizard-wrap{ display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-top:14px; }
+      .wizard-ava{ width:64px; height:64px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.2rem; border:2px solid var(--gold); position:relative; }
+      .wizard-ava .cape{ position:absolute; bottom:-4px; right:-4px; font-size:1.15rem; }
+      .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      .stat-grid .stat{ text-align:left; }
+      .stat-grid .stat .val{ font-size:1.3rem; }
+      .db-row{ display:flex; align-items:center; gap:10px; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin-top:8px; }
+      .db-row .inf{ flex:1; min-width:0; }
+      .db-row .inf b{ font-size:.95rem; }
+      .db-row .inf p{ margin:2px 0 0; color:var(--muted); font-size:.76rem; line-height:1.35; }
+      .db-row .cnt{ font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-weight:bold; min-width:2ch; text-align:center; }
+      .db-row button{ min-width:40px; }
+      .codebox{ width:100%; background:#0a0716; color:#cfc4ee; border:1px solid var(--line); border-radius:10px; padding:10px; font-family:ui-monospace,Menlo,monospace; font-size:.78rem; word-break:break-all; }
+      textarea.codebox{ min-height:74px; resize:vertical; }
+      .duel-p{ background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:10px; }
+      .duel-p.active{ border-color:var(--gold); box-shadow:0 0 0 1px var(--gold); }
+      .duel-p h3{ margin-bottom:2px; }
+      .duel-p .hpbar{ margin-top:6px; }
+      .duel-hand{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px; }
+      .duel-hand .card{ width:128px; min-height:168px; }
+      .pass-overlay{ position:fixed; inset:0; z-index:115; background:#0d0a18; display:none; align-items:center; justify-content:center; padding:16px; text-align:center; }
+      .pass-overlay.on{ display:flex; }
+      .chamber-btn{ opacity:.28; background:none; border:none; font-size:1rem; cursor:pointer; padding:2px 4px; }
+      .chamber-btn:active{ opacity:1; }
+      .share-modal{ position:fixed; inset:0; z-index:118; background:rgba(5,3,12,.9); display:none; align-items:center; justify-content:center; padding:14px; overflow-y:auto; }
+      .share-modal.on{ display:flex; }
+      .share-box{ max-width:420px; width:100%; text-align:center; }
+      .share-box img{ width:100%; border-radius:14px; border:2px solid var(--gold); }
+      .outfit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      @media (max-width:520px){ .outfit-grid{ grid-template-columns:1fr; } }
     </style>
   </head>
   <body>
@@ -2262,6 +2313,730 @@ document.getElementById("btn-save-exit").onclick=function(){ saveGame(); show("s
 document.getElementById("btn-ngplus").onclick=function(){ startNGPlus(); };
 renderWandBuilder();
 refreshStartMeta();
+</script>
+<script>
+"use strict";
+/* ============================================================
+   EXPANSÃO: som, temporadas, história, visual, troca, baralhos,
+   duelo com amigo, pets lendários, Câmara Secreta e estatísticas
+   ============================================================ */
+
+/* ---------- META extra (persiste junto do META existente) ---------- */
+if(!META.stats) META.stats={cardsPlayed:{}, totalCards:0, kills:0, games:0, duels:0, chamberWins:0};
+if(!META.decks) META.decks=[];
+if(!META.activeDeck) META.activeDeck="";
+if(!META.outfit) META.outfit="capa-casa";
+if(META.sound===undefined) META.sound=true;
+if(!META.season) META.season="auto";
+if(!META.giftDate) META.giftDate="";
+saveMeta();
+
+/* ---------- cartas exclusivas novas ---------- */
+CARDS.abobora={name:"Abóbora Explosiva", type:"atk", cost:2, art:"🎃", dmg:12, all:true, text:"CARTA DE HALLOWEEN: explode em chamas e causa 12 de dano (+d6) em TODOS os inimigos."};
+CARDS.neveEterna={name:"Presente de Natal", type:"skill", cost:1, art:"🎁", heal:8, draw:1, text:"CARTA DE NATAL: desembrulha um presente — cura 8 de vida e compra 1 carta."};
+CARDS.presa={name:"Presa do Basilisco", type:"atk", cost:2, art:"🐍", dmg:16, poison:4, text:"CARTA DA CÂMARA SECRETA: causa 16 de dano (+d6) e 4 de Veneno. Veneno de basilisco destrói até Horcruxes."};
+PETS.fenix={name:"Fawkes, a Fênix", art:"🔥", cost:2000, text:"PET LENDÁRIO: no início de cada turno, as lágrimas da fênix curam 3 de vida."};
+PETS.unicornio={name:"Unicórnio Prateado", art:"🦄", cost:1800, text:"PET LENDÁRIO: sorte pura — +2 em todo d20 e +1 carta no 1º turno de cada combate."};
+PETS.testralioReal={name:"Testrálio Real", art:"🦇", cost:1500, text:"PET LENDÁRIO: asas sombrias — +1 de Energia em todos os turnos."};
+
+/* ============================================================
+   1) TRILHA SONORA E EFEITOS (Web Audio, tudo gerado por código)
+   ============================================================ */
+var AC=null, musicTimer=null, musicNodes=[];
+function audioCtx(){ if(!META.sound) return null; try{ if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==="suspended") AC.resume(); return AC; }catch(e){ return null; } }
+function tone(freq,dur,type,vol,delay,slideTo){
+  var ctx=audioCtx(); if(!ctx) return;
+  var t=ctx.currentTime+(delay||0);
+  var o=ctx.createOscillator(), g=ctx.createGain();
+  o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+  if(slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(30,slideTo),t+dur);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol||0.12,t+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+dur+0.05);
+}
+function startMusic(){
+  stopMusic();
+  var ctx=audioCtx(); if(!ctx) return;
+  try{
+    var g=ctx.createGain(); g.gain.value=0.035; g.connect(ctx.destination);
+    [55,82.41,110].forEach(function(f){ var o=ctx.createOscillator(); o.type="triangle"; o.frequency.value=f; o.connect(g); o.start(); musicNodes.push(o); });
+    musicNodes.push(g);
+    var scale=[220,261.63,311.13,349.23,392,466.16,523.25];
+    var step=0;
+    musicTimer=setInterval(function(){
+      if(!META.sound) return;
+      var n=scale[Math.floor(Math.random()*scale.length)];
+      if(step%3===0) tone(n,1.6,"sine",0.045,0);
+      if(step%5===0) tone(n/2,2.2,"triangle",0.03,0.3);
+      step++;
+    },950);
+  }catch(e){}
+}
+function stopMusic(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } musicNodes.forEach(function(n){ try{ if(n.stop) n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} }); musicNodes=[]; }
+function hashStr2(s){ var h=0; for(var i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))|0; } return Math.abs(h); }
+function spellSound(key){
+  if(!META.sound) return;
+  var def=CARDS[key]||{}; var base=240+(hashStr2(key)%380);
+  if(def.type==="atk"){ tone(base,0.28,"sawtooth",0.10,0,base*1.9); tone(base*2,0.18,"square",0.05,0.05,base*2.6); }
+  else if(def.type==="def"){ tone(base*0.8,0.4,"sine",0.12,0,base*1.2); tone(base*1.6,0.3,"sine",0.06,0.08); }
+  else { tone(base*1.2,0.3,"triangle",0.11,0,base*0.7); tone(base*1.8,0.22,"triangle",0.07,0.1,base*2.2); }
+  if(key==="avada") tone(90,0.7,"sawtooth",0.16,0,40);
+  if(key==="patronum") [523,659,784,1046].forEach(function(f,i){ tone(f,0.5,"sine",0.08,i*0.09); });
+  if(key==="abobora") tone(140,0.4,"square",0.14,0,60);
+  if(key==="neveEterna") [880,1174,1318].forEach(function(f,i){ tone(f,0.35,"sine",0.07,i*0.07); });
+}
+function jingle(win){ if(!META.sound) return; var seq=win?[523,659,784,1046,1318]:[392,330,262,196]; seq.forEach(function(f,i){ tone(f,0.4,"triangle",0.11,i*0.13); }); }
+function hatSound(){ if(!META.sound) return; [196,262,330,392].forEach(function(f,i){ tone(f,0.5,"triangle",0.1,i*0.16,f*1.02); }); setTimeout(function(){ [523,659,784].forEach(function(f,i){ tone(f,0.8,"sine",0.09,i*0.1); }); },3900); }
+var soundBtn=document.createElement("button");
+soundBtn.id="btn-sound";
+function refreshSoundBtn(){ soundBtn.textContent = META.sound? "🔊 Som ligado" : "🔇 Som desligado"; }
+soundBtn.onclick=function(){ META.sound=!META.sound; saveMeta(); refreshSoundBtn(); if(META.sound){ audioCtx(); startMusic(); tone(660,0.2,"sine",0.1,0); toast("🔊 Trilha e efeitos ligados."); } else { stopMusic(); toast("🔇 Som desligado."); } };
+document.body.appendChild(soundBtn);
+refreshSoundBtn();
+document.addEventListener("pointerdown", function once(){ document.removeEventListener("pointerdown", once); if(META.sound){ audioCtx(); startMusic(); } });
+
+/* ============================================================
+   3) TEMPORADAS — Halloween / Natal
+   ============================================================ */
+function currentSeason(){
+  if(META.season && META.season!=="auto") return META.season;
+  var m=new Date().getMonth();
+  if(m===9) return "halloween";
+  if(m===11) return "natal";
+  return "nenhuma";
+}
+function seasonName(){ var s=currentSeason(); return s==="halloween"?"🎃 Halloween em Hogwarts":s==="natal"?"🎄 Natal em Hogwarts":"Nenhuma temporada ativa"; }
+function applySeasonVisual(){
+  var s=currentSeason();
+  document.body.classList.toggle("season-halloween", s==="halloween");
+  var snow=document.getElementById("snow");
+  if(s==="natal"){
+    if(!snow){ snow=document.createElement("div"); snow.id="snow"; var fl=""; for(var i=0;i<26;i++){ fl+='<span style="left:'+(Math.random()*100)+'%; font-size:'+(10+Math.random()*14)+'px; animation-duration:'+(6+Math.random()*8)+'s; animation-delay:-'+(Math.random()*10)+'s">❄</span>'; } snow.innerHTML=fl; document.body.appendChild(snow); }
+    snow.style.display="block";
+  } else if(snow) snow.style.display="none";
+}
+var _rewardChoices=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices(rareBoost);
+  var s=currentSeason();
+  if(s==="halloween" && Math.random()<0.5) out[0]=mkCard("abobora");
+  if(s==="natal" && Math.random()<0.5) out[0]=mkCard("neveEterna");
+  return out;
+};
+var _startCombatSeason=startCombat;
+startCombat=function(tier){
+  _startCombatSeason(tier);
+  try{
+    if(currentSeason()==="halloween" && C && !C.over && (tier==="battle"||tier==="elite")){
+      var extra=1+(Math.random()<0.5?1:0);
+      for(var i=0;i<extra;i++){ var f=makeFoe(ENEMIES.filter(function(e){ return e.name==="Dementador"; })[0],1+Math.floor(S.floor/4)); C.foes.push(f); chooseIntent(f); }
+      log("🎃 <b>Halloween!</b> Dementadores em dobro deslizam das sombras — a temporada assombra esta sala!","sys");
+      renderCombat();
+    }
+  }catch(e){}
+};
+function claimDailyGift(){
+  var today=todayStr();
+  if(META.giftDate===today){ toast("🎁 Você já pegou o presente de hoje. Volte amanhã!"); return; }
+  META.giftDate=today; saveMeta();
+  var giftCard = currentSeason()==="natal"? "neveEterna" : currentSeason()==="halloween"? "abobora" : pick(CARD_POOL);
+  if(S && !S.finished){ S.deck.push(mkCard(giftCard)); S.gold+=50; S.goldEarned+=50; addPotion("felix"); updateTop(); saveGame(); toast("🎁 Presente do dia: <b>"+CARDS[giftCard].name+"</b>, +50 Galeões e uma Felix Felicis!"); }
+  else { META.pendingGift=giftCard; saveMeta(); toast("🎁 Presente guardado: <b>"+CARDS[giftCard].name+"</b> entra no seu baralho na próxima descida!"); }
+  refreshHub();
+}
+
+/* ============================================================
+   5) MODO HISTÓRIA — cenas de diálogo no começo de cada ato
+   ============================================================ */
+var STORY={
+ 1:[["Alvo Dumbledore","🧙‍♂️","Diretor de Hogwarts","“Você desceu até aqui por vontade própria, e isso já diz muito. Sessenta andares de trevas guardam sete pedaços da alma dele. Destrua-os — e cuidado: a masmorra testa o coração antes de testar a varinha.”"],
+    ["Alvo Dumbledore","🧙‍♂️","Diretor de Hogwarts","“Ah, e se encontrar um pergaminho antigo por aí… os Marotos cobravam caro por ele. Alguns tesouros só aparecem para quem paga o preço.”"]],
+ 2:[["Severo Snape","🧑‍🏫","Professor de Poções","“Ora, ora… um aluno rondando os porões a esta hora. Eu sei exatamente o que você procura — e duvido que tenha talento para sobreviver a isso.”"],
+    ["Severo Snape","🧑‍🏫","Professor de Poções","“Ouvi um sussurro no banheiro do segundo andar… uma voz falando com as paredes. Se for curioso demais, talvez encontre uma entrada que não deveria existir. Não que eu me importe.”"]],
+ 3:[["Rúbeo Hagrid","🧔","Guarda-Caça de Hogwarts","“Chegou na metade do caminho, hein? Toma — esse aqui vai cuidar de você.” Hagrid coloca uma criaturinha no seu ombro, todo orgulhoso."],
+    ["Rúbeo Hagrid","🧔","Guarda-Caça de Hogwarts","“Os bicho lá embaixo são maiores, viu? Mas nenhum é mau. Só estão… mal compreendidos. E com fome. Boa sorte!”"]],
+ 4:[["Minerva McGonagall","🐱","Vice-Diretora","“Os corredores de Azkaban não perdoam distração. Mantenha a varinha erguida e a cabeça fria — pontos da sua casa estão em jogo, e eu detestaria perdê-los.”"],
+    ["Minerva McGonagall","🐱","Vice-Diretora","“E nem pense em desistir agora. Hogwarts inteira está torcendo por você — mesmo que metade não saiba.”"]],
+ 5:[["Alvo Dumbledore","🧙‍♂️","Diretor de Hogwarts","“Falta pouco. As Horcruxes restantes guardam o coração das trevas — e ele já sabe o seu nome. Não tema a escuridão: tema apenas parar de andar.”"],
+    ["Hermione Granger","📚","Exército de Dumbledore","“Eu li tudo sobre o que vem a seguir. Você não está sozinho: o Exército inteiro desce com você, nem que seja em espírito. Vai!”"]],
+ 6:[["Alvo Dumbledore","🧙‍♂️","Diretor de Hogwarts","“O trono dele está logo ali. Lembre-se: o amor que te trouxe até aqui é a magia que ele nunca entendeu. Termine isso.”"],
+    ["Você","🧙","O bruxo da profecia","“É agora. Por Hogwarts — e por todos que ficaram pelo caminho.” Você ergue a varinha e a última porta se abre sozinha."]]
+};
+var dlgOverlay=document.createElement("div");
+dlgOverlay.className="dlg-overlay";
+dlgOverlay.innerHTML='<div class="dlg-box"><div class="dlg-who"><span class="art" id="dlg-art">🧙‍♂️</span><div><div class="nm" id="dlg-name">—</div><div class="rl" id="dlg-role">—</div></div></div><div class="dlg-text" id="dlg-text"></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px"><span class="dlg-prog" id="dlg-prog"></span><span><button class="btn ghost small" id="dlg-skip">Pular cena</button> <button class="btn" id="dlg-next">Continuar ▸</button></span></div></div>';
+document.body.appendChild(dlgOverlay);
+var dlgState=null;
+function playStory(act){
+  var lines=STORY[act]; if(!lines) return;
+  dlgState={lines:lines, i:0, act:act};
+  dlgOverlay.classList.add("on");
+  renderDlgLine();
+}
+function renderDlgLine(){
+  var l=dlgState.lines[dlgState.i];
+  document.getElementById("dlg-art").textContent=l[1];
+  document.getElementById("dlg-name").textContent=l[0];
+  document.getElementById("dlg-role").textContent=l[2];
+  document.getElementById("dlg-text").textContent=l[3];
+  document.getElementById("dlg-prog").textContent="Ato "+dlgState.act+" · fala "+(dlgState.i+1)+" de "+dlgState.lines.length;
+  document.getElementById("dlg-next").textContent = dlgState.i>=dlgState.lines.length-1? "Começar o ato ▸" : "Continuar ▸";
+  tone(300+dlgState.i*60,0.25,"sine",0.06,0);
+}
+function endStory(){
+  var act=dlgState? dlgState.act : 0;
+  dlgOverlay.classList.remove("on"); dlgState=null;
+  if(act===3 && S && S.pets.length===0){
+    var free=pick(["coruja","gato","canino"]);
+    S.pets.push(free); saveGame();
+    toast("🛖 Hagrid te entregou um pet: <b>"+PETS[free].name+"</b>!");
+    var ms=document.getElementById("map-status"); if(ms) showMapRefreshOnly();
+  }
+}
+document.getElementById("dlg-next").onclick=function(){ if(!dlgState) return; if(dlgState.i<dlgState.lines.length-1){ dlgState.i++; renderDlgLine(); } else endStory(); };
+document.getElementById("dlg-skip").onclick=function(){ endStory(); };
+function showMapRefreshOnly(){ try{ var keep=S; _showMapOrig(); }catch(e){} }
+
+/* ============================================================
+   6) ROUPAS E CAPAS DESBLOQUEÁVEIS (só visual)
+   ============================================================ */
+var OUTFITS=[
+  {id:"capa-casa", name:"Capa da Casa", art:"🧥", bg:"#271d55", desc:"A capa oficial da sua casa de Hogwarts.", unlock:function(){ return true; }, lockText:""},
+  {id:"capa-inverno", name:"Capa de Inverno", art:"🧣", bg:"#1d3350", desc:"Lã grossa e forro azul — perfeita para corredores gelados e Dementadores.", unlock:function(){ return META.bestFloor>=20; }, lockText:"Chegue ao andar 20 para desbloquear."},
+  {id:"vestes-baile", name:"Vestes de Baile de Inverno", art:"✨", bg:"#3d1d50", desc:"Elegância de gala, com brilhos que distraem os inimigos (só na imaginação).", unlock:function(){ return META.bestFloor>=40; }, lockText:"Chegue ao andar 40 para desbloquear."},
+  {id:"manto-sombras", name:"Manto das Sombras", art:"🌑", bg:"#14101f", desc:"Tecido negro que bebe a luz. Para quem já encarou uma lenda.", unlock:function(){ return legendaryCount()>=1; }, lockText:"Desbloqueie 1 conquista lendária."},
+  {id:"capa-dourada", name:"Capa Dourada do Campeão", art:"👑", bg:"#4a3a10", desc:"Fio de ouro de verdade. Só veste quem já zerou a masmorra.", unlock:function(){ return META.wins>=1; }, lockText:"Zere o jogo 1 vez para desbloquear."}
+];
+function outfitById(id){ return OUTFITS.filter(function(o){ return o.id===id; })[0] || OUTFITS[0]; }
+function wizardHTML(){
+  var o=outfitById(META.outfit);
+  return '<div class="wizard-ava" style="background:'+o.bg+'">🧙<span class="cape">'+o.art+'</span></div><div class="mascot-say"><span class="who">Seu bruxo · '+o.name+'</span><span>'+(S? HOUSE_NAMES[S.house]+" · "+wandName() : "Escolha uma casa para descer.")+'</span></div>';
+}
+
+/* ============================================================
+   HUB — telas novas (perfil, baralhos, troca, duelo, guarda-roupa)
+   ============================================================ */
+var hub=document.createElement("section");
+hub.className="screen"; hub.id="scr-hub";
+hub.innerHTML='<div class="panel" id="hub-body"></div>';
+document.querySelector(".wrap").appendChild(hub);
+var HUB_FROM="scr-start";
+function openHub(from){ if(from) HUB_FROM=from; show("scr-hub"); }
+function hubBackBtn(){ return '<div class="center" style="margin-top:16px"><button class="btn" onclick="show(HUB_FROM)">Voltar</button></div>'; }
+
+/* ---------- 11) PERFIL E ESTATÍSTICAS ---------- */
+function favoriteSpell(){
+  var best=null, bn=0;
+  Object.keys(META.stats.cardsPlayed).forEach(function(k){ if(META.stats.cardsPlayed[k]>bn){ bn=META.stats.cardsPlayed[k]; best=k; } });
+  return best? {name:(CARDS[best]?CARDS[best].name:best), n:bn} : null;
+}
+function showProfile(from){
+  openHub(from);
+  var fav=favoriteSpell();
+  var winRate = META.stats.games? Math.round(100*(META.wins/META.stats.games)) : 0;
+  document.getElementById("hub-body").innerHTML=
+   '<h2 class="sec-title">🧙 Perfil do Bruxo</h2><p class="sec-sub">Tudo que você já fez nas Masmorras Mágicas, guardado neste aparelho.</p>'+
+   '<div class="wizard-wrap" style="margin-top:0">'+wizardHTML()+'</div>'+
+   '<div class="stat-grid">'+
+   '<div class="stat"><div class="lbl">Cartas jogadas (total)</div><div class="val">'+META.stats.totalCards+'</div></div>'+
+   '<div class="stat"><div class="lbl">Monstros derrotados</div><div class="val">'+META.stats.kills+'</div></div>'+
+   '<div class="stat"><div class="lbl">Descidas iniciadas</div><div class="val">'+META.stats.games+'</div></div>'+
+   '<div class="stat"><div class="lbl">Vitórias (zerou)</div><div class="val">'+META.wins+' · '+winRate+'%</div></div>'+
+   '<div class="stat floor"><div class="lbl">Mais longe</div><div class="val">andar '+META.bestFloor+' / 60</div></div>'+
+   '<div class="stat"><div class="lbl">Melhor tempo</div><div class="val">'+fmtTime(META.fastestWin)+'</div></div>'+
+   '<div class="stat"><div class="lbl">Feitiço favorito</div><div class="val" style="font-size:1.02rem">'+(fav? fav.name+" ("+fav.n+"×)" : "— jogue uma carta!")+'</div></div>'+
+   '<div class="stat"><div class="lbl">Conquistas</div><div class="val">'+Object.keys(ACH.unlocked).length+' / '+ACHIEVEMENTS.length+' · '+legendaryCount()+' lendária(s)</div></div>'+
+   '<div class="stat"><div class="lbl">Duelos com amigos</div><div class="val">'+META.stats.duels+'</div></div>'+
+   '<div class="stat"><div class="lbl">Câmara Secreta vencida</div><div class="val">'+META.stats.chamberWins+'×</div></div>'+
+   '</div>'+hubBackBtn();
+}
+
+/* ---------- guarda-roupa ---------- */
+function showWardrobe(from){
+  openHub(from);
+  var html='<h2 class="sec-title">🧥 Guarda-Roupa do Bruxo</h2><p class="sec-sub">Capas e roupas desbloqueáveis — <b>só visual</b>, nenhum bônus. É pra deixar o seu bruxo com a sua cara.</p><div class="outfit-grid">';
+  OUTFITS.forEach(function(o){
+    var un=o.unlock(); var cur=META.outfit===o.id;
+    html+='<div class="shop-item"><div style="font-size:2rem">'+o.art+'</div><h4>'+o.name+'</h4><p>'+o.desc+'</p>'+(cur?'<span class="chip good">Vestindo agora</span>': un? '<button class="btn small" data-outfit="'+o.id+'">Vestir</button>' : '<span class="chip">🔒 '+o.lockText+'</span>')+'</div>';
+  });
+  html+='</div><div class="wizard-wrap">'+wizardHTML()+'</div>'+hubBackBtn();
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-outfit]").forEach(function(b){ b.onclick=function(){ META.outfit=b.getAttribute("data-outfit"); saveMeta(); toast("🧥 Visual trocado: <b>"+outfitById(META.outfit).name+"</b>"); showWardrobe(HUB_FROM); }; });
+}
+
+/* ---------- 7) CRIAR O PRÓPRIO BARALHO ---------- */
+var DB=null;
+function deckCounts(cards){ var m={}; cards.forEach(function(k){ m[k]=(m[k]||0)+1; }); return m; }
+function showDeckBuilder(from, editIdx){
+  openHub(from);
+  if(!DB){ DB={name:"Meu baralho", cards: starterDeck().map(function(c){ return c.key; })}; }
+  if(editIdx!==undefined && META.decks[editIdx]){ DB={name:META.decks[editIdx].name, cards:META.decks[editIdx].cards.slice()}; }
+  renderDeckBuilder();
+}
+function renderDeckBuilder(){
+  var counts=deckCounts(DB.cards);
+  var total=DB.cards.length;
+  var html='<h2 class="sec-title">🃏 Monte o seu baralho</h2><p class="sec-sub">Escolha carta por carta, do zero: mínimo <b>10</b>, máximo <b>30</b> cartas (até 3 cópias de cada). Salve quantos baralhos quiser e escolha qual usar na próxima descida.</p>'+
+  '<p class="sans" style="font-size:.9rem">Nome: <input id="db-name" class="codebox" style="width:auto; display:inline-block; padding:6px 10px" value="'+DB.name.replace(/"/g,"&quot;")+'"> · Total: <b id="db-total">'+total+'</b> cartas</p><div id="db-list">';
+  Object.keys(CARDS).forEach(function(k){
+    var d=CARDS[k]; var c=counts[k]||0;
+    html+='<div class="db-row"><span style="font-size:1.3rem">'+d.art+'</span><div class="inf"><b>'+d.name+'</b> · custo '+d.cost+'<p>'+d.text+'</p></div><button class="btn ghost small" data-db="-1:'+k+'">−</button><span class="cnt">'+c+'</span><button class="btn small" data-db="1:'+k+'">+</button></div>';
+  });
+  html+='</div><div class="choices"><button class="btn" id="db-save">💾 Salvar baralho</button><button class="btn ghost" id="db-clear">Limpar tudo</button></div>';
+  if(META.decks.length){
+    html+='<div class="divider">meus baralhos salvos</div>';
+    META.decks.forEach(function(dk,i){
+      var active=META.activeDeck===dk.name;
+      html+='<div class="db-row"><div class="inf"><b>'+dk.name+'</b> · '+dk.cards.length+' cartas<p>'+dk.cards.slice(0,6).map(function(k){ return CARDS[k]?CARDS[k].name:k; }).join(", ")+(dk.cards.length>6?", …":"")+'</p></div>'+(active?'<span class="chip good">Em uso</span>':'<button class="btn small" data-use="'+i+'">Usar</button>')+'<button class="btn ghost small" data-edit="'+i+'">Editar</button><button class="btn ghost small" data-del="'+i+'">✕</button></div>';
+    });
+    html+='<p class="sec-sub" style="margin-top:8px">Baralho em uso na próxima descida: <b>'+(META.activeDeck||"padrão de Hogwarts")+'</b>. <button class="btn ghost small" id="db-default">Voltar ao padrão</button></p>';
+  }
+  html+=hubBackBtn();
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-db]").forEach(function(b){ b.onclick=function(){ var p=b.getAttribute("data-db").split(":"); var delta=parseInt(p[0],10), k=p[1]; var c=deckCounts(DB.cards)[k]||0;
+    if(delta>0){ if(c>=3){ toast("Máximo de 3 cópias por carta."); return; } if(DB.cards.length>=30){ toast("Baralho cheio: máximo de 30 cartas."); return; } DB.cards.push(k); }
+    else { var ix=DB.cards.indexOf(k); if(ix>=0) DB.cards.splice(ix,1); }
+    DB.name=document.getElementById("db-name").value||DB.name; renderDeckBuilder(); }; });
+  document.getElementById("db-clear").onclick=function(){ DB.cards=[]; DB.name=document.getElementById("db-name").value||DB.name; renderDeckBuilder(); };
+  document.getElementById("db-save").onclick=function(){
+    DB.name=(document.getElementById("db-name").value||"Meu baralho").trim()||"Meu baralho";
+    if(DB.cards.length<10){ toast("⚠️ O baralho precisa de pelo menos 10 cartas (tem "+DB.cards.length+")."); return; }
+    var ix=META.decks.findIndex(function(d){ return d.name===DB.name; });
+    var rec={name:DB.name, cards:DB.cards.slice()};
+    if(ix>=0) META.decks[ix]=rec; else META.decks.push(rec);
+    META.activeDeck=DB.name; saveMeta();
+    toast("🃏 Baralho <b>"+DB.name+"</b> salvo e em uso na próxima descida!");
+    renderDeckBuilder();
+  };
+  body.querySelectorAll("[data-use]").forEach(function(b){ b.onclick=function(){ META.activeDeck=META.decks[parseInt(b.getAttribute("data-use"),10)].name; saveMeta(); toast("🃏 Baralho em uso: <b>"+META.activeDeck+"</b>"); renderDeckBuilder(); }; });
+  body.querySelectorAll("[data-edit]").forEach(function(b){ b.onclick=function(){ showDeckBuilder(HUB_FROM, parseInt(b.getAttribute("data-edit"),10)); }; });
+  body.querySelectorAll("[data-del]").forEach(function(b){ b.onclick=function(){ var i=parseInt(b.getAttribute("data-del"),10); if(META.activeDeck===META.decks[i].name) META.activeDeck=""; META.decks.splice(i,1); saveMeta(); renderDeckBuilder(); }; });
+  var df=document.getElementById("db-default"); if(df) df.onclick=function(){ META.activeDeck=""; saveMeta(); renderDeckBuilder(); };
+}
+function activeCustomDeck(){
+  if(!META.activeDeck) return null;
+  var d=META.decks.filter(function(x){ return x.name===META.activeDeck; })[0];
+  return d? d.cards.map(mkCard) : null;
+}
+function encodeDeck(cards){ try{ return "MMBARALHO."+btoa(unescape(encodeURIComponent(cards.join(",")))); }catch(e){ return ""; } }
+function decodeDeck(code){
+  try{ code=(code||"").trim(); if(code.indexOf("MMBARALHO.")===0) code=code.slice(10); var s=decodeURIComponent(escape(atob(code))); var arr=s.split(",").filter(function(k){ return CARDS[k]; }); return arr.length>=5? arr : null; }catch(e){ return null; }
+}
+function myDeckKeys(){
+  if(S && S.deck && S.deck.length) return S.deck.map(function(c){ return c.key; });
+  var cd=activeCustomDeck(); if(cd) return cd.map(function(c){ return c.key; });
+  return starterDeck().map(function(c){ return c.key; });
+}
+
+/* ---------- 4) TROCA DE CARTAS COM AMIGOS ---------- */
+function showTrade(from){
+  openHub(from);
+  var keys=myDeckKeys(); var counts=deckCounts(keys);
+  var dups=Object.keys(counts).filter(function(k){ return counts[k]>=2; });
+  var html='<h2 class="sec-title">🔁 Troca de cartas com amigos</h2><p class="sec-sub">Escolha uma carta <b>repetida</b> sua, gere o código de troca e mande pro seu amigo pelo WhatsApp. Ele cola o código aqui, recebe a sua carta — e te devolve um código com a carta dele pra você colar de volta.</p>';
+  if(dups.length){
+    html+='<div class="divider">suas cartas repetidas</div>';
+    dups.forEach(function(k){ var d=CARDS[k]; html+='<div class="db-row"><span style="font-size:1.3rem">'+d.art+'</span><div class="inf"><b>'+d.name+'</b> ×'+counts[k]+'<p>'+d.text+'</p></div><button class="btn small" data-trade="'+k+'">Gerar código</button></div>'; });
+  } else html+='<p class="sec-sub">Você não tem cartas repetidas agora. Jogue mais, monte um baralho com cópias ou pegue recompensas até repetir uma carta.</p>';
+  html+='<div id="trade-out"></div><div class="divider">receber uma carta</div><p class="sec-sub">Cole aqui o código que seu amigo te mandou:</p><textarea class="codebox" id="trade-in" placeholder="MMTROCA.…"></textarea><div class="choices"><button class="btn" id="trade-receive">Receber carta</button></div><div id="trade-result"></div>'+hubBackBtn();
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-trade]").forEach(function(b){ b.onclick=function(){
+    var k=b.getAttribute("data-trade");
+    var code="MMTROCA."+btoa(k);
+    document.getElementById("trade-out").innerHTML='<div class="divider">seu código de troca</div><p class="sec-sub">Sua carta: <b>'+CARDS[k].name+'</b>. Mande este código pro seu amigo:</p><div class="codebox">'+code+'</div><div class="choices"><button class="btn small" id="trade-copy">📋 Copiar código</button><button class="btn small ghost" id="trade-wa">Enviar no WhatsApp</button></div>';
+    document.getElementById("trade-copy").onclick=function(){ copyText(code); };
+    document.getElementById("trade-wa").onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent("Troca de cartas — Masmorras Mágicas! Cola esse código na tela de Troca do jogo pra receber a minha carta: "+code),"_blank"); };
+  }; });
+  document.getElementById("trade-receive").onclick=function(){
+    var code=(document.getElementById("trade-in").value||"").trim();
+    var key=null;
+    try{ if(code.indexOf("MMTROCA.")===0) key=atob(code.slice(8)); }catch(e){}
+    var res=document.getElementById("trade-result");
+    if(!key || !CARDS[key]){ res.innerHTML='<p class="sec-sub" style="margin-top:10px">⚠️ Código inválido. Confira se copiou o código inteiro.</p>'; return; }
+    if(S && !S.finished){ S.deck.push(mkCard(key)); updateTop(); saveGame(); }
+    else { var dk=META.decks.filter(function(d){ return d.name==="Cartas de trocas"; })[0]; if(!dk){ dk={name:"Cartas de trocas", cards: starterDeck().map(function(c){ return c.key; })}; META.decks.push(dk); } dk.cards.push(key); saveMeta(); }
+    var back = dups.length? pick(dups) : pick(Object.keys(CARDS).filter(function(k){ return k!=="avada"; }));
+    var backCode="MMTROCA."+btoa(back);
+    res.innerHTML='<p class="sec-sub" style="margin-top:10px">🎉 Você recebeu <b>'+CARDS[key].name+'</b> '+(S&&!S.finished?"— já está no seu baralho desta descida!":"— guardada no baralho “Cartas de trocas”.")+'</p><p class="sec-sub">Pra completar a troca, mande de volta este código com a sua carta <b>'+CARDS[back].name+'</b>:</p><div class="codebox">'+backCode+'</div><div class="choices"><button class="btn small" id="trade-copy2">📋 Copiar código de volta</button></div>';
+    var c2=document.getElementById("trade-copy2"); if(c2) c2.onclick=function(){ copyText(backCode); };
+    tone(784,0.3,"sine",0.1,0); tone(1046,0.4,"sine",0.1,0.12);
+  };
+}
+function copyText(t){
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast("📋 Código copiado!"); }, function(){ toast("Copie o código manualmente."); }); }
+  else toast("Copie o código manualmente.");
+}
+
+/* ---------- 2) COMPARTILHAR A VITÓRIA ---------- */
+function shareVictoryCard(title, subtitle, lines){
+  var cv=document.createElement("canvas"); cv.width=900; cv.height=1150;
+  var x=cv.getContext("2d");
+  var gr=x.createLinearGradient(0,0,0,1150); gr.addColorStop(0,"#271d55"); gr.addColorStop(1,"#0d0a18");
+  x.fillStyle=gr; x.fillRect(0,0,900,1150);
+  x.strokeStyle="#e8b64c"; x.lineWidth=10; x.strokeRect(24,24,852,1102);
+  x.fillStyle="#f6d488"; x.textAlign="center";
+  x.font="bold 64px Georgia"; x.fillText("✦ Masmorras Mágicas ✦",450,130);
+  x.font="120px Georgia"; x.fillText("🏆",450,290);
+  x.font="bold 58px Georgia"; x.fillStyle="#f2ead8";
+  wrapCanvasText(x,title,450,400,780,66);
+  x.font="30px Georgia"; x.fillStyle="#b3a8d4"; x.fillText(subtitle,450,540);
+  x.font="36px Georgia"; x.fillStyle="#f2ead8";
+  lines.forEach(function(l,i){ x.fillText(l,450,640+i*62); });
+  x.font="26px Georgia"; x.fillStyle="#b3a8d4";
+  x.fillText("Jogo de cartas e dados numa masmorra bruxa · 60 andares",450,1060);
+  var url=cv.toDataURL("image/png");
+  var modal=document.createElement("div");
+  modal.className="share-modal on";
+  modal.innerHTML='<div class="share-box"><h2 class="sec-title center" style="color:var(--gold2)">Seu cartão de vitória</h2><p class="sec-sub center">Pronto pra postar no Instagram ou mandar no WhatsApp!</p><img src="'+url+'" alt="Cartão de vitória do Masmorras Mágicas"><div class="choices"><a class="btn" href="'+url+'" download="masmorras-magicas-vitoria.png" style="text-decoration:none">⬇ Baixar imagem</a><button class="btn ghost" id="sh-wa">WhatsApp</button><button class="btn ghost" id="sh-close">Fechar</button></div></div>';
+  document.body.appendChild(modal);
+  jingle(true);
+  modal.querySelector("#sh-close").onclick=function(){ modal.remove(); };
+  modal.querySelector("#sh-wa").onclick=function(){
+    var txt=title+" — "+subtitle+" | "+lines.join(" · ")+" #MasmorrasMágicas";
+    if(navigator.share){ navigator.share({title:"Masmorras Mágicas", text:txt}).catch(function(){}); }
+    else window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
+  };
+}
+function wrapCanvasText(x,text,cx,y,maxW,lh){
+  var words=text.split(" "), line="", yy=y;
+  for(var i=0;i<words.length;i++){ var test=line? line+" "+words[i] : words[i]; if(x.measureText(test).width>maxW && line){ x.fillText(line,cx,yy); line=words[i]; yy+=lh; } else line=test; }
+  if(line) x.fillText(line,cx,yy);
+}
+
+/* ---------- 8) DUELO COM AMIGOS (turnos, mesmo aparelho, baralhos via código) ---------- */
+var DUEL=null;
+function duelPlayer(name, keys){
+  var deck=shuffle(keys.map(mkCard));
+  return {name:name, hp:40, maxHp:40, energy:3, block:0, deck:deck, hand:[], discard:[], poison:0, weak:0};
+}
+function duelDraw(p,n){ for(var i=0;i<n;i++){ if(!p.deck.length){ p.deck=shuffle(p.discard.slice()); p.discard=[]; if(!p.deck.length) break; } p.hand.push(p.deck.pop()); } }
+function showDuelSetup(from){
+  openHub(from);
+  var myCode=encodeDeck(myDeckKeys());
+  document.getElementById("hub-body").innerHTML='<h2 class="sec-title">⚔️ Duelo com um amigo</h2><p class="sec-sub">Duelo por turnos, <b>um aparelho só</b>: você joga, passa o celular, seu amigo joga. Cada um usa o próprio baralho — mande o seu código pra ele montar o dele, ou cole o código dele aqui pra carregar o baralho dele como Jogador 2.</p>'+
+  '<div class="divider">seu código de baralho</div><div class="codebox">'+myCode+'</div><div class="choices"><button class="btn small" id="duel-copy">📋 Copiar meu código</button></div>'+
+  '<div class="divider">baralho do amigo (opcional)</div><textarea class="codebox" id="duel-friend" placeholder="MMBARALHO.… (se deixar vazio, ele usa um baralho padrão)"></textarea>'+
+  '<div class="choices"><button class="btn" id="duel-start" style="font-size:1.05rem">Começar o duelo ⚔️</button></div>'+hubBackBtn();
+  document.getElementById("duel-copy").onclick=function(){ copyText(myCode); };
+  document.getElementById("duel-start").onclick=function(){
+    var fk=decodeDeck(document.getElementById("duel-friend").value);
+    startDuel(myDeckKeys(), fk||starterDeck().map(function(c){ return c.key; }));
+  };
+}
+function startDuel(keysA, keysB){
+  DUEL={players:[duelPlayer("Você",keysA), duelPlayer("Amigo",keysB)], active:0, turn:1, over:false, log:[]};
+  META.stats.duels++; saveMeta();
+  duelDraw(DUEL.players[0],5); duelDraw(DUEL.players[1],5);
+  duelPassScreen();
+}
+function duelLog(m){ DUEL.log.push(m); if(DUEL.log.length>7) DUEL.log.shift(); }
+function duelPassScreen(){
+  var p=DUEL.players[DUEL.active];
+  var ov=document.createElement("div"); ov.className="pass-overlay on";
+  ov.innerHTML='<div><div style="font-size:3rem">🪄</div><h2 class="sec-title">Vez de '+p.name+'</h2><p class="sec-sub">Passe o aparelho para <b>'+p.name+'</b>. O outro jogador, sem espiar a mão!</p><button class="btn" style="font-size:1.05rem; padding:12px 22px">Sou '+p.name+' — mostrar minhas cartas</button></div>';
+  document.body.appendChild(ov);
+  ov.querySelector("button").onclick=function(){ ov.remove(); renderDuel(); };
+}
+function renderDuel(){
+  openHub("scr-start");
+  var a=DUEL.players[DUEL.active], b=DUEL.players[1-DUEL.active];
+  var html='<h2 class="sec-title">⚔️ Duelo — turno '+DUEL.turn+'</h2>';
+  [b,a].forEach(function(p){ var isA=p===a;
+    html+='<div class="duel-p'+(isA?" active":"")+'"><h3>'+(isA?"🪄 ":"🎩 ")+p.name+' <span class="sans" style="font-size:.8rem; color:var(--muted)">'+p.hp+' / '+p.maxHp+' de vida'+(p.block?" · Escudo "+p.block:"")+(p.poison?" · Veneno "+p.poison:"")+'</span></h3><div class="hpbar"><div style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></div></div>'+(isA?'<p class="sans" style="font-size:.85rem; margin-top:6px">Energia: <b>'+p.energy+'</b> · Compra: '+p.deck.length+' · Descarte: '+p.discard.length+'</p>':'<p class="sans" style="font-size:.85rem; margin-top:6px">Cartas na mão: '+p.hand.length+'</p>')+'</div>';
+  });
+  html+='<div class="duel-hand">';
+  a.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-duel="'+i+'" '+(d.cost>a.energy||DUEL.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  html+='</div><div class="log" style="height:96px; margin-top:10px">'+DUEL.log.map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="duel-end" '+(DUEL.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="duel-quit">Desistir</button></div>';
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-duel]").forEach(function(btn){ btn.onclick=function(){ duelPlayCard(parseInt(btn.getAttribute("data-duel"),10)); }; });
+  document.getElementById("duel-end").onclick=duelEndTurn;
+  document.getElementById("duel-quit").onclick=function(){ DUEL=null; showProfile("scr-start"); };
+  var lg=body.querySelector(".log"); if(lg) lg.scrollTop=lg.scrollHeight;
+}
+function duelPlayCard(i){
+  var a=DUEL.players[DUEL.active], b=DUEL.players[1-DUEL.active];
+  var c=a.hand[i], d=CARDS[c.key];
+  if(!d || d.cost>a.energy) return;
+  a.energy-=d.cost; a.hand.splice(i,1); a.discard.push(c);
+  spellSound(c.key);
+  if(d.dmg){ var roll=rollDie(6); var dmg=d.dmg+roll-(a.weak||0); if(roll===6) dmg*=2; var absorbed=Math.min(b.block,dmg); b.block-=absorbed; dmg-=absorbed; b.hp-=dmg; duelLog(a.name+" conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span> em "+b.name+"."); if(d.poison){ b.poison=(b.poison||0)+d.poison; } if(d.weak) b.weakNext=d.weak; if(d.execute && b.hp>0 && b.hp<=16){ b.hp=0; duelLog("<b>Avada Kedavra!</b> "+b.name+" é destruído!"); } if(d.all){ /* duelo é 1x1: alvo único */ } }
+  if(d.block){ a.block+=d.block; duelLog(a.name+" ganha "+d.block+" de Escudo."); }
+  if(d.heal){ var r=Math.min(d.heal,a.maxHp-a.hp); a.hp+=r; duelLog(a.name+" cura "+r+" de vida."); }
+  if(d.draw){ duelDraw(a,d.draw); duelLog(a.name+" compra "+d.draw+" carta(s)."); }
+  if(d.energy){ a.energy+=d.energy; }
+  if(d.stun){ b.stunned=true; duelLog(b.name+" foi petrificado e perderá o próximo turno!"); }
+  if(d.weakAll){ b.weakNext=Math.max(b.weakNext||0,d.weakAll); }
+  if(d.cleanse){ a.poison=0; a.weak=0; }
+  if(duelCheckEnd()) return;
+  renderDuel();
+}
+function duelCheckEnd(){
+  var b=DUEL.players[1-DUEL.active];
+  if(b.hp<=0){ DUEL.over=true; var a=DUEL.players[DUEL.active]; jingle(true);
+    openHub("scr-start");
+    document.getElementById("hub-body").innerHTML='<div class="center" style="font-size:2.6rem">🏆</div><h2 class="sec-title center">'+a.name+' venceu o duelo!</h2><p class="sec-sub center">'+b.name+' caiu no turno '+DUEL.turn+'. Que duelo, bruxos!</p><div class="choices"><button class="btn" id="duel-share">📸 Gerar cartão da vitória</button><button class="btn ghost" id="duel-again">Revanche</button></div>'+hubBackBtn();
+    document.getElementById("duel-share").onclick=function(){ shareVictoryCard(a.name+" venceu o duelo!","Duelo de amigos · Masmorras Mágicas",["Vencedor: "+a.name,"Turnos: "+DUEL.turn,"Vida restante: "+a.hp+" / "+a.maxHp]); };
+    document.getElementById("duel-again").onclick=function(){ showDuelSetup("scr-start"); };
+    return true;
+  }
+  return false;
+}
+function duelEndTurn(){
+  var a=DUEL.players[DUEL.active];
+  while(a.hand.length) a.discard.push(a.hand.pop());
+  DUEL.active=1-DUEL.active; DUEL.turn++;
+  var p=DUEL.players[DUEL.active];
+  p.energy=3; p.block=0; p.weak=p.weakNext||0; p.weakNext=0;
+  if(p.poison>0){ p.hp-=p.poison; duelLog(p.name+" sofre "+p.poison+" de veneno."); p.poison--; if(p.hp<=0){ DUEL.active=1-DUEL.active; duelCheckEnd(); return; } }
+  if(p.stunned){ p.stunned=false; duelLog(p.name+" está petrificado e perde o turno."); DUEL.active=1-DUEL.active; DUEL.turn++; var q=DUEL.players[DUEL.active]; q.energy=3; q.block=0; duelDraw(q,5); duelPassScreen(); return; }
+  duelDraw(p,5);
+  duelPassScreen();
+}
+
+/* ---------- 9+10) PETS LENDÁRIOS + CÂMARA SECRETA (combate próprio) ---------- */
+var RARE_PETS=["fenix","unicornio","testralioReal"];
+var _showHagridOrig=showHagrid;
+showHagrid=function(){
+  _showHagridOrig();
+  try{
+    if(Math.random()<0.45){
+      var avail=RARE_PETS.filter(function(k){ return S.pets.indexOf(k)<0; });
+      if(avail.length){
+        var k=pick(avail), p=PETS[k];
+        var grid=document.querySelector("#panel-body .shop-grid");
+        if(grid){
+          var div=document.createElement("div");
+          div.className="shop-item"; div.style.borderColor="var(--gold)";
+          div.innerHTML='<h4>🌟 '+p.art+" "+p.name+'</h4><p><b>APARIÇÃO RARA!</b> '+p.text+' Criaturas assim quase nunca aparecem — pode sumir na próxima visita.</p><button class="btn small">Adotar · <span class="price">'+p.cost+' G</span></button>';
+          div.querySelector("button").onclick=function(){ if(S.gold<p.cost){ this.textContent="Sem Galeões!"; this.disabled=true; return; } S.gold-=p.cost; S.pets.push(k); updateTop(); toast("🌟 Pet lendário adotado: <b>"+p.name+"</b>!"); showHagrid(); };
+          grid.appendChild(div);
+        }
+      }
+    }
+  }catch(e){}
+};
+var CHAMBER_FOES=[
+  {name:"Diário de Tom Riddle", art:"📓", hp:45},
+  {name:"Aranha Filha de Aragogue", art:"🕷️", hp:55},
+  {name:"Espírito da Câmara", art:"👻", hp:65},
+  {name:"Estátua de Salazar", art:"🗿", hp:80},
+  {name:"O Basilisco da Câmara", art:"🐍", hp:130}
+];
+var CH=null;
+function enterChamber(){
+  if(!S || S.finished) return;
+  if(S.chamberDone){ toast("🐍 A Câmara já foi selada nesta descida. A entrada não sussurra mais."); return; }
+  CH={step:0, foe:null, hand:[], deck:shuffle(S.deck.slice()), discard:[], energy:3, block:0, over:false, log:[]};
+  toast("🐍 Uma voz sussurra das paredes… “abra… abra a Câmara…”");
+  tone(160,0.8,"sine",0.1,0,60);
+  chamberNextFoe();
+}
+function chamberNextFoe(){
+  if(CH.step>=CHAMBER_FOES.length){ chamberVictory(); return; }
+  var base=CHAMBER_FOES[CH.step];
+  CH.foe={name:base.name, art:base.art, hp:base.hp, maxHp:base.hp, poison:0, weak:0};
+  CH.energy=3; CH.block=0; CH.hand=[]; CH.discard=CH.discard.concat([]);
+  chamberDraw(5);
+  CH.log.push("🐍 Câmara Secreta — guardião "+(CH.step+1)+" de "+CHAMBER_FOES.length+": <b>"+base.name+"</b> surge!");
+  renderChamber();
+}
+function chamberDraw(n){ for(var i=0;i<n;i++){ if(!CH.deck.length){ CH.deck=shuffle(CH.discard.slice()); CH.discard=[]; if(!CH.deck.length) break; } CH.hand.push(CH.deck.pop()); } }
+function renderChamber(){
+  openHub("scr-map");
+  var f=CH.foe;
+  var html='<h2 class="sec-title">🐍 A Câmara Secreta</h2><p class="sec-sub">Uma masmorra dentro da masmorra. Guardião '+(CH.step+1)+' de '+CHAMBER_FOES.length+' · Sua vida: <b>'+S.hp+' / '+S.maxHp+'</b> (vale a da descida — morra aqui, morre lá).</p>'+
+  '<div class="enemy-zone"><div class="enemy boss"><div class="art">'+f.art+'</div><h3>'+f.name+'</h3><div class="ehp"><div style="width:'+Math.max(0,f.hp/f.maxHp*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,f.hp)+' / '+f.maxHp+' de vida</div>'+(f.poison?'<div class="status-row"><span class="chip bad">Veneno '+f.poison+'</span></div>':"")+'</div></div>'+
+  '<p class="sans" style="text-align:center; margin-top:10px">Energia: <b>'+CH.energy+'</b> · Escudo: '+CH.block+' · Compra: '+CH.deck.length+'</p><div class="duel-hand">';
+  CH.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-ch="'+i+'" '+(d.cost>CH.energy||CH.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  html+='</div><div class="log" style="height:96px; margin-top:10px">'+CH.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="ch-end">Encerrar turno</button><button class="btn ghost" id="ch-flee">Fugir da Câmara</button></div>';
+  var body=document.getElementById("hub-body"); body.innerHTML=html;
+  body.querySelectorAll("[data-ch]").forEach(function(b){ b.onclick=function(){ chamberPlay(parseInt(b.getAttribute("data-ch"),10)); }; });
+  document.getElementById("ch-end").onclick=chamberEndTurn;
+  document.getElementById("ch-flee").onclick=function(){ CH=null; toast("Você foge pelos canos enquanto a voz ri atrás de você…"); showMap(); };
+}
+function chamberPlay(i){
+  var c=CH.hand[i], d=CARDS[c.key];
+  if(!d || d.cost>CH.energy) return;
+  CH.energy-=d.cost; CH.hand.splice(i,1); CH.discard.push(c);
+  spellSound(c.key);
+  META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
+  var f=CH.foe;
+  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=d.dmg+roll; if(roll===6) dmg*=2; t.hp-=dmg; CH.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison=(t.poison||0)+d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=16) t.hp=0; }); }
+  if(d.block){ CH.block+=d.block; CH.log.push("Escudo: +"+d.block+"."); }
+  if(d.heal){ var r=Math.min(d.heal,S.maxHp-S.hp); S.hp+=r; CH.log.push("Você cura "+r+" de vida."); }
+  if(d.draw) chamberDraw(d.draw);
+  if(d.energy) CH.energy+=d.energy;
+  if(d.stun){ f.stunned=true; CH.log.push(f.name+" petrificado!"); }
+  if(d.weakAll) f.weak=Math.max(f.weak||0,d.weakAll);
+  if(d.cleanse) CH.log.push("O Patronus limpa o ar da Câmara.");
+  updateTop();
+  if(f.hp<=0){ CH.log.push("<b>"+f.name+" destruído!</b>"); META.stats.kills++; saveMeta(); CH.step++; S.hp=Math.min(S.maxHp, S.hp+Math.floor(S.maxHp*0.15)); setTimeout(chamberNextFoe, 500); return; }
+  renderChamber();
+}
+function chamberEndTurn(){
+  var f=CH.foe;
+  if(f.poison>0){ f.hp-=f.poison; CH.log.push(f.name+" sofre "+f.poison+" de veneno."); f.poison--; if(f.hp<=0){ CH.step++; S.hp=Math.min(S.maxHp,S.hp+Math.floor(S.maxHp*0.15)); chamberNextFoe(); return; } }
+  if(f.stunned){ f.stunned=false; CH.log.push(f.name+" não age (petrificado)."); }
+  else { var dmg=Math.max(2, 6+CH.step*2+rollDie(6)-(f.weak||0)); var ab=Math.min(CH.block,dmg); CH.block-=ab; dmg-=ab; if(dmg>0){ S.hp-=dmg; CH.log.push(f.name+" ataca: <span class='dmg'>"+dmg+" de dano</span> em você."); } else CH.log.push("Seu escudo segura o ataque."); f.weak=0; }
+  updateTop();
+  if(S.hp<=0){ CH=null; endGame(false); return; }
+  while(CH.hand.length) CH.discard.push(CH.hand.pop());
+  CH.energy=3; CH.block=0; chamberDraw(5);
+  renderChamber();
+}
+function chamberVictory(){
+  S.chamberDone=true; CH=null;
+  META.stats.chamberWins++; saveMeta();
+  S.gold+=300; S.goldEarned+=300;
+  if(!S.deck.some(function(c){ return c.key==="presa"; })) S.deck.push(mkCard("presa"));
+  if(!hasRelic("presa")) S.relics.push({id:"presa", name:"Presa do Basilisco", text:"Troféu da Câmara Secreta: venenos que você causa duram 1 turno a mais (e a carta Presa do Basilisco entrou no baralho)."});
+  jingle(true); saveGame();
+  openHub("scr-map");
+  document.getElementById("hub-body").innerHTML='<div class="center" style="font-size:2.8rem">🐍</div><h2 class="sec-title center">A Câmara Secreta caiu!</h2><p class="sec-sub center">O Basilisco se enrola em pedra e silêncio. Você sai pelos canos com <span class="price">+300 Galeões</span>, a carta exclusiva <b>Presa do Basilisco</b> e o troféu de mesmo nome. A entrada se sela atrás de você — nesta descida, ela não abre de novo.</p><div class="choices"><button class="btn" id="ch-share">📸 Gerar cartão</button><button class="btn ghost" onclick="showMap()">Voltar ao mapa</button></div>';
+  document.getElementById("ch-share").onclick=function(){ shareVictoryCard("A Câmara Secreta caiu!","Feito secreto · Masmorras Mágicas",["Andar da descida: "+(S.floor+1)+" / 60","Recompensa: Presa do Basilisco 🐍","Galeões: "+S.gold]); };
+  updateTop();
+}
+
+/* ============================================================
+   HOOKS nas funções existentes (estatísticas, pets lendários,
+   história, visual, presentes, sons)
+   ============================================================ */
+var _playCardOrig=playCard;
+playCard=function(idx){
+  var before=C? C.hand.length:0; var key=(C&&C.hand[idx])? C.hand[idx].key:null;
+  _playCardOrig(idx);
+  try{
+    if(key && C && C.hand.length<before){ spellSound(key); META.stats.totalCards++; META.stats.cardsPlayed[key]=(META.stats.cardsPlayed[key]||0)+1; saveMeta(); }
+  }catch(e){}
+};
+var _combatWinOrig=combatWin;
+combatWin=function(){
+  var kills=C? C.foes.length:0;
+  _combatWinOrig();
+  try{ META.stats.kills+=kills; saveMeta(); jingle(true); }catch(e){}
+};
+var _startTurnOrig=startTurn;
+startTurn=function(first){
+  _startTurnOrig(first);
+  try{
+    if(!C || C.over) return;
+    if(S.pets.indexOf("testralioReal")>=0){ C.energy+=1; log("🦇 O Testrálio Real bate as asas: +1 de Energia.","sys"); }
+    if(S.pets.indexOf("fenix")>=0 && S.hp<S.maxHp){ healPlayer(3); log("🔥 As lágrimas de Fawkes curam você.","heal"); }
+    if(first && S.pets.indexOf("unicornio")>=0){ drawCards(1); log("🦄 O Unicórnio Prateado traz sorte: +1 carta.","sys"); }
+    renderCombat();
+  }catch(e){}
+};
+var _rollDieOrig=rollDie;
+rollDie=function(sides){ var r=_rollDieOrig(sides); if(sides===20 && typeof S!=="undefined" && S && S.pets && S.pets.indexOf("unicornio")>=0) r+=2; return r; };
+var _hatOrig=startSortingHat;
+startSortingHat=function(){ hatSound(); _hatOrig(); };
+var _newGameOrig=newGame;
+newGame=function(house, opts){
+  opts=opts||{};
+  var custom=activeCustomDeck();
+  if(custom && !opts.keepDeck) opts.keepDeck=custom;
+  _newGameOrig(house, opts);
+  try{
+    META.stats.games++; saveMeta();
+    if(META.pendingGift){ S.deck.push(mkCard(META.pendingGift)); toast("🎁 O presente guardado entrou no baralho: <b>"+CARDS[META.pendingGift].name+"</b>!"); META.pendingGift=""; saveMeta(); }
+    if(!S.storySeen) S.storySeen={};
+    if(S.chamberDone===undefined) S.chamberDone=false;
+    saveGame();
+  }catch(e){}
+};
+var _showMapOrig=showMap;
+showMap=function(){
+  _showMapOrig();
+  try{
+    if(!S || S.finished) return;
+    var mapScr=document.getElementById("scr-map");
+    var wz=document.getElementById("wizard-wrap-map");
+    if(!wz){ wz=document.createElement("div"); wz.id="wizard-wrap-map"; wz.className="wizard-wrap"; var st=document.getElementById("map-status"); st.parentNode.insertBefore(wz, st); }
+    wz.innerHTML=wizardHTML()+'<button class="btn ghost small" id="wz-wardrobe" style="margin-left:auto">🧥 Capas</button>';
+    document.getElementById("wz-wardrobe").onclick=function(){ showWardrobe("scr-map"); };
+    if(!S.chamberDone && !document.getElementById("chamber-secret-btn")){
+      var cb=document.createElement("button");
+      cb.id="chamber-secret-btn"; cb.className="chamber-btn"; cb.textContent="🐍"; cb.title="…?";
+      cb.onclick=function(){ enterChamber(); };
+      var title=document.getElementById("map-title"); if(title) title.appendChild(cb);
+    }
+    if(!S.storySeen) S.storySeen={};
+    var act=actOf(S.floor).n;
+    if(!S.storySeen[act]){ S.storySeen[act]=true; saveGame(); setTimeout(function(){ playStory(act); }, 350); }
+  }catch(e){}
+};
+var _endGameOrig=endGame;
+endGame=function(won){
+  _endGameOrig(won);
+  try{
+    var panel=document.querySelector("#scr-end .panel");
+    if(panel && !document.getElementById("btn-share-end")){
+      var b=document.createElement("button");
+      b.className="btn ghost"; b.id="btn-share-end"; b.style.marginRight="8px";
+      b.textContent= won? "📸 Compartilhar a vitória" : "📸 Compartilhar o resultado";
+      b.onclick=function(){
+        shareVictoryCard(won? "Zerei as Masmorras Mágicas!" : "Caí no andar "+(S.floor+1)+" da masmorra",
+          (won?"Vitória completa":"Descida encerrada")+" · Casa "+HOUSE_NAMES[S.house],
+          ["Andar: "+(S.floor+1)+" / 60","Inimigos derrotados: "+S.kills,"Galeões juntados: "+S.goldEarned,"Horcruxes: "+S.horcruxes+" / 7","Conquistas lendárias: "+legendaryCount()]);
+      };
+      var again=document.getElementById("btn-again");
+      again.parentNode.insertBefore(b, again);
+    }
+    jingle(won);
+  }catch(e){}
+};
+var _unlockOrig=unlock;
+unlock=function(id){
+  var was=ACH.unlocked[id];
+  _unlockOrig(id);
+  try{
+    if(!was && ACH.unlocked[id]){
+      var a=ACHIEVEMENTS.filter(function(x){ return x.id===id; })[0];
+      if(a && a.tier==="lendaria"){
+        setTimeout(function(){
+          if(window.confirm) return;
+        },0);
+        toast("🌟 Conquista LENDÁRIA: <b>"+a.name+"</b>! Gere seu cartão na tela de Conquistas.");
+        var achBtn=document.getElementById("btn-ach-map"); if(achBtn) achBtn.textContent="🏆 Conquistas 🌟";
+      }
+    }
+  }catch(e){}
+};
+
+/* ---------- HUB na tela inicial ---------- */
+function refreshHub(){
+  var host=document.getElementById("hub-start"); if(!host) return;
+  var s=currentSeason();
+  var giftBtn = (s==="natal"||s==="halloween")? '<button class="btn" id="hub-gift">🎁 Presente do dia</button>' : "";
+  var giftNote = META.giftDate===todayStr()? "Presente de hoje já coletado ✓" : "Um presente por dia durante a temporada!";
+  host.innerHTML='<h2 class="center">✨ Extras da masmorra</h2>'+
+   '<div class="season-banner"><h3>'+seasonName()+'</h3><p>'+(s==="halloween"?"Dementadores em dobro nos combates e a carta exclusiva <b>Abóbora Explosiva</b> nas recompensas!":s==="natal"?"Neve caindo sobre Hogwarts, presente diário e a carta exclusiva <b>Presente de Natal</b> nas recompensas!":"Ative uma temporada abaixo pra jogar com os eventos especiais — ou espere outubro (Halloween) e dezembro (Natal).")+'</p><div class="seg" style="justify-content:center"><button class="btn ghost small" data-season="auto">Automática</button><button class="btn ghost small" data-season="halloween">🎃 Halloween</button><button class="btn ghost small" data-season="natal">🎄 Natal</button><button class="btn ghost small" data-season="nenhuma">Sem temporada</button></div>'+(giftBtn? '<div style="margin-top:10px">'+giftBtn+'<p style="margin-top:6px">'+giftNote+'</p></div>':"")+'</div>'+
+   '<div class="hub-grid">'+
+   '<button class="btn ghost" id="hub-profile">🧙 Perfil e estatísticas</button>'+
+   '<button class="btn ghost" id="hub-decks">🃏 Montar meu baralho</button>'+
+   '<button class="btn ghost" id="hub-trade">🔁 Trocar cartas</button>'+
+   '<button class="btn ghost" id="hub-duel">⚔️ Duelo com amigo</button>'+
+   '<button class="btn ghost" id="hub-wardrobe">🧥 Capas e roupas</button>'+
+   '<button class="btn ghost" id="hub-sound">🔊 Ligar/desligar som</button>'+
+   '</div>'+
+   '<p class="sec-sub center" style="margin-top:10px">🐍 <i>Psst… dizem que uma entrada secreta sussurra em algum andar da masmorra. Quem achar, acha a Câmara Secreta.</i></p>';
+  host.querySelectorAll("[data-season]").forEach(function(b){ b.onclick=function(){ META.season=b.getAttribute("data-season"); saveMeta(); applySeasonVisual(); refreshHub(); toast("Temporada: <b>"+seasonName()+"</b>"); }; });
+  var g=document.getElementById("hub-gift"); if(g) g.onclick=claimDailyGift;
+  document.getElementById("hub-profile").onclick=function(){ showProfile("scr-start"); };
+  document.getElementById("hub-decks").onclick=function(){ showDeckBuilder("scr-start"); };
+  document.getElementById("hub-trade").onclick=function(){ showTrade("scr-start"); };
+  document.getElementById("hub-duel").onclick=function(){ showDuelSetup("scr-start"); };
+  document.getElementById("hub-wardrobe").onclick=function(){ showWardrobe("scr-start"); };
+  document.getElementById("hub-sound").onclick=function(){ soundBtn.onclick(); };
+}
+var hubStart=document.createElement("div");
+hubStart.className="hatbox"; hubStart.id="hub-start"; hubStart.style.textAlign="left";
+var achStartBtn=document.getElementById("btn-ach-start");
+achStartBtn.parentNode.parentNode.insertBefore(hubStart, achStartBtn.parentNode);
+applySeasonVisual();
+refreshHub();
 </script>
   </body>
 </html>
