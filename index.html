@@ -4710,5 +4710,420 @@ refreshHub=function(){
 };
 refreshHub();
 </script>
+<style>
+  /* ===== EXPANSÃO 7: NÍVEIS, XP E DIFICULDADE QUE ESCALA ===== */
+  .xpbar{ height:8px; background:#0a0716; border-radius:99px; overflow:hidden; margin-top:5px; border:1px solid var(--line); }
+  .xpbar > div{ height:100%; background:linear-gradient(90deg,#9b6dd6,#e8b64c); transition:width .4s; }
+  .lvl-stat .val{ color:#d9b8ff; }
+  #lvl-overlay{ position:fixed; inset:0; z-index:220; background:rgba(5,3,12,.92); display:none; align-items:center; justify-content:center; padding:14px; overflow-y:auto; }
+  #lvl-overlay.on{ display:flex; }
+  .lvl-box{ width:100%; max-width:640px; background:linear-gradient(180deg,var(--panel2),var(--panel)); border:2px solid var(--gold); border-radius:16px; padding:20px; text-align:center; box-shadow:0 18px 50px rgba(0,0,0,.65); }
+  .lvl-box h2{ color:var(--gold2); }
+  .lvl-xp-line{ font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.88rem; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .lvl-xp-line b{ color:var(--ink); }
+</style>
+<script>
+"use strict";
+/* ============================================================
+   EXPANSÃO 7: SISTEMA DE NÍVEIS + DIFICULDADE QUE ESCALA
+   - XP por monstro (mais para elite/chefão), bônus ao zerar ato,
+     XP de missões (semanais e da coruja) e dos torneios
+   - A cada nível: +2 de vida máxima e +1 de Energia por turno
+   - A cada 5 níveis: escolha de bônus (dano / escudo inicial / carta)
+   - Nível salvo no progresso (S), aparece no perfil com o título,
+     e o Novo Jogo+ MANTÉM o nível
+   - Dificuldade acompanha: monstros ganham vida e dano conforme
+     o nível do jogador E conforme o andar
+   ============================================================ */
+if(META.playerLevel===undefined) META.playerLevel=1;
+if(META.playerXp===undefined) META.playerXp=0;
+saveMeta();
+
+function xpNeedFor(level){ return 80 + (Math.max(1,level)-1)*45; }
+function ensureLevelFields(){
+  if(!S) return;
+  if(S.level===undefined || !S.level){ S.level=1; }
+  if(S.xp===undefined) S.xp=0;
+  if(S.bonusDmg===undefined) S.bonusDmg=0;
+  if(S.bonusBlock===undefined) S.bonusBlock=0;
+  if(S.pendingChoices===undefined) S.pendingChoices=0;
+}
+function levelEnergyBonus(){ ensureLevelFields(); return S? (S.level-1):0; }
+
+/* ---------- barra de nível no topo ---------- */
+(function(){
+  var tb=document.getElementById("topbar");
+  if(tb && !document.getElementById("level-stat")){
+    var d=document.createElement("div");
+    d.className="stat lvl-stat"; d.id="level-stat";
+    d.innerHTML='<div class="lbl">Nível</div><div class="val" id="st-level">1</div><div class="xpbar"><div id="st-xpbar" style="width:0%"></div></div><div class="lbl" id="st-xp" style="letter-spacing:0; text-transform:none; margin-top:3px">0 XP</div>';
+    var crest=document.getElementById("crest-stat");
+    if(crest && crest.nextSibling) tb.insertBefore(d, crest.nextSibling); else tb.insertBefore(d, tb.firstChild);
+  }
+})();
+function updateLevelUI(){
+  if(!S) return;
+  ensureLevelFields();
+  var lv=document.getElementById("st-level"); if(lv) lv.textContent=S.level;
+  var need=xpNeedFor(S.level);
+  var xb=document.getElementById("st-xpbar"); if(xb) xb.style.width=Math.max(0,Math.min(100, S.xp/need*100))+"%";
+  var xt=document.getElementById("st-xp"); if(xt) xt.textContent=S.xp+" / "+need+" XP";
+  var ct=document.getElementById("crest-title"); if(ct) ct.textContent=wizardTitle();
+}
+var _updateTop7=updateTop;
+updateTop=function(){ _updateTop7(); try{ updateLevelUI(); }catch(e){} };
+
+/* ---------- título de bruxo agora considera o nível ---------- */
+var _wizardTitle7=wizardTitle;
+wizardTitle=function(){
+  var lv=0;
+  if(typeof S!=="undefined" && S && S.level) lv=S.level;
+  else if(META.playerLevel) lv=META.playerLevel;
+  if(lv>=25) return "Arquimago Supremo · Nv "+lv;
+  if(lv>=20) return "Mestre das Artes das Trevas · Nv "+lv;
+  if(lv>=15) return "Auror Veterano · Nv "+lv;
+  if(lv>=10) return "Duelista Experiente · Nv "+lv;
+  if(lv>=5) return "Estudante Avançado · Nv "+lv;
+  var base=_wizardTitle7();
+  return lv>1? (base+" · Nv "+lv) : base;
+};
+
+/* ---------- GANHAR XP / SUBIR DE NÍVEL ---------- */
+function gainXP(amount, label){
+  if(!S || S.finished || !amount) return;
+  ensureLevelFields();
+  S.xp+=amount;
+  var leveled=0;
+  while(S.xp >= xpNeedFor(S.level)){
+    S.xp-=xpNeedFor(S.level);
+    S.level++; leveled++;
+    S.maxHp+=2; S.hp=Math.min(S.maxHp, S.hp+2);
+    if(S.level%5===0) S.pendingChoices=(S.pendingChoices||0)+1;
+  }
+  try{
+    if(typeof C!=="undefined" && C && !C.over && document.getElementById("log")){
+      log("✨ <b>+"+amount+" XP</b>"+(label?" ("+label+")":"")+" — Nível "+S.level+" · "+S.xp+"/"+xpNeedFor(S.level)+" XP pro próximo nível.","sys");
+    }
+  }catch(e){}
+  if(leveled>0){
+    toast("⭐ <b>SUBIU DE NÍVEL: "+S.level+"!</b> +"+(leveled*2)+" de vida máxima e +"+leveled+" de Energia por turno!"+(S.pendingChoices? " Você ganhou uma <b>escolha de bônus</b> de nível "+(Math.floor(S.level/5)*5)+"!":""));
+    try{ jingle(true); crestCheer(); }catch(e){}
+  }
+  try{ META.playerLevel=S.level; META.playerXp=S.xp; saveMeta(); }catch(e){}
+  updateLevelUI();
+  try{ saveGame(); }catch(e){}
+}
+
+/* ---------- ESCOLHA DE BÔNUS A CADA 5 NÍVEIS ---------- */
+var lvlOverlay=document.createElement("div");
+lvlOverlay.id="lvl-overlay";
+document.body.appendChild(lvlOverlay);
+var LEVEL_AFTER=null;
+function maybeShowLevelChoice(afterFn){
+  if(!S || S.finished || !S.pendingChoices){ if(afterFn) afterFn(); return; }
+  LEVEL_AFTER=afterFn||null;
+  renderLevelChoice();
+}
+function finishLevelChoice(){
+  lvlOverlay.classList.remove("on");
+  if(S && S.pendingChoices>0){ renderLevelChoice(); return; }
+  var f=LEVEL_AFTER; LEVEL_AFTER=null;
+  updateLevelUI(); try{ saveGame(); }catch(e){}
+  if(f) f();
+}
+function renderLevelChoice(){
+  ensureLevelFields();
+  var milestone=Math.floor(S.level/5)*5;
+  lvlOverlay.innerHTML='<div class="lvl-box"><div style="font-size:2.8rem">⭐</div>'+
+   '<h2 class="sec-title">Bônus de Nível '+milestone+'!</h2>'+
+   '<p class="sec-sub" style="margin-bottom:0">Você alcançou o <b>nível '+S.level+'</b>. A cada 5 níveis, a masmorra te deixa escolher <b>um</b> poder permanente para esta linhagem de descidas (ele fica no Novo Jogo+ junto com o nível):</p>'+
+   '<p class="lvl-xp-line">Seus bônus atuais: <b>+'+(S.bonusDmg||0)+' de dano</b> · <b>+'+(S.bonusBlock||0)+' de Escudo inicial</b> · Energia por turno: <b>'+(3+levelEnergyBonus())+'</b> (3 base + nível)</p>'+
+   '<div class="big-choices" style="text-align:left">'+
+   '<button class="big-choice" id="lvl-dmg"><h3>🔥 Poder Arcano</h3><p><b>+1 de dano</b> em todos os seus feitiços de ataque, em todo combate, para sempre.</p></button>'+
+   '<button class="big-choice" id="lvl-block"><h3>🛡️ Guarda Ancestral</h3><p><b>+5 de Escudo inicial</b> no começo de cada combate, para sempre — proteção antes mesmo da primeira carta.</p></button>'+
+   '<button class="big-choice" id="lvl-card"><h3>📜 Conhecimento Proibido</h3><p>Uma <b>carta nova</b> entra no seu baralho agora: escolha 1 entre 3 feitiços (com chance de raro).</p></button>'+
+   '</div><div id="lvl-cards"></div></div>';
+  lvlOverlay.classList.add("on");
+  document.getElementById("lvl-dmg").onclick=function(){
+    S.bonusDmg=(S.bonusDmg||0)+1; S.pendingChoices--;
+    toast("🔥 Bônus escolhido: <b>+1 de dano</b> permanente nos feitiços! (total +"+S.bonusDmg+")");
+    finishLevelChoice();
+  };
+  document.getElementById("lvl-block").onclick=function(){
+    S.bonusBlock=(S.bonusBlock||0)+5; S.pendingChoices--;
+    toast("🛡️ Bônus escolhido: <b>+5 de Escudo inicial</b> em cada combate! (total +"+S.bonusBlock+")");
+    finishLevelChoice();
+  };
+  document.getElementById("lvl-card").onclick=function(){
+    var choices=rewardChoices(true);
+    var box=document.getElementById("lvl-cards");
+    var html='<p class="sec-sub center" style="margin-top:14px">Escolha a carta nova do seu baralho:</p><div class="choices">';
+    choices.forEach(function(c,i){ var def=cardDef(c); html+='<button class="card '+def.type+'" data-lvlcard="'+i+'"><span class="cost">'+def.cost+'</span><div class="type">Feitiço</div><h4>'+def.name+'</h4><div class="art">'+def.art+'</div><p>'+def.text+'</p></button>'; });
+    html+='</div>';
+    box.innerHTML=html;
+    choices.forEach(function(c,i){
+      box.querySelector('[data-lvlcard="'+i+'"]').onclick=function(){
+        S.deck.push(c); S.pendingChoices--;
+        toast("📜 Carta nova no baralho: <b>"+cardDef(c).name+"</b>!");
+        try{ updateTop(); }catch(e){}
+        finishLevelChoice();
+      };
+    });
+  };
+}
+
+/* ---------- DIFICULDADE QUE ESCALA COM NÍVEL + ANDAR ---------- */
+var _foeScale7=foeScale;
+foeScale=function(){
+  var s=_foeScale7();
+  if(typeof S!=="undefined" && S){
+    ensureLevelFields();
+    s*= 1 + (S.level-1)*0.12;              /* +12% de vida por nível do jogador */
+    s*= 1 + Math.max(0,S.floor)*0.008;     /* reforço extra pelo andar, além da curva que já existia */
+  }
+  return s;
+};
+var _foeDmgBonus7=foeDmgBonus;
+foeDmgBonus=function(){
+  var b=_foeDmgBonus7();
+  if(typeof S!=="undefined" && S){ ensureLevelFields(); b+= Math.floor((S.level-1)*0.6); }
+  return b;
+};
+
+/* ---------- ENERGIA DO NÍVEL + ESCUDO/DANO DOS BÔNUS ---------- */
+var _startTurn7=startTurn;
+startTurn=function(first){
+  _startTurn7(first);
+  try{
+    if(!C || C.over || !S) return;
+    ensureLevelFields();
+    var eb=levelEnergyBonus();
+    if(eb>0){ C.energy+=eb; }
+    if(first && S.bonusBlock>0){ C.block+=S.bonusBlock; log("🛡️ Seu bônus de nível ergue a guarda: +"+S.bonusBlock+" de Escudo inicial.","sys"); }
+    if(first && eb>0) log("⭐ Nível "+S.level+": +"+eb+" de Energia neste turno (bônus de nível).","sys");
+    if(eb>0 || (first && S.bonusBlock>0)) renderCombat();
+  }catch(e){}
+};
+var _startCombat7=startCombat;
+startCombat=function(tier){
+  _startCombat7(tier);
+  try{
+    if(C && S){ ensureLevelFields(); if(S.bonusDmg>0){ C.strBonus=(C.strBonus||0)+S.bonusDmg; } }
+  }catch(e){}
+};
+
+/* ---------- XP DOS COMBATES + BÔNUS AO ZERAR UM ATO ---------- */
+function xpForTier(tier, foes){
+  var n=Math.max(1, foes||1);
+  if(tier==="elite") return 45*n;
+  if(tier==="boss") return 110;
+  if(tier==="horcrux") return 95;
+  if(tier==="final") return 200;
+  if(tier==="forest") return 60;
+  if(tier==="rush") return 90;
+  if(tier==="secret") return 150;
+  return 20*n; /* duelo comum: 20 XP por monstro */
+}
+var _combatWin7=combatWin;
+combatWin=function(){
+  var tier=(typeof C!=="undefined" && C)? C.tier:null;
+  var foes=(typeof C!=="undefined" && C)? C.foes.length:0;
+  var wasOver=(typeof C!=="undefined" && C)? C.over:false;
+  _combatWin7();
+  try{
+    if(wasOver || !tier || !S || S.finished) return;
+    var xp=xpForTier(tier, foes);
+    var label = tier==="battle"? "monstro derrotado" : tier==="elite"? "elite derrotado" : tier==="horcrux"? "guardião de Horcrux" : (tier==="boss"||tier==="final")? "chefão derrotado" : tier==="forest"? "Floresta Proibida" : tier==="rush"? "Chefão Rush" : tier==="secret"? "chefão secreto" : "combate";
+    gainXP(xp, label);
+    if(tier==="boss" || tier==="final"){
+      gainXP(80, "bônus por zerar o ato");
+    }
+  }catch(e){}
+};
+
+/* ---------- a escolha de bônus entra antes de avançar de andar ---------- */
+var _finishRoom7=finishRoom;
+finishRoom=function(){
+  try{
+    if(S && !S.finished && S.pendingChoices>0 && typeof C!=="undefined" && C && C.tier!=="secret"){
+      maybeShowLevelChoice(function(){ _finishRoom7(); });
+      return;
+    }
+  }catch(e){}
+  _finishRoom7();
+};
+
+/* ---------- XP DE MISSÕES, TORNEIOS E CORUJA ---------- */
+var _missionAdd7=missionAdd;
+missionAdd=function(type, n){
+  var before={};
+  try{ ensureMissions(); META.missions.items.forEach(function(it){ before[it.id]=it.prog; }); }catch(e){}
+  _missionAdd7(type, n);
+  try{
+    if(!S || S.finished) return;
+    ensureMissions();
+    META.missions.items.forEach(function(it){
+      var def=missionDef(it.id);
+      if(def && (before[it.id]||0)<def.goal && it.prog>=def.goal){
+        gainXP(50, "missão semanal completa");
+      }
+    });
+  }catch(e){}
+};
+var _owlProg7=owlMissionProgress;
+owlMissionProgress=function(type, n){
+  var had=(typeof S!=="undefined" && S)? !!S.owlMission:false;
+  _owlProg7(type, n);
+  try{ if(had && S && !S.owlMission && !S.finished) gainXP(60, "missão da coruja cumprida"); }catch(e){}
+};
+var _renderTTResult7=renderTTResult;
+renderTTResult=function(){
+  _renderTTResult7();
+  try{
+    if(typeof TT!=="undefined" && TT && S && !S.finished){
+      gainXP(TT.wins*30, "Torneio Tribruxo");
+      if(TT.wins===3) gainXP(70, "bônus de Campeão Tribruxo");
+    }
+  }catch(e){}
+};
+var _dtWinDuel7=dtWinDuel;
+dtWinDuel=function(){
+  var round=(typeof DT!=="undefined" && DT)? DT.round:0;
+  _dtWinDuel7();
+  try{
+    if(S && !S.finished){
+      gainXP(40+round*20, "Torneio de Duelos");
+      if(round>=2) gainXP(60, "bônus de Campeão do Torneio de Duelos");
+    }
+  }catch(e){}
+};
+var _qdWin7=qdWin;
+qdWin=function(){
+  _qdWin7();
+  try{ if(S && !S.finished) gainXP(25, "duelo de varinhas"); }catch(e){}
+};
+
+/* ---------- NOVO JOGO / NOVO JOGO+ : nível salvo e mantido ---------- */
+var PENDING_LEVEL_CARRY=null;
+var _newGame7=newGame;
+newGame=function(house, opts){
+  _newGame7(house, opts);
+  try{
+    if(!S) return;
+    if(PENDING_LEVEL_CARRY){
+      var lc=PENDING_LEVEL_CARRY; PENDING_LEVEL_CARRY=null;
+      S.level=lc.level; S.xp=lc.xp; S.bonusDmg=lc.bonusDmg; S.bonusBlock=lc.bonusBlock; S.pendingChoices=lc.pendingChoices;
+      var hpBonus=(S.level-1)*2;
+      S.maxHp+=hpBonus; S.hp=S.maxHp;
+      toast("⭐ Novo Jogo+: você <b>mantém o nível "+S.level+"</b> e seus bônus — mas os monstros vêm bem mais fortes (vida e dano escalam com o seu nível)!");
+    } else {
+      S.level=1; S.xp=0; S.bonusDmg=0; S.bonusBlock=0; S.pendingChoices=0;
+    }
+    META.playerLevel=S.level; META.playerXp=S.xp; saveMeta();
+    updateLevelUI(); saveGame();
+  }catch(e){}
+};
+var _startNGPlus7=startNGPlus;
+startNGPlus=function(){
+  if(!S) return;
+  ensureLevelFields();
+  PENDING_LEVEL_CARRY={level:S.level, xp:S.xp, bonusDmg:S.bonusDmg||0, bonusBlock:S.bonusBlock||0, pendingChoices:S.pendingChoices||0};
+  _startNGPlus7();
+};
+var _restoreSave7=restoreSave;
+restoreSave=function(){
+  var ok=_restoreSave7();
+  if(ok){ try{ ensureLevelFields(); updateLevelUI(); }catch(e){} }
+  return ok;
+};
+
+/* ---------- MAPA: linha de nível e da dificuldade ---------- */
+var _showMap7=showMap;
+showMap=function(){
+  _showMap7();
+  try{
+    if(!S || S.finished) return;
+    ensureLevelFields();
+    var ms=document.getElementById("map-status");
+    if(ms && !document.getElementById("level-line")){
+      var need=xpNeedFor(S.level);
+      var pct=Math.max(0,Math.min(100, Math.round(S.xp/need*100)));
+      var d=document.createElement("div"); d.id="level-line";
+      d.innerHTML="⭐ <span><b>Nível "+S.level+"</b> · "+S.xp+" / "+need+" XP ("+pct+"% pro próximo) · +"+(S.level-1)*2+" de vida máxima e +"+(S.level-1)+" de Energia por turno pelo nível"+(S.bonusDmg||S.bonusBlock? " · Bônus de marcos: +"+(S.bonusDmg||0)+" dano, +"+(S.bonusBlock||0)+" escudo inicial":"")+"</span><div class='xpbar' style='max-width:420px'><div style='width:"+pct+"%'></div></div>"+
+      "<span>⚖️ <b>Dificuldade:</b> os monstros têm <b>+"+Math.round(((S.level-1)*0.12 + Math.max(0,S.floor)*0.008)*100)+"% de vida</b> e <b>+"+Math.floor((S.level-1)*0.6)+" de dano</b> por causa do seu nível e do andar — subir de nível deixa você mais forte, mas a masmorra responde junto.</span>";
+      ms.appendChild(d);
+    }
+    updateLevelUI();
+    if(S.pendingChoices>0){
+      setTimeout(function(){ if(S && !S.finished && S.pendingChoices>0) maybeShowLevelChoice(null); }, 600);
+    }
+  }catch(e){}
+};
+
+/* ---------- PERFIL: nível, XP e título juntos ---------- */
+var _showProfile7=showProfile;
+showProfile=function(from){
+  _showProfile7(from);
+  try{
+    var body=document.getElementById("hub-body"); if(!body) return;
+    var lv=(typeof S!=="undefined" && S && S.level)? S.level : (META.playerLevel||1);
+    var xp=(typeof S!=="undefined" && S && S.level)? (S.xp||0) : (META.playerXp||0);
+    var need=xpNeedFor(lv);
+    var pct=Math.max(0,Math.min(100, Math.round(xp/need*100)));
+    var bd=(typeof S!=="undefined" && S && S.bonusDmg!==undefined)? S.bonusDmg:0;
+    var bb=(typeof S!=="undefined" && S && S.bonusBlock!==undefined)? S.bonusBlock:0;
+    var div=document.createElement("div");
+    div.innerHTML='<div class="divider">nível do personagem</div>'+
+     '<div class="stat" style="text-align:left"><div class="lbl">Nível · Título de bruxo</div><div class="val" style="font-size:1.25rem">Nível '+lv+' — '+wizardTitle().replace(/ · Nv \d+$/,"")+'</div>'+
+     '<div class="xpbar"><div style="width:'+pct+'%"></div></div>'+
+     '<p class="sans" style="font-size:.86rem; color:var(--muted); margin:7px 0 0; line-height:1.5">'+xp+' / '+need+' XP pro nível '+(lv+1)+' · Cada nível: <b style="color:var(--ink)">+2 de vida máxima e +1 de Energia</b> · A cada 5 níveis: escolha entre +1 de dano, escudo inicial ou carta nova. Bônus de marcos atuais: <b style="color:var(--ink)">+'+bd+' dano · +'+bb+' escudo inicial</b>.<br>Os monstros escalam junto: +12% de vida e dano crescente por nível seu, além do andar — e no Novo Jogo+ você mantém o nível contra monstros ainda mais fortes.</p></div>';
+    var grid=body.querySelector(".stat-grid");
+    if(grid) body.insertBefore(div, grid); else body.appendChild(div);
+  }catch(e){}
+};
+
+/* ---------- FIM DE JOGO: nível nas estatísticas completas ---------- */
+var _endGame7=endGame;
+endGame=function(won){
+  _endGame7(won);
+  try{
+    if(typeof S!=="undefined" && S){
+      ensureLevelFields();
+      META.playerLevel=S.level; META.playerXp=S.xp; saveMeta();
+      var rows=document.querySelectorAll("#end-full-stats .stat .lbl");
+      var exists=false;
+      rows.forEach(function(l){ if(l.textContent==="Nível final") exists=true; });
+      if(!exists){
+        var grid=document.querySelector("#end-full-stats .stat-grid");
+        if(grid){
+          var d=document.createElement("div"); d.className="stat";
+          d.innerHTML='<div class="lbl">Nível final</div><div class="val" style="font-size:1rem">Nível '+S.level+' · '+S.xp+' XP'+(won? " (mantido no Novo Jogo+)":"")+'</div>';
+          grid.appendChild(d);
+        }
+      }
+    }
+  }catch(e){}
+};
+
+/* ---------- painel de recompensa mostra o XP da vitória ---------- */
+var _showReward7=showReward;
+showReward=function(gold){
+  _showReward7(gold);
+  try{
+    if(typeof C!=="undefined" && C && S && !S.finished){
+      ensureLevelFields();
+      var xp=xpForTier(C.tier, C.foes.length) + ((C.tier==="boss"||C.tier==="final")?80:0);
+      var body=document.getElementById("panel-body");
+      if(body && !document.getElementById("reward-xp-line")){
+        var p=document.createElement("p");
+        p.id="reward-xp-line"; p.className="sec-sub center"; p.style.marginTop="10px";
+        p.innerHTML="⭐ <b>+"+xp+" XP</b> nesta vitória · Nível <b>"+S.level+"</b> — "+S.xp+" / "+xpNeedFor(S.level)+" XP pro próximo nível."+(S.pendingChoices? " <b>Você tem uma escolha de bônus de nível esperando ao continuar!</b>":"");
+        body.appendChild(p);
+      }
+    }
+  }catch(e){}
+};
+updateLevelUI();
+</script>
   </body>
 </html>

@@ -61,6 +61,14 @@ Criaturas, elites como o **Basilisco** e o **Dragão**, e chefões como **Umbrid
 
 Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lado no combate.
 
+## 🆙 Sistema de níveis
+
+- **XP por batalha**: 20 XP por monstro comum, 45 por elite, 95 por guardião de Horcrux, 110 por chefão, 200 pelo Voldemort e 150 pelo chefão secreto, mais +80 XP ao zerar um ato
+- **XP fora da masmorra**: missões semanais, missão da coruja, Torneio Tribruxo, Torneio de Duelos e duelos de varinhas também dão XP
+- **A cada nível**: +2 de vida máxima e +1 de Energia por turno; a cada 5 níveis, escolha de bônus permanente (+1 de dano nos feitiços, +5 de Escudo inicial ou carta nova)
+- **Dificuldade escala junto**: monstros ganham +12% de vida por nível do jogador, além do reforço por andar, e dano crescente por nível, com a linha de dificuldade exibida no mapa
+- **Nível salvo**: aparece na barra do topo com barra de XP, no mapa e no Perfil junto com o título de bruxo, que evolui com o nível; no Novo Jogo+, o jogador mantém nível, XP e bônus, mas os monstros ficam mais fortes
+
 ## 🦉 Corujas, Espelho de Ojesed e Torneio
 
 - **Corujas Mensageiras**: durante a descida, uma coruja pousa com uma carta misteriosa, com presente ou missão com recompensa em Galeões
