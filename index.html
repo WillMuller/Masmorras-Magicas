@@ -231,6 +231,56 @@
         .btn.ghost:hover{ border-color:var(--gold); background:transparent; }
         .potion:hover{ border-color:var(--green); }
       }
+
+      /* ---------- Mapa do Maroto ---------- */
+      .mm-overlay{ position:fixed; inset:0; z-index:60; background:rgba(5,3,12,.85); display:none; padding:10px; overflow-y:auto; }
+      .mm-overlay.on{ display:block; }
+      .mm-paper{ max-width:900px; margin:4px auto; background:linear-gradient(180deg,#e9d9ae,#dcc48f); color:#3a2a12; border-radius:6px; padding:18px 16px 20px; box-shadow:0 10px 40px rgba(0,0,0,.65); border:1px solid #b89b5e; }
+      .mm-oath{ text-align:center; font-style:italic; font-size:1.12rem; color:#5a4020; min-height:1.6em; font-family:Georgia,serif; }
+      .mm-title{ text-align:center; font-size:1.5rem; margin:4px 0 2px; color:#4a3312; letter-spacing:.04em; }
+      .mm-sub{ text-align:center; color:#6b4f22; font-size:.85rem; margin:0 0 10px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+      .mm-gridwrap{ position:relative; }
+      .mm-act{ font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:#7a5c26; margin:13px 0 5px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-weight:bold; }
+      .mm-row{ display:flex; align-items:center; gap:5px; margin-bottom:5px; }
+      .mm-row .fl{ width:54px; flex:none; font-size:.7rem; color:#6b4f22; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; text-align:right; }
+      .mm-cell{ flex:1; min-width:0; background:rgba(255,250,230,.55); border:1px solid #b89b5e; border-radius:8px; padding:5px 3px; text-align:center; font-size:.64rem; color:#4a3312; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.25; }
+      .mm-cell .ic{ font-size:.95rem; display:block; }
+      .mm-cell.done{ opacity:.42; }
+      .mm-cell.now{ border:2px solid #8e2fbf; background:#f6ead0; }
+      .mm-cell.boss{ border-color:#a33333; background:rgba(220,120,120,.28); }
+      button.mm-cell{ cursor:pointer; color:#4a3312; }
+      button.mm-cell:active{ background:#fff3cf; }
+      .fp{ position:absolute; z-index:5; font-size:.72rem; color:#5a2d12; pointer-events:none; transition:left 1.05s ease, top 1.05s ease; white-space:nowrap; transform:translate(-50%,-50%); text-shadow:0 1px 0 #e9d9ae; }
+      .fp i{ font-style:normal; background:rgba(233,217,174,.9); padding:0 4px; border-radius:6px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.6rem; }
+      .fp.you{ color:#8e2fbf; font-weight:bold; }
+      .mm-legend{ display:flex; flex-wrap:wrap; gap:5px 14px; font-size:.72rem; color:#6b4f22; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; margin-top:12px; }
+      .mm-close{ display:block; margin:16px auto 0; background:#4a3312; color:#f2e3bb; border:none; border-radius:10px; padding:12px 22px; font-size:1rem; cursor:pointer; font-family:Georgia,serif; font-style:italic; min-height:2.75rem; }
+      @media (prefers-reduced-motion: reduce){ .fp{ transition:none; } .q-snitch{ transition:none !important; } }
+
+      /* ---------- toast de conquista ---------- */
+      .toast{ position:fixed; left:50%; bottom:calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); transform:translateX(-50%) translateY(16px); background:#2b1d55; border:1px solid var(--gold); color:var(--gold2); padding:11px 18px; border-radius:12px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.92rem; z-index:90; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s; max-width:92vw; text-align:center; box-shadow:0 8px 28px rgba(0,0,0,.5); }
+      .toast.on{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+      /* ---------- conquistas ---------- */
+      .ach-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+      @media (max-width:560px){ .ach-list{ grid-template-columns:1fr; } }
+      .ach{ background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:left; }
+      .ach.locked{ opacity:.55; }
+      .ach h4{ margin:0 0 3px; font-size:.98rem; }
+      .ach p{ margin:0; color:var(--muted); font-size:.82rem; line-height:1.4; }
+      .ach .tier{ font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; padding:2px 8px; border-radius:99px; display:inline-block; margin-bottom:6px; }
+      .tier-comum{ background:#33265f; color:#d9ccff; } .tier-rara{ background:#1d3350; color:#a9cdf2; }
+      .tier-epica{ background:#3d1d50; color:#e0b3ff; } .tier-lendaria{ background:#4a3a10; color:#f6d488; border:1px solid var(--gold); }
+
+      /* ---------- quadribol ---------- */
+      .q-field{ position:relative; height:250px; border-radius:14px; background:linear-gradient(180deg,#1d4d2b,#123219); border:1px solid #2e7d4f; overflow:hidden; margin-top:12px; }
+      .q-snitch{ position:absolute; width:48px; height:48px; border-radius:50%; border:2px solid #ffe98a; background:radial-gradient(circle at 35% 30%, #fff3b0, #e8b64c 65%, #a8741a); font-size:1.25rem; cursor:pointer; align-items:center; justify-content:center; transition:left .45s ease, top .45s ease; padding:0; color:#5c4303; }
+      .q-hud{ display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:10px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; }
+
+      /* ---------- status no mapa ---------- */
+      .map-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+      .map-status{ margin-top:14px; display:flex; flex-direction:column; gap:5px; font-size:.86rem; color:var(--muted); font-family:-apple-system,'Segoe UI',Roboto,sans-serif; line-height:1.45; }
+      .map-status b{ color:var(--ink); }
     </style>
   </head>
   <body>
@@ -242,6 +292,7 @@
         <div class="stat gold"><div class="lbl">Galeões</div><div class="val" id="st-gold">0</div></div>
         <div class="stat floor"><div class="lbl">Andar</div><div class="val" id="st-floor">–</div></div>
         <div class="stat deck"><div class="lbl">Baralho</div><div class="val" id="st-deck">0</div></div>
+        <div class="stat deck"><div class="lbl">Copa</div><div class="val" id="st-copa">0 pts</div></div>
       </div>
 
       <!-- INÍCIO -->
@@ -249,7 +300,7 @@
         <div class="hero">
           <div class="crest">✦</div>
           <h1>Masmorras Mágicas</h1>
-          <p>Um bruxo, um baralho de feitiços e <strong>trinta andares</strong> de masmorra sob a escola, divididos em <strong>3 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, junte artefatos lendários e encare <strong>Você-Sabe-Quem</strong> no fundo do abismo. Uma descida completa agora é uma jornada longa — boa sorte pra zerar de primeira.</p>
+          <p>Um bruxo, um baralho de feitiços e <strong>sessenta andares</strong> de masmorra sob a escola, divididos em <strong>6 atos</strong>. Desça sala por sala, duela com criaturas e Comensais, destrua as <strong>7 Horcruxes</strong> escondidas pelo caminho, junte as <strong>Relíquias da Morte</strong>, recrute o Exército de Dumbledore — e consulte o <strong>Mapa do Maroto</strong> para planejar cada passo antes de encarar <strong>Você-Sabe-Quem</strong> no fundo do abismo.</p>
           <p style="margin-top:10px; font-size:.9rem;">Combate por turnos com cartas e dados de RPG: cada ataque rola um <strong>d6</strong> de dano extra — e tirar 6 é <strong>crítico</strong>.</p>
         </div>
         <div class="hatbox">
@@ -267,6 +318,7 @@
           <button class="house h-corv" data-house="corv"><h3>Corvinal</h3><p>Mente afiada, mão cheia. Você compra uma carta a mais em todo turno.</p><span class="tag">+1 carta por turno</span></button>
           <button class="house h-lufa" data-house="lufa"><h3>Lufa-Lufa</h3><p>Lealdade que cura. Recupera vida ao vencer cada combate e começa com uma poção.</p><span class="tag">Cura 4 ao vencer · +1 poção</span></button>
         </div>
+        <div class="center" style="margin-top:18px"><button class="btn ghost" id="btn-ach-start">🏆 Ver conquistas</button></div>
       </section>
 
       <!-- CHAPÉU SELETOR -->
@@ -287,6 +339,11 @@
         <div class="progress" id="progress"></div>
         <div class="doors" id="doors"></div>
         <div id="relic-row" class="relics" style="margin-top:16px"></div>
+        <div class="map-actions">
+          <button class="btn" id="btn-marauder">🗺️ Abrir o Mapa do Maroto</button>
+          <button class="btn ghost" id="btn-ach-map">🏆 Conquistas</button>
+        </div>
+        <div class="map-status" id="map-status"></div>
       </section>
 
       <!-- COMBATE -->
@@ -304,12 +361,24 @@
           <div class="potions" id="potions"></div>
           <div class="hand" id="hand"></div>
           <div class="log" id="log"></div>
+          <div class="relics" id="combat-allies"></div>
+          <div class="center"><button class="btn ghost small" id="btn-marauder-combat">🗺️ Ver o Mapa do Maroto</button></div>
         </div>
       </section>
 
       <!-- PAINEL GENÉRICO -->
       <section class="screen" id="scr-panel">
         <div class="panel" id="panel-body"></div>
+      </section>
+
+      <!-- CONQUISTAS -->
+      <section class="screen" id="scr-ach">
+        <div class="panel">
+          <h2 class="sec-title">🏆 Conquistas</h2>
+          <p class="sec-sub" id="ach-sub">Suas façanhas nesta sessão.</p>
+          <div class="ach-list" id="ach-list"></div>
+          <div class="center" style="margin-top:16px"><button class="btn" id="btn-ach-back">Voltar</button></div>
+        </div>
       </section>
 
       <!-- FIM -->
@@ -323,9 +392,25 @@
             <div class="stat gold"><div class="lbl">Galeões juntados</div><div class="val" id="end-gold">0</div></div>
             <div class="stat deck"><div class="lbl">Inimigos derrotados</div><div class="val" id="end-kills">0</div></div>
           </div>
+          <div id="end-extra" style="margin-bottom:6px"></div>
           <button class="btn" id="btn-again">Descer de novo</button>
         </div>
       </section>
+
+      <!-- MAPA DO MAROTO (overlay) -->
+      <div class="mm-overlay" id="mm-overlay">
+        <div class="mm-paper">
+          <div class="mm-oath" id="mm-oath"></div>
+          <div id="mm-content" style="display:none">
+            <h2 class="mm-title">O Mapa do Maroto</h2>
+            <p class="mm-sub">A masmorra inteira, revelada. As pegadas se movem — os monstros também. Toque numa sala do seu andar atual para ir direto até ela; desvie dos elites, corra atrás do tesouro e planeje o caminho até o chefão.</p>
+            <div class="mm-gridwrap" id="mm-grid"></div>
+            <div class="mm-legend"><span>⚔ Duelo</span><span>♞ Elite</span><span>✦ Tesouro</span><span>⚖ Beco Diagonal</span><span>🌲 Floresta Proibida</span><span>🌑 Horcrux</span><span>☠ Chefão</span><span>🟣 Seu andar</span></div>
+          </div>
+          <button class="mm-close" id="mm-close">“Malfeito feito.”</button>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
 
       <footer>Masmorras Mágicas — jogo de cartas e dados em uma masmorra bruxa. Boa sorte, e cuidado com o basilisco.</footer>
     </div>
@@ -378,10 +463,10 @@ var POTIONS = {
 };
 
 var RELICS = [
-  {id:"capa", name:"Capa da Invisibilidade", text:"No 1º turno de cada combate, ganha 6 de Escudo."},
-  {id:"mapa", name:"Mapa do Maroto", text:"Veja 3 portas com salas melhores: eventos ruins viram tesouros."},
-  {id:"pedra", name:"Pedra da Ressurreição", text:"Uma vez por descida: ao morrer, volta com 30% da vida."},
-  {id:"varinha", name:"Varinha das Varinhas", text:"+1 de dano em todos os ataques."},
+  {id:"capa", name:"Capa da Invisibilidade", hallows:true, text:"Relíquia da Morte. No 1º turno de cada combate, ganha 6 de Escudo."},
+  {id:"mapa", name:"Pergaminho dos Marotos", text:"Revela tesouros: eventos ruins viram tesouros e portas misteriosas mostram o que escondem."},
+  {id:"pedra", name:"Pedra da Ressurreição", hallows:true, text:"Relíquia da Morte. Uma vez por descida: ao morrer, volta com 30% da vida."},
+  {id:"varinha", name:"Varinha das Varinhas", hallows:true, text:"Relíquia da Morte. +1 de dano em todos os ataques."},
   {id:"vira", name:"Vira-Tempo", text:"A cada 3 turnos, compra 1 carta extra."},
   {id:"olho", name:"Olho de Vidro de Moody", text:"Revela a intenção exata dos inimigos (+dano mostrado)."},
   {id:"pomo", name:"Pomo de Ouro", text:"+25% de Galeões ao vencer combates."},
@@ -391,7 +476,8 @@ var RELICS = [
   {id:"espada", name:"Espada de Gryffindor", text:"Crítico também com 5 no d6 (não só com 6)."},
   {id:"chave", name:"Chave de Gringotes", text:"20% de desconto em tudo na Loja do Beco."},
   {id:"manto", name:"Manto de Merlin", text:"Cura 2 de vida no começo de cada andar novo."},
-  {id:"coruja", name:"Coruja Mensageira", text:"No começo de cada combate, compra 1 carta a mais no 1º turno."}
+  {id:"coruja", name:"Coruja Mensageira", text:"No começo de cada combate, compra 1 carta a mais no 1º turno."},
+  {id:"taca", name:"Taça do Torneio Tribruxo", special:true, text:"Prêmio do campeão: +1 de dano em ataques e +10% de Galeões em vitórias."}
 ];
 
 var ENEMIES = [
@@ -409,7 +495,16 @@ var ENEMIES = [
   {name:"Esqueleto Amaldiçoado", art:"💀", hp:27, moves:[["Osso Voador",7],["Ranger de Dentes",5,"poison",2],["Espada Enferrujada",10]]},
   {name:"Vampiro do Beco", art:"🧛", hp:33, moves:[["Mordida",8,"poison",2],["Sedução Sombria",6,"weak",3],["Dreno",10]]},
   {name:"Diabrete de Fogo", art:"🦎", hp:21, moves:[["Cuspe de Fogo",7,"poison",1],["Cauda",6],["Explosãozinha",9]]},
-  {name:"Centauro Hostil", art:"🏹", hp:35, moves:[["Flechada",10],["Coice Duplo",8],["Profecia Sombria",0,"str",3]]}
+  {name:"Centauro Hostil", art:"🏹", hp:35, moves:[["Flechada",10],["Coice Duplo",8],["Profecia Sombria",0,"str",3]]},
+  {name:"Troll das Cavernas", art:"🪨", hp:38, moves:[["Clava Gigante",11],["Pisada",8],["Rugido",0,"str",3]]},
+  {name:"Serpente de Cinzas", art:"🐍", hp:23, moves:[["Mordida Quente",7,"poison",2],["Enrolar",6],["Explosão de Cinzas",9]]},
+  {name:"Grindylow", art:"🦑", hp:20, moves:[["Tentáculos",6],["Mordida Aquática",8],["Jato de Tinta",4,"weak",3]]},
+  {name:"Banshee", art:"😱", hp:29, moves:[["Grito Mortal",10],["Lamento",6,"weak",3],["Garras Espectrais",9]]},
+  {name:"Manticora Jovem", art:"🦂", hp:40, moves:[["Ferrão",10,"poison",3],["Garras",11],["Cauda de Escorpião",13]]},
+  {name:"Quimera", art:"🐐", hp:44, moves:[["Baforada",12,"poison",2],["Chifrada",11],["Mordida Tripla",9]]},
+  {name:"Esfinge Irritada", art:"🦁", hp:37, moves:[["Enigma Cortante",10],["Garras",12],["Olhar de Pedra",0,"weak",4]]},
+  {name:"Comensal Veterano", art:"🎭", hp:38, moves:[["Crucio",11],["Sectumsempra",10,"poison",2],["Maldição Antiga",13]]},
+  {name:"Guarda de Azkaban", art:"⛓️", hp:34, moves:[["Correntes",9,"weak",2],["Bastão",10],["Sopro Gelado",8]]}
 ];
 var ELITES = [
   {name:"Basilisco", art:"🐍", hp:55, moves:[["Olhar Mortal",12],["Presas Venenosas",8,"poison",4],["Esmagar com a Cauda",14]]},
@@ -417,13 +512,97 @@ var ELITES = [
   {name:"Bellatrix Lestrange", art:"🖤", hp:58, moves:[["Crucio",12],["Avada (quase)",16],["Risada Cruel",0,"str",4]]},
   {name:"Fenrir Greyback", art:"🐺", hp:66, moves:[["Dilacerar",13],["Mordida Infectada",10,"poison",3],["Fúria da Lua",16]]},
   {name:"Nagini", art:"🐍", hp:60, moves:[["Bote",13],["Constrição",11,"weak",2],["Veneno de Horcrux",9,"poison",4]]},
-  {name:"Fofo, o Cão de Três Cabeças", art:"🐶", hp:72, moves:[["Três Mordidas",14],["Rosnado Triplo",0,"str",4],["Patas Gigantes",12]]}
+  {name:"Fofo, o Cão de Três Cabeças", art:"🐶", hp:72, moves:[["Três Mordidas",14],["Rosnado Triplo",0,"str",4],["Patas Gigantes",12]]},
+  {name:"Aragogue, o Rei Aranha", art:"🕷️", hp:78, moves:[["Presas Antigas",13,"poison",4],["Enxame de Filhotes",12],["Teia de Aço",0,"weak",4]]},
+  {name:"Antonin Dolohov", art:"🗡️", hp:70, moves:[["Maldição Roxa",14],["Corte Silencioso",12,"poison",2],["Duelo Sujo",15]]},
+  {name:"Augustus Rookwood", art:"💣", hp:74, moves:[["Explosão Arcana",15],["Feitiço Instável",11,"poison",3],["Escudo Negro",0,"block",12]]},
+  {name:"Scabior, o Sequestrador", art:"🪢", hp:68, moves:[["Rede Mágica",11,"weak",3],["Faca Curta",13],["Chamada da Matilha",0,"str",4]]}
 ];
 var BOSSES = [
   {name:"Quirrell & o Espelho", art:"🪞", hp:68, moves:[["Toque Flamejante",11],["Maldição",13],["Agarra-Pescoço",9,"weak",3]]},
   {name:"Tom Riddle — Diário", art:"📓", hp:100, moves:[["Feitiço Sombrio",13],["Chamado do Basilisco",15],["Dreno de Vida",10,"poison",3]]},
-  {name:"Lord Voldemort", art:"🐍", hp:165, moves:[["Avada Kedavra",19],["Crucio",14,"weak",3],["Legião Sombria",16],["Serpente Nagini",11,"poison",4]]}
+  {name:"Dolores Umbridge", art:"🐸", hp:122, moves:[["Pena de Sangue",13,"poison",3],["Decreto Educacional",11,"weak",3],["Esquadrão Inquisitorial",16]]},
+  {name:"Lucius Malfoy", art:"🐍", hp:142, moves:[["Maldição da Serpente",15],["Crucio",14,"weak",3],["Tesouro Amaldiçoado",17]]},
+  {name:"Gellert Grindelwald", art:"🔥", hp:168, moves:[["Fogo Negro",17,"poison",2],["Duelo Lendário",16],["Visão do Futuro",13,"weak",3]]},
+  {name:"Lord Voldemort", art:"🐍", hp:230, moves:[["Avada Kedavra",21],["Crucio",15,"weak",3],["Legião Sombria",18],["Serpente Nagini",12,"poison",4]]}
 ];
+
+/* ================= HORCRUXES ================= */
+var HORCRUX_FLOORS = [6,15,24,33,42,51,56];
+var HORCRUXES = [
+  {name:"Diário de Tom Riddle", art:"📓", guardian:{name:"Lucius Malfoy", art:"🐍", hp:80, moves:[["Avada (quase)",15],["Crucio",12],["Serpente de Prata",11,"poison",3]]}},
+  {name:"Anel de Marvolo Gaunt", art:"💍", guardian:{name:"Espírito de Marvolo Gaunt", art:"👤", hp:88, moves:[["Maldição do Anel",13,"poison",3],["Grito Espectral",12,"weak",3],["Toque Gélido",15]]}},
+  {name:"Medalhão de Salazar Slytherin", art:"🔒", guardian:{name:"Inferius do Lago Negro", art:"🧟", hp:96, moves:[["Arrastar pro Fundo",14],["Mordida Podre",11,"poison",3],["Abraço das Águas",16]]}},
+  {name:"Taça de Helga Hufflepuff", art:"🏆", guardian:{name:"Dragão Barriga-de-Ferro", art:"🐉", hp:106, moves:[["Baforada",16,"poison",2],["Garras de Aço",14],["Cauda Blindada",0,"block",14]]}},
+  {name:"Diadema de Rowena Ravenclaw", art:"👑", guardian:{name:"O Barão Sangrento", art:"⛓️", hp:112, moves:[["Correntes Eternas",14,"weak",3],["Lamento",13],["Espada Espectral",17]]}},
+  {name:"Nagini, a Serpente", art:"🐍", guardian:{name:"Nagini", art:"🐍", hp:120, moves:[["Bote Mortal",16],["Constrição",13,"weak",3],["Veneno de Horcrux",11,"poison",5]]}},
+  {name:"O Fragmento Final", art:"🌑", guardian:{name:"Sombra de Voldemort", art:"🌫️", hp:130, moves:[["Avada Kedavra",18],["Legião Sombria",15],["Crucio",13,"weak",3]]}}
+];
+
+/* ================= PETS (Hagrid) ================= */
+var PETS = {
+  coruja:{name:"Edwiges, a Coruja", art:"🦉", cost:250, text:"No 1º turno de cada combate, traz 1 carta a mais no bico."},
+  gato:{name:"Bichento, o Gato", art:"🐱", cost:300, text:"Fareja o perigo: os inimigos causam 1 a menos de dano em você."},
+  canino:{name:"Canino, o Cão", art:"🐶", cost:350, text:"Rosna na sua frente: +6 de Escudo no início de cada combate."},
+  bicuco:{name:"Bicuço, o Hipogrifo", art:"🦅", cost:550, text:"Mergulha no início do seu turno: 7 de dano no primeiro inimigo."},
+  dragao:{name:"Norberto, o Dragão", art:"🐉", cost:900, text:"Baforada no início do seu turno: 10 de dano em TODOS os inimigos. Mas 10% das vezes a chama pega em você (2 de dano)."}
+};
+
+/* ================= EXÉRCITO DE DUMBLEDORE ================= */
+var ALLIES = {
+  hermione:{name:"Hermione Granger", art:"📚", cost:200, text:"Se sua mão tiver 2 cartas ou menos no início do turno, ela te faz comprar 1 carta. Ela já leu sobre isso."},
+  rony:{name:"Rony Weasley", art:"♟️", cost:200, text:"Estratégia de xadrez bruxo: +4 de Escudo no início de cada turno."},
+  neville:{name:"Neville Longbottom", art:"🌿", cost:250, text:"Ervas de herbologia: cura 2 de vida no início de cada turno."},
+  luna:{name:"Luna Lovegood", art:"🦁", cost:250, text:"Os inimigos começam o combate distraídos com os óculos dela: causam 2 a menos no primeiro ataque."}
+};
+
+var PATRONI = [
+  {name:"Veado", art:"🦌"}, {name:"Lontra", art:"🦦"}, {name:"Lebre", art:"🐇"},
+  {name:"Cisne", art:"🦢"}, {name:"Gato", art:"🐈"}, {name:"Lobo", art:"🐺"},
+  {name:"Raposa", art:"🦊"}, {name:"Corça", art:"🦌"}, {name:"Águia", art:"🦅"}, {name:"Cavalo", art:"🐴"}
+];
+
+/* ================= PROFESSORES EM RONDA ================= */
+var PROFS = [
+  {name:"Severo Snape", art:"🧑‍🏫", title:"Snape te pegou!", text:"Passos silenciosos atrás de você. “Ora, ora… um aluno fora da cama, perambulando onde não devia.” A voz do Snape corta como uma faca.",
+   a:{label:"Pedir desculpas e aceitar o castigo", run:function(){ S.housePoints=Math.max(0,S.housePoints-15); return "“Dez pontos… não, QUINZE pontos a menos para a sua casa.” Você abaixa a cabeça e some pelo corredor. (−15 pontos na Copa)"; }},
+   b:{label:"Correr pelo corredor (d20)", run:function(){ var r=rollDie(20); if(r>=11){ S.housePoints+=10; return "d20 = "+r+" — você despista o Snape numa escada que muda de lugar. Lendário. (+10 pontos na Copa)"; } hurtPlayer(8,true); return "d20 = "+r+" — ele te alcança em três passos. Detenção lavando caldeirões sem magia: você perde 8 de vida e a dignidade."; }}},
+  {name:"Argus Filch", art:"🧹", title:"Filch e Madame Nor-r-ra!", text:"A gata de olhos amarelos mia — e Filch surge da sombra com a corrente na mão, sonhando com os castigos dos velhos tempos.",
+   a:{label:"Subornar com 40 Galeões", run:function(){ if(S.gold>=40){ S.gold-=40; return "Filch pesa as moedas na mão, grunhe qualquer coisa e some na escuridão. Caro, mas você está livre."; } hurtPlayer(6,true); return "Você não tem 40 Galeões! Filch te arrasta pra sala dele e te põe de castigo esfregando o chão: perde 6 de vida."; }},
+   b:{label:"Esconder atrás de uma armadura (d20)", run:function(){ var r=rollDie(20); if(r>=10){ return "d20 = "+r+" — você prende a respiração e Filch passa direto, resmungando com a gata."; } var g=Math.min(S.gold,30); S.gold-=g; return "d20 = "+r+" — Madame Nor-r-ra te fareja! Filch confisca "+g+" Galeões 'para a manutenção do castelo'."; }}},
+  {name:"Minerva McGonagall", art:"🐱", title:"Professora McGonagall!", text:"Uma gata de óculos marcados se transforma na professora mais severa de Hogwarts. “Explicações. Agora.”",
+   a:{label:"Assumir tudo e voltar", run:function(){ S.housePoints=Math.max(0,S.housePoints-10); return "“Decepcionante.” Ela tira 10 pontos da sua casa e te escolta de volta. (−10 pontos na Copa)"; }},
+   b:{label:"Contar a verdade sobre a missão (d20)", run:function(){ var r=rollDie(20); if(r>=12){ S.housePoints+=15; return "d20 = "+r+" — ela escuta em silêncio… e assente. “Então vá. E não morra.” (+15 pontos na Copa)"; } S.housePoints=Math.max(0,S.housePoints-10); return "d20 = "+r+" — “Histórias fantásticas não substituem boas notas.” (−10 pontos na Copa)"; }}},
+  {name:"Dolores Umbridge", art:"🐸", title:"Umbridge, de rosa, no seu caminho", text:"“Hem, hem.” A voz açucarada é pior que qualquer grito. “Alunos fora do horário serão… corrigidos.”",
+   a:{label:"Cumprir a detenção com a pena especial", run:function(){ hurtPlayer(7,true); return "A pena escreve com o seu próprio sangue: 'Não devo descer às masmorras'. Você perde 7 de vida, mas está livre."; }},
+   b:{label:"Desafiar e fugir na frente dela (d20)", run:function(){ var r=rollDie(20); if(r>=13){ S.housePoints+=25; return "d20 = "+r+" — você some por uma porta secreta e ela fica falando sozinha com o quadro. A escola inteira comenta! (+25 pontos na Copa)"; } hurtPlayer(12,true); return "d20 = "+r+" — ela te pega pelo colarinho. Detenção dobrada com a pena de sangue: perde 12 de vida."; }}}
+];
+
+/* ================= CONQUISTAS ================= */
+var ACHIEVEMENTS = [
+  {id:"primeira-vitoria", tier:"comum", name:"Primeiro Duelo", desc:"Vença o seu primeiro combate na masmorra."},
+  {id:"andar-10", tier:"comum", name:"Descendo Fundo", desc:"Chegue ao 11º andar da masmorra."},
+  {id:"cacador", tier:"comum", name:"Caçador de Criaturas", desc:"Derrote 25 inimigos numa única descida."},
+  {id:"tesouro", tier:"comum", name:"Mão Leve", desc:"Abra um Cofre Lacrado sem disparar a armadilha."},
+  {id:"patrono", tier:"comum", name:"Patrono Corpóreo", desc:"Conjure o seu Patrono e afaste os Dementadores."},
+  {id:"chefao", tier:"rara", name:"Matador de Chefões", desc:"Derrote um chefão de ato."},
+  {id:"tribruxo", tier:"rara", name:"Campeão Tribruxo", desc:"Vença as 3 tarefas do Torneio Tribruxo."},
+  {id:"pomo", tier:"rara", name:"Apanhador Nato", desc:"Capture o Pomo de Ouro 8 vezes ou mais numa única partida de Quadribol."},
+  {id:"exercito", tier:"rara", name:"Exército de Dumbledore", desc:"Recrute Hermione, Rony, Neville e Luna na mesma descida."},
+  {id:"domador", tier:"rara", name:"Amigo das Criaturas", desc:"Tenha 3 pets do Hagrid ao mesmo tempo."},
+  {id:"gringotes", tier:"rara", name:"Cliente de Gringotes", desc:"Guarde 500 Galeões ou mais no seu cofre do banco."},
+  {id:"horcruxes", tier:"rara", name:"Destruidor de Horcruxes", desc:"Destrua as 7 Horcruxes escondidas na masmorra."},
+  {id:"copa", tier:"rara", name:"Copa das Casas", desc:"Termine a jornada com a sua casa em 1º lugar na Copa das Casas."},
+  {id:"senhor-da-morte", tier:"epica", name:"Senhor da Morte", desc:"Reúna as 3 Relíquias da Morte: Varinha das Varinhas, Pedra da Ressurreição e Capa da Invisibilidade."},
+  {id:"intocavel", tier:"epica", name:"Intocável", desc:"Derrote um chefão ou guardião de Horcrux sem sofrer nenhum dano."},
+  {id:"lenda", tier:"epica", name:"Lenda de Hogwarts", desc:"Derrote Lord Voldemort e zere o jogo."},
+  {id:"midas", tier:"lendaria", name:"Mão de Midas", desc:"Termine uma descida tendo juntado 2.000 Galeões ou mais. Quase ninguém enriquece assim numa masmorra."},
+  {id:"escolhido", tier:"lendaria", name:"O Escolhido", desc:"Derrote Lord Voldemort sem sofrer nenhum dano no duelo final. Só o Escolhido conseguiria."},
+  {id:"perfeito", tier:"lendaria", name:"Descida Perfeita", desc:"Zere o jogo sem usar nenhuma poção e sem descansar nenhuma vez."},
+  {id:"colecionador", tier:"lendaria", name:"Colecionador Supremo", desc:"Termine uma descida com 10 artefatos ou mais no bolso."},
+  {id:"familia", tier:"lendaria", name:"Ninguém Luta Sozinho", desc:"Derrote Voldemort com o Exército de Dumbledore completo e pelo menos 1 pet ao seu lado."}
+];
+var ACH = { unlocked:{} };
 
 var EVENTS = [
   {title:"A Fonte dos Desejos", art:"⛲", text:"Uma fonte antiga borbulha com água prateada. Uma placa diz: “jogue uma moeda”.",
@@ -461,7 +640,7 @@ var EVENTS = [
 /* ================= ESTADO ================= */
 var S = null;   // estado da descida
 var C = null;   // estado do combate
-var TOTAL_FLOORS = 30;
+var TOTAL_FLOORS = 60;
 
 function rnd(n){ return Math.floor(Math.random()*n); }
 function pick(arr){ return arr[rnd(arr.length)]; }
@@ -481,9 +660,14 @@ function starterDeck(){
 
 function newGame(house){
   S = { house:house, hp:70, maxHp:70, gold:60, goldEarned:0, floor:0, kills:0,
-        deck:starterDeck(), potions:[], relics:[], stoneUsed:false, pendingChoice:false };
+        deck:starterDeck(), potions:[], relics:[], stoneUsed:false, pendingChoice:false,
+        pets:[], allies:[], patronus:null, patronusKnown:false, horcruxes:0, bank:0,
+        housePoints:0, rivals:{}, profJust:false,
+        stats:{potions:0, rests:0, quidditchBest:0}, route:[] };
+  ["grif","sons","corv","lufa"].forEach(function(k){ if(k!==house) S.rivals[k]=0; });
   if(house==="grif"){ S.maxHp+=15; S.hp+=15; }
   if(house==="lufa"){ S.potions.push("cura"); }
+  for(var f=0;f<TOTAL_FLOORS;f++) S.route.push(genOptions(f));
   document.getElementById("topbar").style.display="flex";
   showMap();
   updateTop();
@@ -495,6 +679,7 @@ function updateTop(){
   document.getElementById("st-gold").textContent = S.gold;
   document.getElementById("st-floor").textContent = Math.min(S.floor+1,TOTAL_FLOORS)+" / "+TOTAL_FLOORS;
   document.getElementById("st-deck").textContent = S.deck.length;
+  document.getElementById("st-copa").textContent = S.housePoints+" pts";
 }
 
 /* ================= NAVEGAÇÃO ================= */
@@ -506,13 +691,45 @@ function show(id){
 }
 
 function floorKind(f){
-  if(f===29) return "final"; if(f===9 || f===19) return "boss";
+  if(f===TOTAL_FLOORS-1) return "final";
+  if(HORCRUX_FLOORS.indexOf(f)>=0) return "horcrux";
+  if((f+1)%10===0) return "boss";
   return "normal";
 }
+var ACT_NAMES = ["Ato I — Os Porões de Hogwarts","Ato II — As Câmaras Secretas","Ato III — O Abismo","Ato IV — Os Corredores de Azkaban","Ato V — O Coração das Trevas","Ato VI — O Trono de Voldemort"];
 function actOf(f){
-  if(f<10) return {n:1, name:"Ato I — Os Porões de Hogwarts"};
-  if(f<20) return {n:2, name:"Ato II — As Câmaras Secretas"};
-  return {n:3, name:"Ato III — O Abismo"};
+  var n=Math.min(6, Math.floor(f/10)+1);
+  return {n:n, name:ACT_NAMES[n-1]};
+}
+function genOptions(f){
+  var kind=floorKind(f);
+  if(kind==="final") return [{kind:"boss", icon:"☠", title:"Lord Voldemort", desc:"O duelo final. Vença e a masmorra é sua."}];
+  if(kind==="boss") return [{kind:"boss", icon:"☠", title:"Chefão do ato", desc:"Um inimigo poderoso guarda o fim deste ato."}];
+  if(kind==="horcrux"){ var hx=HORCRUXES[HORCRUX_FLOORS.indexOf(f)]; return [{kind:"horcrux", icon:hx.art, title:"Horcrux: "+hx.name, desc:"Guardada por "+hx.guardian.name+". Destrua-a para enfraquecer Você-Sabe-Quem."}]; }
+  var pool=[
+    {kind:"battle", icon:"⚔", title:"Sala de Duelo", desc:"Criaturas espreitam no escuro."},
+    {kind:"battle", icon:"⚔", title:"Corredor Sombrio", desc:"Passos ecoam. Algo vem aí."},
+    {kind:"battle", icon:"⚔", title:"Escadaria em Ruínas", desc:"Degraus quebrados e olhos brilhando embaixo."},
+    {kind:"battle", icon:"⚔", title:"Banheiro Assombrado", desc:"Uma gemedeira conhecida… e algo pior junto."},
+    {kind:"elite", icon:"♞", title:"Câmara Antiga", desc:"Um inimigo forte — e um artefato, talvez."},
+    {kind:"elite", icon:"♞", title:"Arena Esquecida", desc:"Lendas antigas lutaram aqui. Uma delas ficou."},
+    {kind:"event", icon:"?", title:"Porta Misteriosa", desc:"Ninguém sabe o que há atrás dela."},
+    {kind:"event", icon:"?", title:"Quadro que Pisca", desc:"A pintura parece esconder uma sala de verdade."},
+    {kind:"shop", icon:"⚖", title:"Beco Diagonal & Gringotes", desc:"Loja completa e o banco dos duendes: guarde seus Galeões rendendo."},
+    {kind:"rest", icon:"♨", title:"Sala de Descanso", desc:"Fogueira acesa e um caldeirão livre."},
+    {kind:"treasure", icon:"✦", title:"Cofre Lacrado", desc:"Ouro, armadilha ou os dois. Você decide se abre."},
+    {kind:"library", icon:"📚", title:"Biblioteca Perdida", desc:"Livros antigos podem ensinar — ou aprimorar — um feitiço."},
+    {kind:"hagrid", icon:"🛖", title:"Cabana do Hagrid", desc:"“Pode entrar, pode entrar!” Criaturas fantásticas como pets — por um preço alto."},
+    {kind:"quidditch", icon:"🧹", title:"Campo de Quadribol", desc:"Uma partida rápida: capture o Pomo de Ouro e junte Galeões e pontos."},
+    {kind:"patronum", icon:"🦌", title:"Névoa Gelada", desc:"Dementadores rondam este corredor. Hora do seu Patrono."},
+    {kind:"da", icon:"🚪", title:"Sala Precisa", desc:"O Exército de Dumbledore treina aqui. Recrute amigos para a descida."}
+  ];
+  if(f>=12) pool.push({kind:"forest", icon:"🌲", title:"Floresta Proibida", desc:"Perigo de verdade — e os melhores tesouros da masmorra."});
+  if(f>=18 && f<50) pool.push({kind:"tournament", icon:"🏆", title:"Torneio Tribruxo", desc:"Três tarefas, uma taça. Só para os corajosos."});
+  var opts=shuffle(pool.slice()).slice(0,3);
+  if(opts.every(function(o){ return o.kind==="battle"; })){ var alt=pool.filter(function(o){ return o.kind!=="battle"; }); opts[2]=pick(alt); }
+  if(hasRelic("mapa")){ opts.forEach(function(o){ if(o.kind==="event") o.desc="O Pergaminho dos Marotos revela: há um tesouro aqui."; }); }
+  return opts;
 }
 function showMap(){
   show("scr-map");
@@ -522,11 +739,13 @@ function showMap(){
     (next===0 ? "A entrada da masmorra" :
     floorKind(next)==="final" ? "O fundo do abismo" :
     floorKind(next)==="boss" ? "Um mal antigo desperta…" :
+    floorKind(next)==="horcrux" ? "Uma Horcrux pulsa nas trevas…" :
     "Andar "+(next+1)+" da masmorra");
   document.getElementById("map-sub").textContent =
     floorKind(next)==="final" ? "Atrás da última porta, Você-Sabe-Quem espera. Não há volta." :
     floorKind(next)==="boss" ? "Uma presença poderosa guarda este andar. Prepare o baralho." :
-    "Três portas se abrem diante de você. Escolha por onde descer.";
+    floorKind(next)==="horcrux" ? "Uma parte da alma dele está escondida aqui, guardada por um vilão poderoso. Destrua todas as 7 antes do fim." :
+    "Três portas se abrem diante de você. Escolha por onde descer — ou abra o Mapa do Maroto e planeje o caminho inteiro.";
   var prog=document.getElementById("progress"); prog.innerHTML="";
   for(var i=0;i<TOTAL_FLOORS;i++){
     var s=document.createElement("span");
@@ -538,28 +757,20 @@ function showMap(){
   S.relics.forEach(function(r){
     var el=document.createElement("span"); el.className="relic"; el.textContent="✦ "+r.name; el.title=r.text; rr.appendChild(el);
   });
+  var ms=document.getElementById("map-status");
+  var st=copaStanding();
+  var myPos=1; st.forEach(function(e,i){ if(e.me) myPos=i+1; });
+  var lines=[];
+  lines.push("🏆 <span><b>Copa das Casas:</b> "+HOUSE_NAMES[S.house]+" com "+S.housePoints+" pts — você está em "+myPos+"º lugar.</span>");
+  lines.push("🌑 <span><b>Horcruxes destruídas:</b> "+S.horcruxes+" de 7</span>");
+  lines.push("💀 <span><b>Relíquias da Morte:</b> "+hallowsCount()+" de 3"+(hallowsCount()===3?" — você é o <b>Senhor da Morte</b>!":"")+"</span>");
+  if(S.patronus) lines.push("✨ <span><b>Seu Patrono:</b> "+S.patronus.art+" "+S.patronus.name+"</span>");
+  if(S.pets.length) lines.push("🐾 <span><b>Pets:</b> "+S.pets.map(function(k){ return PETS[k].art+" "+PETS[k].name; }).join(" · ")+"</span>");
+  if(S.allies.length) lines.push("🧑‍🤝‍🧑 <span><b>Exército de Dumbledore:</b> "+S.allies.map(function(k){ return ALLIES[k].name.split(" ")[0]; }).join(", ")+"</span>");
+  if(S.bank>0) lines.push("🏦 <span><b>Cofre em Gringotes:</b> "+S.bank+" Galeões rendendo +5% por andar.</span>");
+  ms.innerHTML=lines.map(function(l){ return "<div>"+l+"</div>"; }).join("");
   var doors=document.getElementById("doors"); doors.innerHTML="";
-  var opts;
-  if(floorKind(next)!=="normal"){
-    opts=[{kind:"boss", icon:"☠", title: next===29?"Lord Voldemort":"Chefão do ato", desc: next===29?"O duelo final. Vença e a masmorra é sua.":"Um inimigo poderoso guarda o fim deste ato."}];
-  } else {
-    var pool=[
-      {kind:"battle", icon:"⚔", title:"Sala de Duelo", desc:"Criaturas espreitam no escuro."},
-      {kind:"battle", icon:"⚔", title:"Corredor Sombrio", desc:"Passos ecoam. Algo vem aí."},
-      {kind:"battle", icon:"⚔", title:"Escadaria em Ruínas", desc:"Degraus quebrados e olhos brilhando embaixo."},
-      {kind:"battle", icon:"⚔", title:"Banheiro Assombrado", desc:"Uma gemedeira conhecida… e algo pior junto."},
-      {kind:"elite", icon:"♞", title:"Câmara Antiga", desc:"Um inimigo forte — e um artefato, talvez."},
-      {kind:"elite", icon:"♞", title:"Arena Esquecida", desc:"Lendas antigas lutaram aqui. Uma delas ficou."},
-      {kind:"event", icon:"?", title:"Porta Misteriosa", desc:"Ninguém sabe o que há atrás dela."},
-      {kind:"event", icon:"?", title:"Quadro que Pisca", desc:"A pintura parece esconder uma sala de verdade."},
-      {kind:"shop", icon:"⚖", title:"Loja do Beco", desc:"Um duende vende feitiços e poções."},
-      {kind:"rest", icon:"♨", title:"Sala de Descanso", desc:"Fogueira acesa e um caldeirão livre."},
-      {kind:"treasure", icon:"✦", title:"Cofre Lacrado", desc:"Ouro, armadilha ou os dois. Você decide se abre."},
-      {kind:"library", icon:"📚", title:"Biblioteca Perdida", desc:"Livros antigos podem ensinar — ou aprimorar — um feitiço."}
-    ];
-    opts=shuffle(pool.slice()).slice(0,3);
-    if(hasRelic("mapa")){ opts.forEach(function(o){ if(o.kind==="event") o.desc="O Mapa do Maroto revela: há um tesouro aqui."; }); }
-  }
+  var opts=S.route[next];
   opts.forEach(function(o){
     var b=document.createElement("button"); b.className="door";
     b.innerHTML='<span class="ic">'+o.icon+'</span><h3>'+o.title+'</h3><p>'+o.desc+'</p>';
@@ -573,17 +784,29 @@ function enterRoom(kind){
   var f=S.floor;
   if(kind==="battle") startCombat("battle");
   else if(kind==="elite") startCombat("elite");
-  else if(kind==="boss") startCombat(f===29?"final":"boss");
+  else if(kind==="boss") startCombat(f===TOTAL_FLOORS-1?"final":"boss");
+  else if(kind==="horcrux") startCombat("horcrux");
+  else if(kind==="forest") startCombat("forest");
   else if(kind==="shop") showShop();
   else if(kind==="rest") showRest();
   else if(kind==="event") showEvent();
   else if(kind==="treasure") showTreasure();
   else if(kind==="library") showLibrary();
+  else if(kind==="hagrid") showHagrid();
+  else if(kind==="quidditch") showQuidditch();
+  else if(kind==="patronum") showPatronum();
+  else if(kind==="da") showDA();
+  else if(kind==="tournament") showTournament();
 }
 function advanceFloor(){
   S.floor++;
   if(hasRelic("manto") && S.floor<TOTAL_FLOORS){ S.hp=Math.min(S.maxHp,S.hp+2); }
+  if(S.bank>0){ S.bank=Math.floor(S.bank*1.05); }
+  Object.keys(S.rivals).forEach(function(k){ S.rivals[k]+=3+rnd(6); });
   if(S.floor>=TOTAL_FLOORS){ endGame(true); return; }
+  if(S.floor>=10) unlock("andar-10");
+  if(S.floor>1 && !S.profJust && Math.random()<0.13){ S.profJust=true; showProfessorEvent(); return; }
+  S.profJust=false;
   showMap();
 }
 
@@ -592,20 +815,26 @@ function startCombat(tier){
   var foes=[];
   if(tier==="battle"){
     var n = 1;
-    if(S.floor>=18 && Math.random()<0.3) n=3;
-    else if(S.floor>=7 && Math.random()<0.55) n=2;
+    if(S.floor>=30 && Math.random()<0.3) n=3;
+    else if(S.floor>=10 && Math.random()<0.55) n=2;
     for(var i=0;i<n;i++) foes.push(makeFoe(pick(ENEMIES),1+Math.floor(S.floor/4)));
   } else if(tier==="elite"){ foes.push(makeFoe(pick(ELITES),1+Math.floor(S.floor/5))); if(S.floor>=20 && Math.random()<0.4) foes.push(makeFoe(pick(ENEMIES),2)); }
-  else if(tier==="boss"){ foes.push(makeFoe(BOSSES[S.floor===9?0:1],1)); }
-  else { foes.push(makeFoe(BOSSES[2],1)); }
+  else if(tier==="forest"){ foes.push(makeFoe(pick(ELITES),2+Math.floor(S.floor/6))); foes.push(makeFoe(pick(ENEMIES),2+Math.floor(S.floor/5))); }
+  else if(tier==="horcrux"){ foes.push(makeFoe(HORCRUXES[HORCRUX_FLOORS.indexOf(S.floor)].guardian,1)); }
+  else if(tier==="boss"){ foes.push(makeFoe(BOSSES[Math.min(4, Math.floor(S.floor/10))],1)); }
+  else { foes.push(makeFoe(BOSSES[5],1)); }
   C = { tier:tier, foes:foes, drawPile:shuffle(S.deck.slice()), hand:[], discard:[],
-        energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false };
+        energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false, tookDamage:false };
+  if(hasAlly("luna")){ C.foes.forEach(function(f){ f.weak=2; }); }
   show("scr-combat");
   document.getElementById("log").innerHTML="";
   log(tier==="final" ? "Lord Voldemort se ergue das sombras. “Você veio morrer, garoto?”" :
       tier==="boss" ? "Um chefão bloqueia a passagem!" :
+      tier==="horcrux" ? "O guardião da Horcrux surge para proteger a alma do Lorde das Trevas!" :
+      tier==="forest" ? "A Floresta Proibida cospe suas piores criaturas em você!" :
       tier==="elite" ? "Uma criatura lendária guarda esta câmara!" :
       "Inimigos surgem das sombras!", "sys");
+  if(hasAlly("luna")) log("Luna sorri distraída: os inimigos começam confusos e mais fracos.","sys");
   startTurn(true);
 }
 function makeFoe(base, lvl){
@@ -633,11 +862,24 @@ function startTurn(first){
   if(C.turn===1 && hasRelic("firebolt")){ C.energy+=1; log("A Firebolt acelera sua magia: +1 de Energia neste turno.","sys"); }
   if(!first && C.playerWeak){ C.energy=2; C.playerWeak=false; log("A fraqueza pesa: apenas 2 de Energia neste turno.","sys"); }
   if(first && hasRelic("capa")){ C.block+=6; log("A Capa da Invisibilidade te cobre: +6 de Escudo.","sys"); }
+  if(C.turn===1 && hasPet("canino")){ C.block+=6; log("Canino rosna na sua frente: +6 de Escudo.","sys"); }
+  if(hasAlly("rony")){ C.block+=4; log("Rony monta a defesa como num xadrez: +4 de Escudo.","sys"); }
+  if(hallowsCount()===3){ C.energy+=1; log("As três Relíquias da Morte sussurram juntas: +1 de Energia.","sys"); }
   C.foes.forEach(function(f){ if(f.hp>0) chooseIntent(f); });
   var drawN = 5 + (S.house==="corv"?1:0);
   if(C.turn===1 && hasRelic("coruja")){ drawN+=1; log("Sua coruja trouxe notícias: +1 carta no 1º turno.","sys"); }
+  if(C.turn===1 && hasPet("coruja")){ drawN+=1; log("Edwiges pousa com uma carta no bico: +1 carta no 1º turno.","sys"); }
   if(hasRelic("vira") && C.turn%3===0){ drawN+=1; log("O Vira-Tempo gira: +1 carta neste turno.","sys"); }
   drawCards(drawN);
+  if(hasAlly("neville") && S.hp<S.maxHp) healPlayer(2);
+  if(hasPet("bicuco")){ var bf=firstAliveFoe(); if(bf){ hurtFoe(bf,7); log("Bicuço mergulha das alturas: <span class='dmg'>7 de dano</span> em "+bf.name+"!","dmg"); } }
+  if(hasPet("dragao")){
+    C.foes.forEach(function(f){ if(f.hp>0) hurtFoe(f,10); });
+    log("Norberto solta uma baforada: <span class='dmg'>10 de dano</span> em todos os inimigos!","dmg");
+    if(Math.random()<0.10 && S.hp>2){ S.hp-=2; log("A chama pega de raspão em você: 2 de dano.","dmg"); updateTop(); }
+  }
+  if(checkCombatEnd()){ renderCombat(); return; }
+  if(hasAlly("hermione") && C.hand.length<=2){ drawCards(1); log("Hermione já leu sobre isso: você compra 1 carta.","sys"); }
   renderCombat();
 }
 function drawCards(n){
@@ -663,7 +905,7 @@ function playCard(idx){
   if(def.cost>C.energy){ log("Energia insuficiente para "+def.name+".","sys"); return; }
   C.energy-=def.cost;
   C.hand.splice(idx,1); C.discard.push(c);
-  var dmgBonus = (S.house==="sons"?2:0) + (hasRelic("varinha")?1:0) + C.strBonus;
+  var dmgBonus = (S.house==="sons"?2:0) + (hasRelic("varinha")?1:0) + (hasRelic("taca")?1:0) + C.strBonus;
   if(def.dmg){
     var targets = def.all ? C.foes.filter(function(f){return f.hp>0;}) : [firstAliveFoe()];
     targets.forEach(function(f){
@@ -699,7 +941,7 @@ function hurtFoe(f, dmg){
 }
 function hurtPlayer(dmg, ignoreBlock){
   if(!ignoreBlock && C && C.block>0){ var absorbed=Math.min(C.block,dmg); C.block-=absorbed; dmg-=absorbed; if(absorbed>0) log("Seu escudo absorve "+absorbed+" de dano.","sys"); }
-  if(dmg>0){ S.hp-=dmg; log("Você sofre <span class='dmg'>"+dmg+" de dano</span>."); }
+  if(dmg>0){ S.hp-=dmg; if(C && !C.over) C.tookDamage=true; log("Você sofre <span class='dmg'>"+dmg+" de dano</span>."); }
   if(S.hp<=0){
     if(hasRelic("pedra") && !S.stoneUsed){ S.stoneUsed=true; S.hp=Math.floor(S.maxHp*0.3); log("A Pedra da Ressurreição brilha: você volta à vida com "+S.hp+" de vida!","sys"); }
   }
@@ -726,7 +968,7 @@ function endTurn(){
     if(m[2]==="block"){ f.block+=m[3]; log(f.name+" usa "+m[0]+" e ganha "+m[3]+" de Escudo.","sys"); }
     else if(m[2]==="str"){ f.str+=m[3]; log(f.name+" usa "+m[0]+" e fica mais forte (+"+m[3]+").","sys"); }
     else {
-      var dmg=Math.max(0, m[1]+f.str-(f.weak||0));
+      var dmg=Math.max(0, m[1]+f.str-(f.weak||0)-(hasPet("gato")?1:0));
       log(f.name+" usa <b>"+m[0]+"</b>.","sys");
       hurtPlayer(dmg);
       if(m[2]==="poison"){ if(hasRelic("bezoar")){ log("O Bezoar neutraliza o veneno em você!","heal"); } else { C.playerPoison=(C.playerPoison||0)+m[3]; log("Você foi envenenado! ("+C.playerPoison+")","dmg"); } }
@@ -749,11 +991,24 @@ function checkCombatEnd(){
 function combatWin(){
   if(C.over) return; C.over=true;
   var dead=C.foes.length; S.kills+=dead;
-  var gold = C.tier==="battle"? 18+rnd(15) : C.tier==="elite"? 45+rnd(20) : C.tier==="boss"? 80 : 150;
+  var gold = C.tier==="battle"? 18+rnd(15) : C.tier==="elite"? 45+rnd(20) : C.tier==="boss"? 80 : C.tier==="horcrux"? 90 : C.tier==="forest"? 70+rnd(30) : 150;
   if(hasRelic("pomo")) gold=Math.floor(gold*1.25);
+  if(hasRelic("taca")) gold=Math.floor(gold*1.1);
   S.gold+=gold; S.goldEarned+=gold;
+  var pts = C.tier==="battle"?5 : C.tier==="elite"?10 : C.tier==="boss"?20 : C.tier==="horcrux"?25 : C.tier==="forest"?15 : 50;
+  S.housePoints+=pts;
   if(S.house==="lufa"){ S.hp=Math.min(S.maxHp,S.hp+4); }
-  log("Vitória! +"+gold+" Galeões.","sys");
+  unlock("primeira-vitoria");
+  if(S.kills>=25) unlock("cacador");
+  if(C.tier==="boss") unlock("chefao");
+  if((C.tier==="boss"||C.tier==="horcrux") && !C.tookDamage) unlock("intocavel");
+  if(C.tier==="final" && !C.tookDamage) unlock("escolhido");
+  if(C.tier==="horcrux"){
+    S.horcruxes++;
+    log("A Horcrux se despedaça num grito de fumaça negra! ("+S.horcruxes+" de 7 destruídas)","sys");
+    if(S.horcruxes>=7) unlock("horcruxes");
+  }
+  log("Vitória! +"+gold+" Galeões e +"+pts+" pontos pra sua casa.","sys");
   renderCombat();
   setTimeout(function(){ showReward(gold); }, 650);
 }
@@ -799,9 +1054,16 @@ function renderCombat(){
     var p=POTIONS[pk];
     var b=document.createElement("button"); b.className="potion";
     b.textContent=p.art+" "+p.name; b.title=p.text;
-    b.onclick=function(){ S.potions.splice(i,1); C.fromPotion=(pk==="cura"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
+    b.onclick=function(){ S.potions.splice(i,1); S.stats.potions++; C.fromPotion=(pk==="cura"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
     pot.appendChild(b);
   });
+  var ca=document.getElementById("combat-allies");
+  if(ca){
+    var parts=[];
+    S.pets.forEach(function(k){ parts.push(PETS[k].art+" "+PETS[k].name); });
+    S.allies.forEach(function(k){ parts.push(ALLIES[k].art+" "+ALLIES[k].name); });
+    ca.innerHTML=parts.map(function(t){ return '<span class="relic">'+t+'</span>'; }).join("");
+  }
   document.getElementById("btn-endturn").disabled = C.over;
   updateTop();
 }
@@ -822,32 +1084,46 @@ function rewardChoices(rareBoost){
   while(out.length<3){ var k=pick(pool); if(out.indexOf(k)<0) out.push(k); }
   return out.map(mkCard);
 }
+function bigTier(){ return C.tier==="elite"||C.tier==="boss"||C.tier==="final"||C.tier==="horcrux"||C.tier==="forest"; }
 function showReward(gold){
   var body=document.getElementById("panel-body");
-  var choices=rewardChoices(C.tier==="elite");
+  var choices=rewardChoices(C.tier==="elite"||C.tier==="forest"||C.tier==="horcrux");
   var html='<h2 class="sec-title center">Vitória!</h2><p class="sec-sub center">Você juntou <span class="price">'+gold+' Galeões</span>. Escolha um feitiço para o seu baralho:</p><div class="choices">';
   choices.forEach(function(c,i){ var def=cardDef(c); html+='<button class="card '+def.type+'" data-reward="'+i+'"><span class="cost">'+def.cost+'</span><div class="type">'+(def.type==="atk"?"Ataque":def.type==="def"?"Defesa":"Habilidade")+'</div><h4>'+def.name+'</h4><div class="art">'+def.art+'</div><p>'+def.text+'</p></button>'; });
   html+='</div><div class="center" style="margin-top:14px"><button class="btn ghost" id="btn-skip">Recusar e ganhar +15 Galeões</button></div>';
-  if(C.tier==="elite" || C.tier==="boss" || C.tier==="final"){ html+='<p class="sec-sub center" style="margin-top:12px">Um artefato lendário também estava escondido aqui…</p>'; }
+  if(bigTier()){ html+='<p class="sec-sub center" style="margin-top:12px">Um artefato lendário também estava escondido aqui…</p>'; }
   body.innerHTML=html; show("scr-panel");
+  if(C.tier==="horcrux"){
+    var hnote=document.createElement("p");
+    hnote.className="sec-sub center"; hnote.style.marginTop="10px";
+    hnote.innerHTML="🌑 Você destrói a Horcrux com uma presa de basilisco. Um pedaço da alma dele se vai para sempre — <strong>"+S.horcruxes+" de 7</strong> destruídas.";
+    body.appendChild(hnote);
+  }
+  if(C.tier==="forest"){
+    var fnote=document.createElement("p");
+    fnote.className="sec-sub center"; fnote.style.marginTop="10px";
+    fnote.innerHTML="🌲 Entre as raízes da Floresta Proibida, você desenterra os melhores tesouros da masmorra.";
+    body.appendChild(fnote);
+  }
   choices.forEach(function(c,i){
     body.querySelector('[data-reward="'+i+'"]').onclick=function(){
       S.deck.push(c);
-      if(C.tier==="elite"||C.tier==="boss"||C.tier==="final") gainRelic(true);
+      if(bigTier()) gainRelic(true);
       finishRoom();
     };
   });
   document.getElementById("btn-skip").onclick=function(){
     S.gold+=15; S.goldEarned+=15;
-    if(C.tier==="elite"||C.tier==="boss"||C.tier==="final") gainRelic(true);
+    if(bigTier()) gainRelic(true);
     finishRoom();
   };
   updateTop();
 }
 function gainRelic(silent){
-  var avail=RELICS.filter(function(r){ return !hasRelic(r.id); });
+  var avail=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
   if(avail.length===0) return;
   var r=pick(avail); S.relics.push(r);
+  checkHallows();
   if(!silent) return;
   var note=document.createElement("p");
   note.className="sec-sub center"; note.style.marginTop="10px";
@@ -896,8 +1172,8 @@ function showTreasure(){
     setTimeout(function(){
       die.classList.remove("rolling");
       var r=rollDie(20);
-      if(r>=16){ gainRelic(); done("d20 = "+r+" — SUCESSO CRÍTICO! Ouro, glória e um artefato escondido no fundo falso do cofre. Veja seus artefatos no mapa.", r); }
-      else if(r>=10){ var g=50+rollDie(20)+S.floor*2; S.gold+=g; S.goldEarned+=g; done("d20 = "+r+" — o cofre se abre: +"+g+" Galeões!", r); }
+      if(r>=16){ gainRelic(); unlock("tesouro"); done("d20 = "+r+" — SUCESSO CRÍTICO! Ouro, glória e um artefato escondido no fundo falso do cofre. Veja seus artefatos no mapa.", r); }
+      else if(r>=10){ unlock("tesouro"); var g=50+rollDie(20)+S.floor*2; S.gold+=g; S.goldEarned+=g; done("d20 = "+r+" — o cofre se abre: +"+g+" Galeões!", r); }
       else { hurtPlayer(9,true); done("d20 = "+r+" — CLIQUE. Uma lâmina espectral dispara: você perde 9 de vida.", r); }
     }, 550);
   };
@@ -920,27 +1196,45 @@ function showShop(){
   var cards=rewardChoices(false);
   var potionKeys=Object.keys(POTIONS);
   var pk1=pick(potionKeys);
-  var html='<h2 class="sec-title">Loja do Beco Diagonal</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid">';
+  var html='<h2 class="sec-title">Beco Diagonal & Gringotes</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” E no fim da rua, o banco dos duendes guarda seu ouro rendendo. Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid">';
   cards.forEach(function(c,i){ var def=cardDef(c); var price=45+rnd(30); if(hasRelic("chave")) price=Math.floor(price*0.8); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+price+'">Comprar · <span class="price">'+price+' G</span></button></div>'; });
   var pp=30+rnd(15); if(hasRelic("chave")) pp=Math.floor(pp*0.8);
   html+='<div class="shop-item"><h4>'+POTIONS[pk1].art+" "+POTIONS[pk1].name+'</h4><p>'+POTIONS[pk1].text+'</p><button class="btn small" data-shop-potion="'+pk1+'" data-price="'+pp+'">Comprar · <span class="price">'+pp+' G</span></button></div>';
+  var availR=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
+  var shopRelic = availR.length? pick(availR) : null;
+  if(shopRelic){ var rp=230; if(hasRelic("chave")) rp=Math.floor(rp*0.8); html+='<div class="shop-item"><h4>✦ '+shopRelic.name+'</h4><p>'+shopRelic.text+'</p><button class="btn small" data-shop-relic="'+shopRelic.id+'" data-price="'+rp+'">Comprar · <span class="price">'+rp+' G</span></button></div>'; }
+  var availP=Object.keys(PETS).filter(function(k){ return S.pets.indexOf(k)<0; });
+  var shopPet = availP.length? pick(availP) : null;
+  if(shopPet){ html+='<div class="shop-item"><h4>'+PETS[shopPet].art+" "+PETS[shopPet].name+'</h4><p>'+PETS[shopPet].text+'</p><button class="btn small" data-shop-pet="'+shopPet+'" data-price="'+PETS[shopPet].cost+'">Adotar · <span class="price">'+PETS[shopPet].cost+' G</span></button></div>'; }
   html+='<div class="shop-item"><h4>🗑️ Esquecer feitiço</h4><p>Remove 1 carta fraca do baralho (a primeira Expelliarmus/Protego).</p><button class="btn small" data-shop-remove="1" data-price="50">Remover · <span class="price">50 G</span></button></div>';
-  html+='</div><div class="center" style="margin-top:16px"><button class="btn" id="btn-leave-shop">Seguir descendo</button></div>';
+  html+='</div>';
+  html+='<div class="panel" style="background:var(--bg2); margin-top:14px; padding:14px"><h3 style="margin-bottom:4px">🏦 Banco Gringotes</h3><p style="color:var(--muted); font-size:.86rem; margin:0 0 10px; line-height:1.45">Os duendes guardam seu ouro num cofre fundo — e ele <b>rende +5% a cada andar</b> enquanto estiver lá. Cofre: <span class="price" id="bank-amt">'+S.bank+' G</span> · No bolso: <span class="price" id="bank-gold">'+S.gold+' G</span></p><div class="choices" style="justify-content:flex-start; margin-top:0"><button class="btn small" id="bank-dep">Depositar 100</button><button class="btn small" id="bank-depall">Depositar tudo</button><button class="btn small ghost" id="bank-wd">Sacar tudo</button></div></div>';
+  html+='<div class="center" style="margin-top:16px"><button class="btn" id="btn-leave-shop">Seguir descendo</button></div>';
   body.innerHTML=html; show("scr-panel");
   function buy(btn, fn){
     btn.onclick=function(){
       var price=parseInt(btn.getAttribute("data-price"),10);
       if(S.gold<price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
-      S.gold-=price; fn(); btn.textContent="Comprado ✓"; btn.disabled=true; updateTop();
+      S.gold-=price; fn(); btn.textContent="Comprado ✓"; btn.disabled=true; updateTop(); refreshBank();
       document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões";
     };
   }
+  function refreshBank(){
+    var a=document.getElementById("bank-amt"), g=document.getElementById("bank-gold");
+    if(a) a.textContent=S.bank+" G";
+    if(g) g.textContent=S.gold+" G";
+  }
   cards.forEach(function(c,i){ buy(body.querySelector('[data-shop-card="'+i+'"]'), function(){ S.deck.push(c); }); });
   buy(body.querySelector('[data-shop-potion]'), function(){ S.potions.push(pk1); });
+  if(shopRelic) buy(body.querySelector('[data-shop-relic]'), function(){ S.relics.push(shopRelic); checkHallows(); });
+  if(shopPet) buy(body.querySelector('[data-shop-pet]'), function(){ S.pets.push(shopPet); if(S.pets.length>=3) unlock("domador"); });
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
     if(idx>=0) S.deck.splice(idx,1);
   });
+  document.getElementById("bank-dep").onclick=function(){ if(S.gold>=100){ S.gold-=100; S.bank+=100; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
+  document.getElementById("bank-depall").onclick=function(){ if(S.gold>0){ S.bank+=S.gold; S.gold=0; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
+  document.getElementById("bank-wd").onclick=function(){ if(S.bank>0){ S.gold+=S.bank; S.bank=0; updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("btn-leave-shop").onclick=function(){ advanceFloor(); };
   updateTop();
 }
@@ -954,8 +1248,8 @@ function showRest(){
     '<button class="big-choice" id="rest-up"><h3>📖 Aprimorar feitiço</h3><p>Escolhe um feitiço do baralho e deixa ele mais forte para sempre.</p></button>'+
     '</div>';
   show("scr-panel");
-  document.getElementById("rest-heal").onclick=function(){ healPlayer(Math.floor(S.maxHp*0.3)); advanceFloor(); };
-  document.getElementById("rest-up").onclick=function(){ showUpgrade(); };
+  document.getElementById("rest-heal").onclick=function(){ S.stats.rests++; healPlayer(Math.floor(S.maxHp*0.3)); advanceFloor(); };
+  document.getElementById("rest-up").onclick=function(){ S.stats.rests++; showUpgrade(); };
 }
 function showUpgrade(){
   var body=document.getElementById("panel-body");
@@ -1012,6 +1306,381 @@ function showEvent(){
   document.getElementById("ev-b").onclick=function(){ resolve(ev.b); };
 }
 
+/* ================= AJUDANTES NOVOS ================= */
+function hasPet(id){ return S.pets.indexOf(id)>=0; }
+function hasAlly(id){ return S.allies.indexOf(id)>=0; }
+function hallowsCount(){ return S.relics.filter(function(r){ return r.hallows; }).length; }
+function checkHallows(){ if(hallowsCount()===3) unlock("senhor-da-morte"); }
+var HOUSE_NAMES = {grif:"Grifinória", sons:"Sonserina", corv:"Corvinal", lufa:"Lufa-Lufa"};
+function copaStanding(){
+  var arr=Object.keys(S.rivals).map(function(k){ return {k:k, pts:S.rivals[k], me:false}; });
+  arr.push({k:S.house, pts:S.housePoints, me:true});
+  arr.sort(function(a,b){ return b.pts-a.pts; });
+  return arr;
+}
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.innerHTML=msg; t.classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("on"); }, 3000);
+}
+function unlock(id){
+  if(ACH.unlocked[id]) return;
+  ACH.unlocked[id]=true;
+  var a=null;
+  ACHIEVEMENTS.forEach(function(x){ if(x.id===id) a=x; });
+  if(a) toast("🏆 Conquista desbloqueada: <b>"+a.name+"</b>");
+}
+var ACH_FROM="scr-start";
+function showAch(from){ if(from) ACH_FROM=from; renderAch(); show("scr-ach"); }
+function renderAch(){
+  var list=document.getElementById("ach-list"); list.innerHTML="";
+  var n=Object.keys(ACH.unlocked).length;
+  document.getElementById("ach-sub").textContent="Você desbloqueou "+n+" de "+ACHIEVEMENTS.length+" conquistas nesta sessão. As lendárias têm uma taxa de obtenção baixíssima — quase ninguém consegue.";
+  var tierNames={comum:"Comum", rara:"Rara", epica:"Épica", lendaria:"Lendária"};
+  ACHIEVEMENTS.forEach(function(a){
+    var un=!!ACH.unlocked[a.id];
+    var d=document.createElement("div");
+    d.className="ach"+(un?"":" locked");
+    d.innerHTML='<span class="tier tier-'+a.tier+'">'+tierNames[a.tier]+'</span><h4>'+(un?"🏆 ":"🔒 ")+a.name+'</h4><p>'+a.desc+'</p>';
+    list.appendChild(d);
+  });
+}
+
+/* ================= MAPA DO MAROTO ================= */
+var MAP_NAV=true, fpTimer=null, fpWalkers=[];
+function openMap(nav){
+  MAP_NAV=nav;
+  var ov=document.getElementById("mm-overlay");
+  var oath=document.getElementById("mm-oath");
+  var content=document.getElementById("mm-content");
+  content.style.display="none";
+  oath.textContent="“Eu juro solenemente que não vou fazer nada de bom.”";
+  ov.classList.add("on");
+  setTimeout(function(){
+    renderMarauder();
+    content.style.display="block";
+    startFootprints();
+  }, 750);
+}
+function closeMap(){
+  stopFootprints();
+  document.getElementById("mm-content").style.display="none";
+  var oath=document.getElementById("mm-oath");
+  oath.textContent="O mapa se apaga… como se nunca tivesse existido.";
+  setTimeout(function(){
+    document.getElementById("mm-overlay").classList.remove("on");
+    oath.textContent="";
+  }, 500);
+}
+function renderMarauder(){
+  var g=document.getElementById("mm-grid");
+  g.innerHTML="";
+  for(var f=0;f<TOTAL_FLOORS;f++){
+    if(f%10===0){
+      var ah=document.createElement("div");
+      ah.className="mm-act"; ah.textContent=actOf(f).name;
+      g.appendChild(ah);
+    }
+    var row=document.createElement("div"); row.className="mm-row";
+    var lbl=document.createElement("span"); lbl.className="fl"; lbl.textContent="Andar "+(f+1);
+    row.appendChild(lbl);
+    S.route[f].forEach(function(o){
+      var cell;
+      var cls="mm-cell"+(f<S.floor?" done":"")+(f===S.floor?" now":"")+((o.kind==="boss"||o.kind==="horcrux")?" boss":"");
+      if(f===S.floor && MAP_NAV){
+        cell=document.createElement("button"); cell.className=cls;
+        (function(kind){ cell.onclick=function(){ closeMap(); enterRoom(kind); }; })(o.kind);
+      } else {
+        cell=document.createElement("div"); cell.className=cls;
+      }
+      cell.setAttribute("data-mfloor", f);
+      cell.innerHTML='<span class="ic">'+o.icon+'</span>'+o.title;
+      row.appendChild(cell);
+    });
+    g.appendChild(row);
+  }
+}
+function startFootprints(){
+  stopFootprints();
+  var wrap=document.getElementById("mm-grid");
+  fpWalkers=[];
+  var you=document.createElement("span");
+  you.className="fp you"; you.innerHTML="👣 <i>Você</i>";
+  wrap.appendChild(you);
+  fpWalkers.push({el:you, fixed:S.floor});
+  var names=["Trasgo","Dementador","Severo Snape","Argus Filch","Acromântula","Pixie","Comensal da Morte","Basilisco"];
+  names.forEach(function(nm){
+    var s=document.createElement("span");
+    s.className="fp"; s.innerHTML="👣 <i>"+nm+"</i>";
+    wrap.appendChild(s);
+    fpWalkers.push({el:s});
+  });
+  placeFootprints();
+  fpTimer=setInterval(placeFootprints, 1200);
+}
+function placeFootprints(){
+  var wrap=document.getElementById("mm-grid");
+  if(!wrap) return;
+  fpWalkers.forEach(function(w){
+    var f = (w.fixed!==undefined) ? w.fixed : Math.max(0, Math.min(TOTAL_FLOORS-1, S.floor + (rnd(11)-5)));
+    var cells=wrap.querySelectorAll('[data-mfloor="'+f+'"]');
+    if(!cells.length) return;
+    var cell=cells[rnd(cells.length)];
+    w.el.style.left=(cell.offsetLeft + cell.offsetWidth/2)+"px";
+    w.el.style.top=(cell.offsetTop + cell.offsetHeight/2)+"px";
+  });
+}
+function stopFootprints(){
+  if(fpTimer){ clearInterval(fpTimer); fpTimer=null; }
+  fpWalkers=[];
+}
+
+/* ================= PROFESSOR EM RONDA ================= */
+function showProfessorEvent(){
+  var p=pick(PROFS);
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="center" style="font-size:2.4rem">'+p.art+'</div><h2 class="sec-title center">'+p.title+'</h2><p class="sec-sub center">'+p.text+'</p>'+
+    '<div class="center"><span class="diebox" id="pf-die">d20</span></div>'+
+    '<div class="big-choices"><button class="big-choice" id="pf-a"><h3>'+p.a.label+'</h3></button><button class="big-choice" id="pf-b"><h3>'+p.b.label+'</h3></button></div>'+
+    '<p class="sec-sub center" id="pf-result" style="margin-top:14px"></p>'+
+    '<div class="center"><button class="btn" id="pf-next" style="display:none">Continuar descendo</button></div>';
+  show("scr-panel");
+  function resolve(choice){
+    var die=document.getElementById("pf-die");
+    die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("pf-a").disabled=true; document.getElementById("pf-b").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var msg=choice.run();
+      var m=msg.match(/d20 = (\d+)/);
+      die.textContent= m? m[1] : "✦";
+      document.getElementById("pf-result").innerHTML=msg;
+      var nx=document.getElementById("pf-next"); nx.style.display="inline-block";
+      nx.onclick=function(){ if(S.hp<=0){ endGame(false); return; } showMap(); };
+      updateTop();
+      if(S.hp<=0) endGame(false);
+    }, 550);
+  }
+  document.getElementById("pf-a").onclick=function(){ resolve(p.a); };
+  document.getElementById("pf-b").onclick=function(){ resolve(p.b); };
+}
+
+/* ================= HAGRID & PETS ================= */
+function showHagrid(){
+  var body=document.getElementById("panel-body");
+  var html='<div class="center" style="font-size:2.4rem">🛖</div><h2 class="sec-title center">Cabana do Hagrid</h2><p class="sec-sub center">“Criaturas fantásticas, é só saber lidar com elas.” Hagrid vende companheiros de descida — e bicho bom não sai barato. Você tem <span class="price">'+S.gold+' Galeões</span>.</p>';
+  if(S.pets.length){ html+='<p class="sec-sub center">Seus pets: '+S.pets.map(function(k){ return PETS[k].art+" "+PETS[k].name; }).join(" · ")+'</p>'; }
+  html+='<div class="shop-grid">';
+  Object.keys(PETS).forEach(function(k){
+    var p=PETS[k]; var owned=S.pets.indexOf(k)>=0;
+    html+='<div class="shop-item"><h4>'+p.art+" "+p.name+'</h4><p>'+p.text+'</p>'+(owned?'<span class="chip good">Já é seu companheiro</span>':'<button class="btn small" data-pet="'+k+'">Adotar · <span class="price">'+p.cost+' G</span></button>')+'</div>';
+  });
+  html+='</div><div class="center" style="margin-top:16px"><button class="btn" id="btn-hagrid-leave">Voltar pra masmorra</button></div>';
+  body.innerHTML=html; show("scr-panel");
+  Object.keys(PETS).forEach(function(k){
+    var b=body.querySelector('[data-pet="'+k+'"]');
+    if(!b) return;
+    b.onclick=function(){
+      if(S.gold<PETS[k].cost){ b.textContent="Sem Galeões!"; b.disabled=true; return; }
+      S.gold-=PETS[k].cost; S.pets.push(k);
+      if(S.pets.length>=3) unlock("domador");
+      updateTop(); showHagrid();
+    };
+  });
+  document.getElementById("btn-hagrid-leave").onclick=function(){ advanceFloor(); };
+  updateTop();
+}
+
+/* ================= EXÉRCITO DE DUMBLEDORE ================= */
+function showDA(){
+  var body=document.getElementById("panel-body");
+  var html='<div class="center" style="font-size:2.4rem">🚪</div><h2 class="sec-title center">Exército de Dumbledore</h2><p class="sec-sub center">Na Sala Precisa, seus amigos treinam feitiços de defesa. Recrute quem vai descer com você — cada um pede Galeões pro fundo do grupo. Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid">';
+  Object.keys(ALLIES).forEach(function(k){
+    var a=ALLIES[k]; var owned=S.allies.indexOf(k)>=0;
+    html+='<div class="shop-item"><h4>'+a.art+" "+a.name+'</h4><p>'+a.text+'</p>'+(owned?'<span class="chip good">No seu exército</span>':'<button class="btn small" data-ally="'+k+'">Recrutar · <span class="price">'+a.cost+' G</span></button>')+'</div>';
+  });
+  html+='</div><div class="center" style="margin-top:16px"><button class="btn" id="btn-da-leave">Voltar pra masmorra</button></div>';
+  body.innerHTML=html; show("scr-panel");
+  Object.keys(ALLIES).forEach(function(k){
+    var b=body.querySelector('[data-ally="'+k+'"]');
+    if(!b) return;
+    b.onclick=function(){
+      if(S.gold<ALLIES[k].cost){ b.textContent="Sem Galeões!"; b.disabled=true; return; }
+      S.gold-=ALLIES[k].cost; S.allies.push(k);
+      if(S.allies.length>=4) unlock("exercito");
+      updateTop(); showDA();
+    };
+  });
+  document.getElementById("btn-da-leave").onclick=function(){ advanceFloor(); };
+  updateTop();
+}
+
+/* ================= PATRONO ================= */
+function showPatronum(){
+  if(!S.patronus) S.patronus=pick(PATRONI);
+  var n=1+rnd(3);
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<div class="center" style="font-size:2.6rem">🌫️</div><h2 class="sec-title center">Dementadores!</h2><p class="sec-sub center">'+n+' Dementador(es) deslizam na sua direção e o ar congela. Só um Patrono corpóreo pode afastá-los. Pense na sua memória mais feliz… (precisa de d20 ≥ '+(8+n)+')</p>'+
+    '<div class="center"><span class="diebox" id="pt-die">d20</span></div>'+
+    '<div class="center"><button class="btn" id="pt-cast" style="font-size:1.05rem">✨ Expecto Patronum!</button></div>'+
+    '<p class="sec-sub center" id="pt-result" style="margin-top:14px"></p>'+
+    '<div class="center"><button class="btn" id="pt-next" style="display:none">Continuar descendo</button></div>';
+  show("scr-panel");
+  document.getElementById("pt-cast").onclick=function(){
+    var die=document.getElementById("pt-die");
+    die.classList.add("rolling"); die.textContent="…";
+    document.getElementById("pt-cast").disabled=true;
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20); die.textContent=r;
+      var res=document.getElementById("pt-result");
+      if(r>=8+n){
+        var g=20+rnd(20);
+        S.gold+=g; S.goldEarned+=g; S.housePoints+=15;
+        healPlayer(10);
+        unlock("patrono");
+        res.innerHTML="d20 = "+r+" — um <b>"+S.patronus.name+"</b> "+S.patronus.art+" de luz prateada irrompe da sua varinha e espanta os Dementadores! Você cura 10 de vida, acha "+g+" Galeões largados no chão e ganha +15 pontos pra sua casa."+(S.patronusKnown?"":" Guarde bem: o seu Patrono é um "+S.patronus.name+" — ele será sempre ele.");
+        S.patronusKnown=true;
+      } else {
+        hurtPlayer(4+2*n, true);
+        res.innerHTML="d20 = "+r+" — só sai uma névoa fraca da varinha. O frio dos Dementadores te atravessa: você perde "+(4+2*n)+" de vida antes de conseguir fugir.";
+      }
+      var nx=document.getElementById("pt-next"); nx.style.display="inline-block";
+      nx.onclick=function(){ if(S.hp<=0){ endGame(false); return; } advanceFloor(); };
+      updateTop();
+      if(S.hp<=0) endGame(false);
+    }, 550);
+  };
+}
+
+/* ================= TORNEIO TRIBRUXO ================= */
+var TT=null;
+var TT_TASKS=[
+  {art:"🐉", title:"Primeira Tarefa — O Dragão", text:"Um Rabo-Córneo Húngaro guarda um ovo de ouro. Você precisa pegar o ovo sem virar churrasco.",
+   a:{label:"Voar de vassoura ao redor dele (d20 ≥ 11)", need:11}, b:{label:"Feitiço Conjunctivitus nos olhos dele (d20 ≥ 13)", need:13}, fail:10},
+  {art:"🧜", title:"Segunda Tarefa — O Lago Negro", text:"Algo precioso foi levado para o fundo do lago, entre as sereias. Você tem uma hora — aqui, só alguns minutos.",
+   a:{label:"Comer Guelricho e mergulhar (d20 ≥ 10)", need:10}, b:{label:"Nadar com tudo, segurando o fôlego (d20 ≥ 14)", need:14}, fail:8},
+  {art:"🌿", title:"Terceira Tarefa — O Labirinto", text:"Sebes altíssimas, criaturas escondidas e a Taça brilhando no centro do labirinto. Corra.",
+   a:{label:"Correr direto pro centro (d20 ≥ 12)", need:12}, b:{label:"Responder o enigma da Esfinge (d20 ≥ 10)", need:10}, fail:12}
+];
+function showTournament(){ TT={step:0, wins:0}; renderTT(); }
+function renderTT(){
+  var body=document.getElementById("panel-body");
+  if(TT.step>=3){ renderTTResult(); return; }
+  var t=TT_TASKS[TT.step];
+  body.innerHTML='<div class="center" style="font-size:2.4rem">'+t.art+'</div><h2 class="sec-title center">Torneio Tribruxo</h2><p class="sec-sub center"><b>'+t.title+'</b></p><p class="sec-sub center">'+t.text+'</p><p class="sec-sub center">Tarefas vencidas: '+TT.wins+' de 3 · Cada tarefa vencida vale +15 pontos pra sua casa.</p>'+
+    '<div class="center"><span class="diebox" id="tt-die">d20</span></div>'+
+    '<div class="big-choices"><button class="big-choice" id="tt-a"><h3>'+t.a.label+'</h3></button><button class="big-choice" id="tt-b"><h3>'+t.b.label+'</h3></button></div>'+
+    '<p class="sec-sub center" id="tt-result" style="margin-top:14px"></p>'+
+    '<div class="center"><button class="btn" id="tt-next" style="display:none">Continuar</button></div>';
+  show("scr-panel");
+  function go(ch){
+    document.getElementById("tt-a").disabled=true; document.getElementById("tt-b").disabled=true;
+    var die=document.getElementById("tt-die");
+    die.classList.add("rolling"); die.textContent="…";
+    setTimeout(function(){
+      die.classList.remove("rolling");
+      var r=rollDie(20); die.textContent=r;
+      var ok=r>=ch.need;
+      if(ok){ TT.wins++; S.housePoints+=15; }
+      else { hurtPlayer(t.fail, true); }
+      document.getElementById("tt-result").innerHTML= ok?
+        "d20 = "+r+" — você consegue! A torcida vai ao delírio. (+15 pontos pra sua casa)":
+        "d20 = "+r+" — não foi dessa vez: você perde "+t.fail+" de vida, mas o torneio continua.";
+      var nx=document.getElementById("tt-next"); nx.style.display="inline-block";
+      nx.onclick=function(){ if(S.hp<=0){ endGame(false); return; } TT.step++; renderTT(); };
+      updateTop();
+      if(S.hp<=0) endGame(false);
+    }, 550);
+  }
+  document.getElementById("tt-a").onclick=function(){ go(t.a); };
+  document.getElementById("tt-b").onclick=function(){ go(t.b); };
+}
+function renderTTResult(){
+  var body=document.getElementById("panel-body");
+  var html='<div class="center" style="font-size:2.6rem">🏆</div><h2 class="sec-title center">Fim do Torneio Tribruxo</h2>';
+  if(TT.wins===3){
+    if(!hasRelic("taca")) S.relics.push(RELICS.filter(function(r){ return r.id==="taca"; })[0]);
+    S.gold+=300; S.goldEarned+=300; S.housePoints+=30;
+    unlock("tribruxo");
+    html+='<p class="sec-sub center">CAMPEÃO TRIBRUXO! Você levanta a Taça sob uma chuva de faíscas: <span class="price">+300 Galeões</span>, +30 pontos pra sua casa e a <strong>Taça do Torneio Tribruxo</strong> como artefato permanente (+1 de dano e +10% de Galeões).</p><div class="center"><button class="btn" id="tt-done">Voltar pra masmorra</button></div>';
+    body.innerHTML=html; show("scr-panel");
+    document.getElementById("tt-done").onclick=function(){ advanceFloor(); };
+  } else if(TT.wins===2){
+    html+='<p class="sec-sub center">Por um triz! Você não levanta a Taça, mas os juízes te recompensam com um feitiço raro pelo desempenho.</p><div class="center"><button class="btn" id="tt-done">Escolher feitiço raro</button></div>';
+    body.innerHTML=html; show("scr-panel");
+    document.getElementById("tt-done").onclick=function(){ gainCardChoice(true); };
+  } else {
+    S.gold+=100; S.goldEarned+=100;
+    html+='<p class="sec-sub center">O torneio te mastiga e cospe de volta — mas você sai vivo e com <span class="price">100 Galeões</span> de prêmio de consolação. Ano que vem tem mais.</p><div class="center"><button class="btn" id="tt-done">Voltar pra masmorra</button></div>';
+    body.innerHTML=html; show("scr-panel");
+    document.getElementById("tt-done").onclick=function(){ advanceFloor(); };
+  }
+  updateTop();
+}
+
+/* ================= QUADRIBOL ================= */
+var Q=null;
+function showQuidditch(){
+  var body=document.getElementById("panel-body");
+  body.innerHTML='<h2 class="sec-title">Quadribol — Caça ao Pomo</h2><p class="sec-sub">Voe atrás do Pomo de Ouro por <b>20 segundos</b>: toque nele cada vez que ele parar. Cada captura vale <span class="price">10 Galeões</span> e 2 pontos pra sua casa. Com <b>8 capturas ou mais</b>, você ainda ganha um feitiço raro.</p>'+
+    '<div class="q-hud"><span class="chip">⏱ <b id="q-time">20.0</b>s</span><span class="chip">✦ Capturas: <b id="q-catch">0</b></span></div>'+
+    '<div class="q-field" id="q-field"><button class="q-snitch" id="q-snitch" style="display:none" aria-label="Pomo de Ouro">✦</button></div>'+
+    '<div class="center" style="margin-top:14px"><button class="btn" id="q-start">🧹 Montar na vassoura</button></div>'+
+    '<p class="sec-sub center" id="q-result" style="margin-top:12px"></p>'+
+    '<div class="center"><button class="btn" id="q-next" style="display:none">Voltar pra masmorra</button></div>';
+  show("scr-panel");
+  document.getElementById("q-start").onclick=startQuidditch;
+  document.getElementById("q-next").onclick=function(){ advanceFloor(); };
+}
+function moveSnitch(){
+  var f=document.getElementById("q-field"), s=document.getElementById("q-snitch");
+  if(!f||!s) return;
+  var w=Math.max(10, f.clientWidth-52), h=Math.max(10, f.clientHeight-52);
+  s.style.left=rnd(w)+"px"; s.style.top=rnd(h)+"px";
+}
+function startQuidditch(){
+  var startBtn=document.getElementById("q-start");
+  if(startBtn) startBtn.style.display="none";
+  var s=document.getElementById("q-snitch");
+  s.style.display="flex";
+  Q={catches:0, t:200, move:null, clock:null};
+  moveSnitch();
+  Q.move=setInterval(moveSnitch, 620);
+  Q.clock=setInterval(function(){
+    Q.t--;
+    var el=document.getElementById("q-time");
+    if(el) el.textContent=(Math.max(0,Q.t)/10).toFixed(1);
+    if(Q.t<=0) endQuidditch();
+  }, 100);
+  s.onclick=function(){
+    Q.catches++;
+    var c=document.getElementById("q-catch");
+    if(c) c.textContent=Q.catches;
+    moveSnitch();
+  };
+}
+function endQuidditch(){
+  if(!Q) return;
+  clearInterval(Q.move); clearInterval(Q.clock);
+  var s=document.getElementById("q-snitch");
+  if(s) s.style.display="none";
+  var gold=Q.catches*10;
+  S.gold+=gold; S.goldEarned+=gold; S.housePoints+=Q.catches*2;
+  if(Q.catches>S.stats.quidditchBest) S.stats.quidditchBest=Q.catches;
+  if(Q.catches>=8) unlock("pomo");
+  var res=document.getElementById("q-result");
+  if(res) res.innerHTML="Apito final! Você capturou o Pomo <b>"+Q.catches+"</b> vez(es): <span class='price'>+"+gold+" Galeões</span> e +"+(Q.catches*2)+" pontos pra sua casa."+(Q.catches>=8?" Que partida! Os olheiros do torneio te recompensam com um feitiço raro:":"");
+  var nx=document.getElementById("q-next");
+  if(nx){
+    if(Q.catches>=8){ nx.textContent="Escolher feitiço raro"; nx.onclick=function(){ gainCardChoice(true); }; }
+    nx.style.display="inline-block";
+  }
+  updateTop();
+}
+
 /* ================= FIM ================= */
 function endGame(won){
   show("scr-end");
@@ -1023,6 +1692,19 @@ function endGame(won){
   document.getElementById("end-floor").textContent=(S.floor+1)+" / "+TOTAL_FLOORS;
   document.getElementById("end-gold").textContent=S.goldEarned;
   document.getElementById("end-kills").textContent=S.kills;
+  var st=copaStanding();
+  document.getElementById("end-extra").innerHTML=
+    '<h3 class="sec-title" style="font-size:1.05rem; margin-top:10px;">🏆 Copa das Casas — placar final</h3>'+
+    '<p class="sec-sub" style="margin-bottom:8px;">'+st.map(function(e,i){ return (i+1)+"º "+HOUSE_NAMES[e.k]+" — "+e.pts+" pts"+(e.me?" <b>(você)</b>":""); }).join("<br>")+'</p>'+
+    '<p class="sec-sub">🌑 Horcruxes destruídas: '+S.horcruxes+' de 7 · 💀 Relíquias da Morte: '+hallowsCount()+' de 3 · 🐾 Pets: '+S.pets.length+' · 🧑‍🤝‍🧑 Aliados: '+S.allies.length+' de 4</p>';
+  if(st[0].me) unlock("copa");
+  if(won){
+    unlock("lenda");
+    if(S.goldEarned>=2000) unlock("midas");
+    if(S.relics.length>=10) unlock("colecionador");
+    if(S.stats.potions===0 && S.stats.rests===0) unlock("perfeito");
+    if(S.allies.length>=4 && S.pets.length>=1) unlock("familia");
+  }
   document.getElementById("topbar").style.display="none";
 }
 
@@ -1074,6 +1756,12 @@ document.querySelectorAll(".house").forEach(function(b){
 });
 document.getElementById("btn-endturn").onclick=endTurn;
 document.getElementById("btn-again").onclick=function(){ show("scr-start"); };
+document.getElementById("btn-marauder").onclick=function(){ openMap(true); };
+document.getElementById("btn-marauder-combat").onclick=function(){ openMap(false); };
+document.getElementById("mm-close").onclick=function(){ closeMap(); };
+document.getElementById("btn-ach-start").onclick=function(){ showAch("scr-start"); };
+document.getElementById("btn-ach-map").onclick=function(){ showAch("scr-map"); };
+document.getElementById("btn-ach-back").onclick=function(){ show(ACH_FROM); };
 </script>
   </body>
 </html>
