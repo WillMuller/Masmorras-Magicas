@@ -61,6 +61,14 @@ Criaturas, elites como o **Basilisco** e o **Dragão**, e chefões como **Umbrid
 
 Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lado no combate.
 
+## 🦉 Corujas, Espelho de Ojesed e Torneio
+
+- **Corujas Mensageiras**: durante a descida, uma coruja pousa com uma carta misteriosa, com presente ou missão com recompensa em Galeões
+- **Espelho de Ojesed**: sala rara com 6 desejos ao acaso, cada um com um bônus diferente (pontos da casa, Galeões, cura, carta rara dourada, vida máxima ou poções lendárias)
+- **Aula de Poções com o Snape**: minijogo de decorar a ordem dos ingredientes e misturar contra o relógio, valendo a poção rara Essência de Snape
+- **Beco do Tranco**: loja sombria com cartas proibidas, poções e artefatos ~45% mais baratos, mas cada compra rola um d20 e os Aurores podem confiscar o item, com multa e perda de pontos e vida
+- **Torneio de Duelos**: campeonato mata-mata com 8 bruxos, quartas, semi e final, valendo o Troféu do Torneio e a carta lendária dourada Duelo do Campeão
+
 ## 🎓 Tutorial, animações e acabamento
 
 - **Tutorial interativo**: Dumbledore guia os 3 primeiros andares, ensinando cartas, energia e mapa, com botão de pular
