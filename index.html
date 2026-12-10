@@ -35,7 +35,7 @@
 
       /* ---------- topo / status ---------- */
       .topbar{
-        display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-bottom:12px;
+        display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-bottom:12px; margin-top:44px;
       }
       .stat{
         flex:1 1 auto; min-width:86px; background:var(--panel); border:1px solid var(--line);
@@ -449,6 +449,9 @@
       #loader p{ color:var(--muted); margin:0; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.9rem; }
       #offline-badge{ position:fixed; top:10px; left:10px; z-index:125; display:none; background:#2b1d55; border:1px solid var(--gold); color:var(--gold2); border-radius:99px; padding:7px 13px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.8rem; box-shadow:0 4px 16px rgba(0,0,0,.5); max-width:78vw; }
       #offline-badge.on{ display:block; }
+      @media (max-width:560px){
+        #offline-badge{ max-width:calc(100vw - 150px); font-size:.74rem; padding:6px 10px; line-height:1.35; }
+      }
 
       /* ================= CLIMA: chuva do Halloween ================= */
       #weather{ position:fixed; inset:0; pointer-events:none; z-index:79; overflow:hidden; display:none; }
@@ -1091,7 +1094,7 @@ function startRushBattle(){
   if((S.rushStep||0)>=BOSSES.length){ endGame(true); return; }
   var body=document.getElementById("panel-body");
   var b=BOSSES[S.rushStep];
-  body.innerHTML='<div class="center" style="font-size:2.6rem">'+b.art+'</div><h2 class="sec-title center">Chefão Rush — '+(S.rushStep+1)+' de '+BOSSES.length+'</h2><p class="sec-sub center">Sem salas, sem descanso, sem piedade: só chefões, um atrás do outro. Próximo: <b>'+b.name+'</b> ('+Math.round(b.hp*foeScale())+' de vida). Entre um chefão e outro você recupera 25% da vida e escolhe um feitiço.</p><div class="center"><button class="btn danger" id="btn-rush-go" style="font-size:1.05rem; padding:12px 22px">Enfrentar '+b.name+'</button></div>';
+  body.innerHTML='<div class="center" style="font-size:2.6rem">'+b.art+'</div><h2 class="sec-title center">Chefão Rush — '+(S.rushStep+1)+' de '+BOSSES.length+'</h2><p class="sec-sub center">Sem salas, sem descanso, sem piedade: só chefões, um atrás do outro. Próximo: <b>'+b.name+'</b> (cerca de '+Math.round(b.hp*foeScale())+' de vida). Entre um chefão e outro você recupera 25% da vida e escolhe um feitiço.</p><div class="center"><button class="btn danger" id="btn-rush-go" style="font-size:1.05rem; padding:12px 22px">Enfrentar '+b.name+'</button></div>';
   show("scr-panel");
   document.getElementById("btn-rush-go").onclick=function(){ startCombat("rush"); };
   saveGame();
@@ -1133,7 +1136,10 @@ var EVENTS = [
    b:{label:"Sair de fininho", run:function(){ return "Decisão sábia. Atrás de você, algo faz 'pop' baixinho."; }}},
   {title:"Treino de Quadribol Fantasma", art:"🧹", text:"Uma Firebolt encostada na parede e um pomo dourado zunindo pela sala, sozinhos, como se chamassem você.",
    a:{label:"Voar atrás do pomo", run:function(){ var r=rollDie(20); if(r>=11){ var g=60+rollDie(20); S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — PEGOU! Dentro do pomo havia "+g+" Galeões escondidos."; } hurtPlayer(6,true); return "d20 = "+r+" — você bate na parede perseguindo o pomo. Perde 6 de vida, e a dignidade."; }},
-   b:{label:"Levar a vassoura emprestada", run:function(){ S.gold+=25; S.goldEarned+=25; return "Você vende a vassoura velha na próxima loja por 25 Galeões. Sem perguntas."; }}}
+   b:{label:"Levar a vassoura emprestada", run:function(){ S.gold+=25; S.goldEarned+=25; return "Você vende a vassoura velha na próxima loja por 25 Galeões. Sem perguntas."; }}},
+  {title:"A Cabana do Hagrid", art:"🛖", text:"Fumaça na chaminé, cheiro de chá e de biscoito de pedra. Hagrid abre a porta com um sorriso enorme: “Entra, entra! Cuidado só com o que tá debaixo da mesa…”",
+   a:{label:"Tomar chá e descansar", run:function(){ healPlayer(14); addPotion("vida"); return "Chá forte, conversa boa e um Elixir de Vida 'pra viagem'. Você cura 14 de vida e sai renovado."; }},
+   b:{label:"Ajudar com a criatura debaixo da mesa (d20)", run:function(){ var r=rollDie(20); if(r>=11){ S.housePoints+=15; var g=30+rollDie(6)*5; S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — era só um tronquilho assustado! Hagrid te agradece com "+g+" Galeões e a história rende +15 pontos pra sua casa."; } hurtPlayer(7,true); return "d20 = "+r+" — a criatura morde o seu tornozelo e foge pra Floresta. Você perde 7 de vida e Hagrid pede mil desculpas."; }}}
 ];
 
 /* ================= ESTADO ================= */
@@ -1190,6 +1196,27 @@ function newGame(house, opts){
   showMap();
   updateTop();
   saveGame();
+}
+
+/* ---------- proteção do progresso salvo: confirmar antes de sobrescrever ---------- */
+function requestNewGame(house, opts){
+  var data=readSave();
+  if(!data || !data.S || data.S.finished){ newGame(house, opts); return; }
+  var d=data.S;
+  var ov=document.createElement("div"); ov.className="pass-overlay on";
+  ov.innerHTML='<div style="max-width:420px">'+
+    '<div style="font-size:3rem">💾</div>'+
+    '<h2 class="sec-title">Você tem uma descida salva!</h2>'+
+    '<p class="sec-sub">Casa '+(HOUSE_NAMES[d.house]||d.house)+' · andar '+Math.min(d.floor+1,60)+' de 60 · '+(d.deck?d.deck.length:0)+' cartas · modo '+modeLabel(d)+(d.ngLevel?' · Novo Jogo+'+d.ngLevel:'')+'.<br>Começar uma nova descida <b>apaga esse progresso</b> para sempre.</p>'+
+    '<div style="display:flex; flex-direction:column; gap:10px; align-items:center">'+
+    '<button class="btn" id="rn-continue" style="font-size:1.05rem; padding:12px 22px">Continuar a descida salva ▸</button>'+
+    '<button class="btn danger" id="rn-new">Começar nova mesmo assim</button>'+
+    '<button class="btn ghost small" id="rn-cancel">Voltar</button>'+
+    '</div></div>';
+  document.body.appendChild(ov);
+  ov.querySelector("#rn-cancel").onclick=function(){ ov.remove(); };
+  ov.querySelector("#rn-new").onclick=function(){ ov.remove(); newGame(house, opts); };
+  ov.querySelector("#rn-continue").onclick=function(){ ov.remove(); PENDING_MODE="normal"; if(!restoreSave()){ toast("Não foi possível carregar a descida salva."); refreshStartMeta(); } };
 }
 
 function updateTop(){
@@ -2391,7 +2418,7 @@ function startSortingHat(){
       phrase.textContent="“Melhor ser…”";
       reveal.innerHTML='<div style="font-size:2.6rem; margin-top:6px;">'+h.art+'</div><h2 class="sec-title" style="font-size:1.7rem;">'+h.name.toUpperCase()+'!</h2><p class="sec-sub" style="margin-top:8px;">'+h.desc+'</p><span class="chip good" style="font-size:.85rem; padding:5px 12px;">'+h.tag+'</span>';
       btn.style.display="inline-block";
-      btn.onclick=function(){ newGame(hatPicked); };
+      btn.onclick=function(){ requestNewGame(hatPicked); };
     }
   }, 620);
 }
@@ -2399,7 +2426,7 @@ function startSortingHat(){
 /* ================= LIGAR BOTÕES ================= */
 document.getElementById("btn-hat").onclick=function(){ startSortingHat(); };
 document.querySelectorAll(".house").forEach(function(b){
-  b.onclick=function(){ newGame(b.getAttribute("data-house")); };
+  b.onclick=function(){ requestNewGame(b.getAttribute("data-house")); };
 });
 document.getElementById("btn-endturn").onclick=endTurn;
 document.getElementById("btn-again").onclick=function(){ PENDING_MODE="normal"; document.querySelectorAll("#mode-seg .btn").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-mode")==="normal"); }); show("scr-start"); refreshStartMeta(); };
@@ -4703,7 +4730,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 <b>novidade:</b> a Cabana do Hagrid agora aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa.";
       host.appendChild(p);
     }
   }catch(e){}
