@@ -295,7 +295,7 @@
       .pick.sel{ border:2px solid var(--gold); background:var(--panel2); }
       .pick:active{ border-color:var(--gold); }
       .seg{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-      .seg .btn.sel{ background:var(--gold2); box-shadow:0 0 0 2px var(--gold) inset; }
+      .seg .btn.sel{ background:var(--gold2); color:#241a02; border-color:var(--gold); box-shadow:0 0 0 2px var(--gold) inset; }
       .save-banner{ background:linear-gradient(180deg,#2b1d55,#1e1840); border:2px solid var(--gold); border-radius:16px; padding:16px; text-align:center; margin-top:20px; }
       .save-banner h2{ color:var(--gold2); font-size:1.25rem; margin-bottom:5px; }
       .save-banner p{ color:var(--muted); margin:0 auto 12px; max-width:480px; line-height:1.5; font-size:.92rem; }
@@ -447,7 +447,7 @@
       #loader .wand{ font-size:3.4rem; animation:hatbounce .7s ease infinite alternate; }
       #loader h2{ color:var(--gold2); font-family:'Cinzel',Georgia,serif; }
       #loader p{ color:var(--muted); margin:0; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.9rem; }
-      #offline-badge{ position:fixed; top:10px; left:10px; z-index:125; display:none; background:#2b1d55; border:1px solid var(--gold); color:var(--gold2); border-radius:99px; padding:7px 13px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.8rem; box-shadow:0 4px 16px rgba(0,0,0,.5); max-width:78vw; }
+      #offline-badge{ pointer-events:none; position:fixed; top:10px; left:10px; z-index:125; display:none; background:#2b1d55; border:1px solid var(--gold); color:var(--gold2); border-radius:99px; padding:7px 13px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.8rem; box-shadow:0 4px 16px rgba(0,0,0,.5); max-width:78vw; }
       #offline-badge.on{ display:block; }
       @media (max-width:560px){
         #offline-badge{ max-width:calc(100vw - 150px); font-size:.74rem; padding:6px 10px; line-height:1.35; }
@@ -726,6 +726,7 @@ var CARDS = {
   imperio:{name:"Imperio", type:"atk", cost:2, art:"👁️", dmg:5, stun:true, text:"Causa 5 de dano (+d6) e controla a mente do inimigo: ele perde o próximo turno.", rare:true},
   obliviate:{name:"Obliviate", type:"skill", cost:1, art:"🌫️", draw:1, energy:1, text:"Apaga a confusão da mente: compra 1 carta e ganha 1 de Energia neste turno."},
   alohomora:{name:"Alohomora", type:"skill", cost:0, art:"🗝️", draw:1, block:3, text:"Destranca o caminho: compra 1 carta e ganha 3 de Escudo. Custa 0."},
+  anapneo:{name:"Anapneo", type:"skill", cost:1, art:"💨", heal:5, cleanse:true, text:"Limpa as vias aéreas: cura 5 de vida e remove seus venenos e fraquezas."},
   reparo:{name:"Reparo", type:"skill", cost:1, art:"🔧", heal:5, block:5, text:"Conserta tudo: cura 5 de vida e ganha 5 de Escudo."},
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
@@ -971,14 +972,51 @@ try{ var _m=JSON.parse(localStorage.getItem(META_KEY)||"null"); if(_m) META=_m; 
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function saveGame(){
   if(!S || S.finished) return;
+  if(typeof C!=="undefined" && C && C.over && !C.settled) return;
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify({S:S, unlocked:ACH.unlocked, savedAt:Date.now()})); }catch(e){}
 }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 function readSave(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); }catch(e){ return null; } }
 function legendaryCount(){ var n=0; ACHIEVEMENTS.forEach(function(a){ if(a.tier==="lendaria" && ACH.unlocked[a.id]) n++; }); return n; }
+function sanitizeSave(){
+  if(!HOUSE_NAMES[S.house]) S.house="grif";
+  if(!Array.isArray(S.deck)) S.deck=[];
+  S.deck=S.deck.filter(function(c){ return c && CARDS[c.key]; });
+  if(!S.deck.length) S.deck=starterDeck();
+  if(!Array.isArray(S.potions)) S.potions=[];
+  S.potions=S.potions.filter(function(k){ return POTIONS[k]; });
+  if(!Array.isArray(S.relics)) S.relics=[];
+  S.relics=S.relics.filter(function(r){ return r && r.id && r.name; });
+  if(!Array.isArray(S.pets)) S.pets=[];
+  S.pets=S.pets.filter(function(k){ return PETS[k]; });
+  if(!Array.isArray(S.allies)) S.allies=[];
+  S.allies=S.allies.filter(function(k){ return ALLIES[k]; });
+  if(!S.wand || !WAND_WOODS[S.wand.wood] || !WAND_CORES[S.wand.core] || !WAND_LENS[S.wand.len] || !WAND_COLORS[S.wand.color])
+    S.wand=JSON.parse(JSON.stringify(BUILD_WAND));
+  if(!(S.maxHp>0)) S.maxHp=70;
+  if(!(S.hp>0)) S.hp=1;
+  S.hp=Math.min(S.hp,S.maxHp);
+  S.floor=Math.max(0,Math.min(TOTAL_FLOORS-1,Math.floor(S.floor)||0));
+  ["gold","goldEarned","kills","horcruxes","bank","housePoints","ngLevel","rushStep"].forEach(function(k){
+    if(!(S[k]>=0)) S[k]=0;
+  });
+  S.horcruxes=Math.min(7,S.horcruxes);
+  if(!S.stats || typeof S.stats!=="object") S.stats={};
+  if(S.stats.potions===undefined) S.stats.potions=0;
+  if(S.stats.rests===undefined) S.stats.rests=0;
+  if(!S.rivals || typeof S.rivals!=="object") S.rivals={};
+  ["grif","sons","corv","lufa"].forEach(function(k){
+    if(k!==S.house && !(S.rivals[k]>=0)) S.rivals[k]=0;
+  });
+  if(!Array.isArray(S.route) || S.route.length<TOTAL_FLOORS || !Array.isArray(S.route[S.floor]) || !S.route[S.floor].length){
+    S.route=[];
+    for(var f=0;f<TOTAL_FLOORS;f++) S.route.push(genOptions(f));
+  }
+}
 function restoreSave(){
-  var data=readSave(); if(!data || !data.S) return false;
+  var data=readSave(); if(!data || !data.S || typeof data.S!=="object") return false;
   S=data.S; ACH.unlocked=data.unlocked||{};
+  C=null; sanitizeSave();
   document.getElementById("topbar").style.display="flex";
   renderMascots(); updateTop();
   toast("💾 Progresso restaurado — bom retorno à masmorra!");
@@ -1175,6 +1213,7 @@ function starterDeck(){
 }
 
 function newGame(house, opts){
+  C=null;
   opts=opts||{};
   var mode=opts.mode||PENDING_MODE||"normal";
   var wand=opts.wand? JSON.parse(JSON.stringify(opts.wand)) : JSON.parse(JSON.stringify(BUILD_WAND));
@@ -1355,6 +1394,7 @@ function enterRoom(kind){
   else if(kind==="tournament") showTournament();
 }
 function advanceFloor(){
+  if(typeof C!=="undefined" && C) C.settled=true;
   S.floor++;
   if(hasRelic("manto") && S.floor<TOTAL_FLOORS){ S.hp=Math.min(S.maxHp,S.hp+2); }
   if(S.bank>0){ S.bank=Math.floor(S.bank*1.05); }
@@ -1428,7 +1468,7 @@ function startTurn(first){
   if(C.turn===1 && wb.firstEnergy){ C.energy+=wb.firstEnergy; log("Sua varinha longa canaliza magia extra: +"+wb.firstEnergy+" de Energia neste turno.","sys"); }
   if(C.turn===1 && wb.startBlock){ C.block+=wb.startBlock; log("Sua varinha te protege: +"+wb.startBlock+" de Escudo.","sys"); }
   if(C.turn===1 && hasRelic("firebolt")){ C.energy+=1; log("A Firebolt acelera sua magia: +1 de Energia neste turno.","sys"); }
-  if(!first && C.playerWeak){ C.energy=2; C.playerWeak=false; log("A fraqueza pesa: apenas 2 de Energia neste turno.","sys"); }
+  if(!first && C.playerWeak){ C.energy=Math.max(1,C.energy-1); C.playerWeak=false; log("A fraqueza pesa: 1 de Energia a menos neste turno.","sys"); }
   if(first && hasRelic("capa")){ C.block+=6; log("A Capa da Invisibilidade te cobre: +6 de Escudo.","sys"); }
   if(C.turn===1 && hasPet("canino")){ C.block+=6; log("Canino rosna na sua frente: +6 de Escudo.","sys"); }
   if(hasAlly("rony")){ C.block+=4; log("Rony monta a defesa como num xadrez: +4 de Escudo.","sys"); }
@@ -1485,7 +1525,7 @@ function playCard(idx){
       C.lucky=false;
       log("Você conjura <b>"+def.name+"</b>: <span class='die'>d6 = "+roll+"</span>"+(crit?" <b>CRÍTICO!</b> ":" ")+"<span class='dmg'>"+dmg+" de dano</span> em "+f.name+".");
       hurtFoe(f,dmg);
-      if(def.weak) f.weak=Math.max(f.weak||0, def.weak);
+      if(def.weak){ f.weak=Math.max(f.weak||0, def.weak); if(f.intent && f.intent.move) f.intent.label=moveLabel(f,f.intent.move); }
       if(def.poison){ f.poison=(f.poison||0)+def.poison; log(f.name+" foi envenenado ("+f.poison+").","sys"); }
       if(def.execute && f.hp>0 && f.hp<=16){ f.hp=0; log("<b>Avada Kedavra!</b> "+f.name+" cai, destruído pela maldição.","dmg"); }
     });
@@ -1495,8 +1535,8 @@ function playCard(idx){
   if(def.draw){ drawCards(def.draw); log("Você compra "+def.draw+" carta(s).","sys"); }
   if(def.energy){ C.energy+=def.energy; log("+"+def.energy+" de Energia.","heal"); }
   if(def.stun){ var f=firstAliveFoe(); if(f){ f.stunned=true; chooseIntent(f); log(f.name+" foi petrificado e perderá o turno!","sys"); } }
-  if(def.weakAll){ C.foes.forEach(function(f){ f.weak=Math.max(f.weak||0,def.weakAll); }); log("Todos os inimigos ficam confusos e mais fracos.","sys"); }
-  if(def.cleanse){ log("O Patronus afasta as trevas: venenos e fraquezas removidos.","heal"); }
+  if(def.weakAll){ C.foes.forEach(function(f){ f.weak=Math.max(f.weak||0,def.weakAll); if(f.intent && f.intent.move) f.intent.label=moveLabel(f,f.intent.move); }); log("Todos os inimigos ficam confusos e mais fracos.","sys"); }
+  if(def.cleanse){ C.playerPoison=0; C.playerWeak=false; log(def.name+" limpa o ar: venenos e fraquezas removidos.","heal"); }
   if(def.counter==="reflect"){ C.counterReflect=true; log("Você arma o contra-feitiço <b>Reversio</b>: o próximo feitiço inimigo será ANULADO e metade do dano volta pra ele.","sys"); }
   if(def.counter==="dark"){ C.counterDark=true; log("Você ergue <b>Protego Horribilis</b>: o próximo feitiço sombrio inimigo será totalmente BLOQUEADO.","sys"); }
   checkCombatEnd();
@@ -1560,7 +1600,7 @@ function endTurn(){
   });
   if(C.over) return;
   // veneno no jogador
-  if(C.playerPoison>0){ S.hp-=C.playerPoison; log("O veneno te corrói: "+C.playerPoison+" de dano.","dmg"); C.playerPoison--; updateTop(); if(S.hp<=0){ combatLose(); return; } }
+  if(C.playerPoison>0){ var pd=C.playerPoison; C.playerPoison--; log("O veneno te corrói: "+pd+" de dano.","dmg"); hurtPlayer(pd,true); if(S.hp<=0){ combatLose(); return; } }
   // descarta a mão
   while(C.hand.length) C.discard.push(C.hand.pop());
   startTurn(false);
@@ -1741,6 +1781,7 @@ function finishRoom(){
   if(S.hp<=0){ endGame(false); return; }
   if(C && C.tier==="final"){ endGame(true); return; }
   if(S.mode==="bosrush" && C && C.tier==="rush"){
+    if(C) C.settled=true;
     S.rushStep=(S.rushStep||0)+1; S.floor=S.rushStep;
     if(S.rushStep>=BOSSES.length){ endGame(true); return; }
     var healR=Math.floor(S.maxHp*0.25); S.hp=Math.min(S.maxHp, S.hp+healR);
@@ -4085,6 +4126,8 @@ function showBackup(from){
       var raw=(document.getElementById("bk-in").value||"").trim();
       if(raw.indexOf("MMSAVE.")===0) raw=raw.slice(7);
       var data=JSON.parse(decodeURIComponent(escape(atob(raw))));
+      if(data.s){ var chk=JSON.parse(data.s); if(!chk || !chk.S || typeof chk.S!=="object") throw new Error("save invalido"); }
+      if(data.m){ var chkm=JSON.parse(data.m); if(!chkm || typeof chkm!=="object") throw new Error("meta invalida"); }
       if(data.s) localStorage.setItem(SAVE_KEY, data.s); else localStorage.removeItem(SAVE_KEY);
       if(data.m){ localStorage.setItem(META_KEY, data.m); META=JSON.parse(data.m); }
       if(data.s){ var sv=JSON.parse(data.s); if(sv && sv.unlocked) ACH.unlocked=sv.unlocked; }
@@ -4742,7 +4785,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 <b>novidade:</b> o Pirraça, o Poltergeist, agora apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 <b>novidade:</b> a carta <b>Anapneo</b> entrou no monte de recompensas — cura 5 e limpa veneno e fraqueza de uma vez.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5413,7 +5456,7 @@ var _finishRoom8=finishRoom;
 finishRoom=function(){
   try{
     if(C && C.tier==="winterboss" && S && S.winterBossFree){
-      S.winterBossFree=false; saveGame(); showMap(); return;
+      S.winterBossFree=false; if(C) C.settled=true; saveGame(); showMap(); return;
     }
   }catch(e){}
   _finishRoom8();
@@ -5444,7 +5487,7 @@ startCombat=function(tier){
     if(!C || C.over || !S) return;
     var touched=false;
     if(hasRelic("cetro-gelo")){
-      C.foes.forEach(function(f){ if(f.hp>0) f.weak=Math.max(f.weak||0,2); });
+      C.foes.forEach(function(f){ if(f.hp>0){ f.weak=Math.max(f.weak||0,2); if(f.intent && f.intent.move) f.intent.label=moveLabel(f,f.intent.move); } });
       log("❄️ O <b>Cetro de Gelo Eterno</b> congela o ar: os inimigos causam 2 a menos no primeiro ataque.","sys");
       touched=true;
     }
