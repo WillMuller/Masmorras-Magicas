@@ -1,12 +1,16 @@
 # 🧙‍♂️ Masmorras Mágicas
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+
+**▶️ Jogue agora:** https://willmuller.github.io/Masmorras-Magicas/
+
 Um jogo de cartas estilo D&D no universo de Harry Potter, feito para jogar no celular.
 
 Você é um bruxo em Hogwarts. Desça 60 andares de masmorra em 6 atos, enfrente monstros, conjure feitiços, destrua as Horcruxes e sobreviva até o duelo final contra Voldemort.
 
 ## ▶️ Como jogar
 
-Abra o arquivo [`index.html`](index.html) no navegador — não precisa instalar nada.
+Jogue direto pelo link acima ou abra o arquivo [`index.html`](index.html) no navegador — não precisa instalar nada. Funciona no celular e no computador, sem cadastro.
 
 1. Escolha uma das 4 casas de Hogwarts — cada uma dá um bônus diferente — ou deixe o **Chapéu Seletor** sortear sua casa.
 2. A cada andar, escolha uma porta: duelo, câmara de elite, loja, descanso ou evento.
@@ -125,6 +129,12 @@ Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lad
 - **Copa das Casas**: pontos por vitória, com placar final
 - **Exército de Dumbledore**: recrute Hermione, Rony, Neville e Luna, cada um com uma habilidade de combate
 
+## 🎮 Controles
+
+- **Toque/clique** nas cartas, portas e botões para jogar — tudo funciona com o dedo no celular ou com o mouse no computador
+- **Arrastar** para rolar telas longas (baralho, loja e mapa)
+- O progresso é salvo automaticamente neste aparelho; use **Continuar a descida** para retomar de onde parou
+
 ## 🛠️ Tecnologias
 
 - HTML, CSS e JavaScript — sem dependências, tudo em um único arquivo
@@ -132,7 +142,7 @@ Na Cabana do Hagrid, compre pets caros (250–900 Galeões) que lutam ao seu lad
 ## 📁 Estrutura
 
 ```
-Html5-css/
+Masmorras-Magicas/
 ├── index.html   # o jogo completo
 └── README.md    # este arquivo
 ```
