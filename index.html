@@ -729,6 +729,7 @@ var CARDS = {
   anapneo:{name:"Anapneo", type:"skill", cost:1, art:"💨", heal:5, cleanse:true, text:"Limpa as vias aéreas: cura 5 de vida e remove seus venenos e fraquezas."},
   reparo:{name:"Reparo", type:"skill", cost:1, art:"🔧", heal:5, block:5, text:"Conserta tudo: cura 5 de vida e ganha 5 de Escudo."},
   fumos:{name:"Fumos", type:"def", cost:1, art:"🌫️", block:6, weakAll:2, text:"Cortina de fumaça: ganha 6 de Escudo e todos os inimigos causam 2 a menos no próximo ataque."},
+  vulnera:{name:"Vulnera Sanentur", type:"skill", cost:2, art:"🩹", heal:14, cleanse:true, text:"O feitiço de cura do Snape: cura 14 de vida e remove seus venenos e fraquezas."},
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
   herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
@@ -1540,6 +1541,7 @@ function playCard(idx){
   if(def.cost>C.energy){ log("Energia insuficiente para "+def.name+".","sys"); return; }
   C.energy-=def.cost;
   C.hand.splice(idx,1); C.discard.push(c);
+  var stunTarget = def.stun ? firstAliveFoe() : null;
   var dmgBonus = (S.house==="sons"?2:0) + (hasRelic("varinha")?1:0) + (hasRelic("taca")?1:0) + C.strBonus + wandBonus().dmg + (S.mode==="daily"? (dailyMod().dmg||0):0) + (hasRelic("diaria")?1:0);
   if(def.dmg){
     var targets = def.all ? C.foes.filter(function(f){return f.hp>0;}) : [firstAliveFoe()];
@@ -1561,7 +1563,7 @@ function playCard(idx){
   if(def.heal) healPlayer(effVal(c,"heal"));
   if(def.draw){ drawCards(def.draw); log("Você compra "+def.draw+" carta(s).","sys"); }
   if(def.energy){ C.energy+=def.energy; log("+"+def.energy+" de Energia.","heal"); }
-  if(def.stun){ var f=firstAliveFoe(); if(f){ f.stunned=true; chooseIntent(f); log(f.name+" foi petrificado e perderá o turno!","sys"); } }
+  if(def.stun && stunTarget && stunTarget.hp>0){ stunTarget.stunned=true; chooseIntent(stunTarget); log(stunTarget.name+" foi petrificado e perderá o turno!","sys"); }
   if(def.weakAll){ C.foes.forEach(function(f){ f.weak=Math.max(f.weak||0,def.weakAll); if(f.intent && f.intent.move) f.intent.label=moveLabel(f,f.intent.move); }); log("Todos os inimigos ficam confusos e mais fracos.","sys"); }
   if(def.cleanse){ C.playerPoison=0; C.playerWeak=false; log(def.name+" limpa o ar: venenos e fraquezas removidos.","heal"); }
   if(def.counter==="reflect"){ C.counterReflect=true; log("Você arma o contra-feitiço <b>Reversio</b>: o próximo feitiço inimigo será ANULADO e metade do dano volta pra ele.","sys"); }
@@ -1715,8 +1717,8 @@ function renderCombat(){
   S.potions.forEach(function(pk, i){
     var p=POTIONS[pk];
     var b=document.createElement("button"); b.className="potion";
-    b.textContent=p.art+" "+p.name; b.title=p.text;
-    b.onclick=function(){ S.potions.splice(i,1); S.stats.potions++; C.fromPotion=(pk==="cura"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
+    b.textContent=p.art+" "+p.name; b.title=p.text; b.disabled=!!C.over;
+    b.onclick=function(){ if(C.over) return; S.potions.splice(i,1); S.stats.potions++; C.fromPotion=(pk==="cura"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
     pot.appendChild(b);
   });
   var ca=document.getElementById("combat-allies");
@@ -3153,9 +3155,9 @@ playCard=function(idx){
 };
 var _combatWinOrig=combatWin;
 combatWin=function(){
-  var kills=C? C.foes.length:0;
+  var kills=C? C.foes.length:0; var wasOver=C? C.over:false;
   _combatWinOrig();
-  try{ META.stats.kills+=kills; saveMeta(); jingle(true); }catch(e){}
+  try{ if(!wasOver){ META.stats.kills+=kills; saveMeta(); jingle(true); } }catch(e){}
 };
 var _startTurnOrig=startTurn;
 startTurn=function(first){
@@ -3296,9 +3298,9 @@ CARDS.ecoFinal={name:"Eco do Escolhido", type:"atk", cost:2, art:"🌟", dmg:22,
 var LEGENDARY_KEYS=["avada","crucio","imperio","protegoHorribilis","ecoFinal","presa","bombarda"];
 
 /* ---------- balanceamento: cartas fortes + curva por andar ---------- */
-CARDS.bombarda.dmg=18;
-CARDS.confringo.dmg=11;
-CARDS.avada.dmg=15;
+CARDS.bombarda.dmg=18; CARDS.bombarda.text="Causa 18 de dano (+d6) em um inimigo.";
+CARDS.confringo.dmg=11; CARDS.confringo.text="Explosão: causa 11 de dano (+d6) em TODOS os inimigos.";
+CARDS.avada.dmg=15; CARDS.avada.text="Causa 15 de dano (+d6). Se o inimigo tiver 16 de vida ou menos, destrói ele na hora.";
 var _foeScale2=foeScale;
 foeScale=function(){
   var s=_foeScale2();
@@ -3481,9 +3483,10 @@ finishRoom=function(){
 var _combatWin2=combatWin;
 combatWin=function(){
   var foeNames=C? C.foes.map(function(f){ return f.name; }) : [];
-  var goldBefore=S? S.goldEarned:0;
+  var goldBefore=S? S.goldEarned:0; var wasOver2=C? C.over:false;
   _combatWin2();
   try{
+    if(wasOver2) return;
     crestCheer();
     if(C && C.tier==="secret" && !S.secretCardWon){
       S.secretCardWon=true;
@@ -4407,8 +4410,9 @@ function owlMissionProgress(type, n){
 var _combatWin6=combatWin;
 combatWin=function(){
   var foes=(typeof C!=="undefined" && C)? C.foes.length:0;
+  var wasOver6=(typeof C!=="undefined" && C)? C.over:false;
   _combatWin6();
-  try{ owlMissionProgress("kills", foes); owlMissionProgress("combats", 1); }catch(e){}
+  try{ if(!wasOver6){ owlMissionProgress("kills", foes); owlMissionProgress("combats", 1); } }catch(e){}
 };
 var _showMap6=showMap;
 showMap=function(){
@@ -4832,7 +4836,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ <b>novidade:</b> a carta <b>Fumos</b> entrou no monte de recompensas — cortina de fumaça que dá 6 de Escudo e enfraquece todos os inimigos.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 <b>novidade:</b> a carta <b>Vulnera Sanentur</b> entrou no monte de recompensas — o feitiço de cura do Snape: cura 14 de vida e limpa veneno e fraqueza.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5554,8 +5558,10 @@ rewardChoices=function(rareBoost){
   var out=_rewardChoices8(rareBoost);
   try{
     var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
-    if(natal && Math.random()<0.45) out[0]=mkCard(Math.random()<0.5? "nevasca" : "luzesNatal");
-    else if(Math.random()<0.12) out[0]=mkCard(Math.random()<0.5? "nevasca" : "luzesNatal");
+    if((natal && Math.random()<0.45) || Math.random()<0.12){
+      var wk=Math.random()<0.5? "nevasca" : "luzesNatal";
+      if(!out.slice(1).some(function(c){ return c.key===wk; })) out[0]=mkCard(wk);
+    }
   }catch(e){}
   return out;
 };
