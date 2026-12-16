@@ -730,6 +730,7 @@ var CARDS = {
   reparo:{name:"Reparo", type:"skill", cost:1, art:"🔧", heal:5, block:5, text:"Conserta tudo: cura 5 de vida e ganha 5 de Escudo."},
   fumos:{name:"Fumos", type:"def", cost:1, art:"🌫️", block:6, weakAll:2, text:"Cortina de fumaça: ganha 6 de Escudo e todos os inimigos causam 2 a menos no próximo ataque."},
   vulnera:{name:"Vulnera Sanentur", type:"skill", cost:2, art:"🩹", heal:14, cleanse:true, text:"O feitiço de cura do Snape: cura 14 de vida e remove seus venenos e fraquezas."},
+  fiendfyre:{name:"Fiendfyre — Fogo Maldito", type:"atk", cost:2, art:"🐉", dmg:8, all:true, poison:2, text:"Chamas vivas em forma de feras: causa 8 de dano (+d6) em TODOS os inimigos e 2 de Veneno em cada um — o fogo continua devorando."},
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
   herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
@@ -3355,7 +3356,7 @@ function crestCheer(){
 }
 
 /* ---------- ANIMAÇÃO DE FEITIÇO na tela inteira ---------- */
-var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff"};
+var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff"};
 function spellFX(key){
   try{
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4836,7 +4837,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 <b>novidade:</b> a carta <b>Vulnera Sanentur</b> entrou no monte de recompensas — o feitiço de cura do Snape: cura 14 de vida e limpa veneno e fraqueza.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 <b>novidade:</b> a carta <b>Fiendfyre — Fogo Maldito</b> entrou no monte de recompensas: chamas vivas que causam 8 de dano em TODOS os inimigos e deixam 2 de Veneno em cada um.";
       host.appendChild(p);
     }
   }catch(e){}
