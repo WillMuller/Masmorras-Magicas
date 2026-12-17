@@ -708,7 +708,7 @@ var CARDS = {
   diffindo:{name:"Diffindo", type:"atk", cost:0, art:"✂️", dmg:3, text:"Corte rápido: causa 3 de dano (+d6). Custa 0."},
   protego:{name:"Protego", type:"def", cost:1, art:"🛡️", block:8, text:"Ganha 8 de Escudo."},
   protegoMax:{name:"Protego Máxima", type:"def", cost:2, art:"🏰", block:15, text:"Ganha 15 de Escudo."},
-  patronum:{name:"Expecto Patronum", type:"def", cost:2, art:"🦌", block:10, cleanse:true, text:"Ganha 10 de Escudo e remove seus venenos e fraquezas."},
+  patronum:{name:"Expecto Patronum", type:"atk", cost:2, art:"🦌", dmg:6, all:true, heal:4, text:"O Patrono prateado avança: causa 6 de dano (+d6) em TODOS os inimigos e cura 4 de vida."},
   episkey:{name:"Episkey", type:"skill", cost:1, art:"✨", heal:7, text:"Cura 7 de vida."},
   accio:{name:"Accio", type:"skill", cost:1, art:"🧲", draw:2, text:"Compra 2 cartas."},
   lumos:{name:"Lumos Solem", type:"skill", cost:0, art:"🔦", draw:1, energy:0, text:"Compra 1 carta. Custa 0."},
@@ -4837,7 +4837,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 <b>novidade:</b> a carta <b>Fiendfyre — Fogo Maldito</b> entrou no monte de recompensas: chamas vivas que causam 8 de dano em TODOS os inimigos e deixam 2 de Veneno em cada um.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida.";
       host.appendChild(p);
     }
   }catch(e){}
