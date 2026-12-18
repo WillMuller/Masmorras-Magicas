@@ -11,6 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@600;800&display=swap" rel="stylesheet" />
     <style>
       button, [role="button"] { min-height: 2.25rem; touch-action: manipulation; }
+      button:focus-visible, [role="button"]:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold, #e8b64c); outline-offset: 2px; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       :root{
@@ -28,6 +29,7 @@
         color:var(--ink);
         font-family: Georgia, 'Times New Roman', serif;
         min-height:100vh;
+        min-height:100dvh;
       }
       .wrap{ max-width:860px; margin:0 auto; padding:14px 14px 28px; }
       h1,h2,h3{ font-family: Georgia, serif; margin:0; }
@@ -691,7 +693,7 @@
           <button class="mm-close" id="mm-close">“Malfeito feito.”</button>
         </div>
       </div>
-      <div class="toast" id="toast"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
       <footer>Masmorras Mágicas — jogo de cartas e dados em uma masmorra bruxa. Boa sorte, e cuidado com o basilisco.</footer>
     </div>
@@ -733,6 +735,7 @@ var CARDS = {
   fiendfyre:{name:"Fiendfyre — Fogo Maldito", type:"atk", cost:2, art:"🐉", dmg:8, all:true, poison:2, text:"Chamas vivas em forma de feras: causa 8 de dano (+d6) em TODOS os inimigos e 2 de Veneno em cada um — o fogo continua devorando."},
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
+  levicorpus:{name:"Levicorpus", type:"atk", cost:1, art:"🙃", dmg:4, weak:2, draw:1, text:"Pendura o inimigo de cabeça pra baixo pelo tornozelo: causa 4 de dano (+d6), ele causa 2 a menos no próximo ataque e você compra 1 carta."},
   herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
   reversio:{name:"Reversio", type:"skill", cost:1, art:"↩️", counter:"reflect", text:"CONTRA-FEITIÇO: anula o próximo feitiço inimigo e REFLETE metade do dano de volta ao conjurador."},
   protegoHorribilis:{name:"Protego Horribilis", type:"def", cost:1, art:"🔰", block:5, counter:"dark", text:"Ganha 5 de Escudo. CONTRA-FEITIÇO: bloqueia totalmente o próximo feitiço sombrio inimigo (Crucio, Avada Kedavra, maldições e Sectumsempra).", rare:true}
@@ -971,7 +974,18 @@ function renderWandBuilder(){
 /* ================= SALVAR PROGRESSO + RECORDES ================= */
 var SAVE_KEY="masmorras-magicas-save-v6", META_KEY="masmorras-magicas-meta-v6";
 var META={bestFloor:0, fastestWin:0, wins:0, dailyDone:{}};
-try{ var _m=JSON.parse(localStorage.getItem(META_KEY)||"null"); if(_m) META=_m; }catch(e){}
+try{ var _m=JSON.parse(localStorage.getItem(META_KEY)||"null"); if(_m && typeof _m==="object") META=_m; }catch(e){}
+function sanitizeMeta(){
+  ["bestFloor","fastestWin","wins"].forEach(function(k){ if(!(META[k]>=0)) META[k]=0; });
+  if(!META.dailyDone || typeof META.dailyDone!=="object") META.dailyDone={};
+  if(!META.stats || typeof META.stats!=="object") META.stats={};
+  if(!META.stats.cardsPlayed || typeof META.stats.cardsPlayed!=="object") META.stats.cardsPlayed={};
+  ["totalCards","kills","games","duels","chamberWins"].forEach(function(k){ if(!(META.stats[k]>=0)) META.stats[k]=0; });
+  if(!Array.isArray(META.decks)) META.decks=[];
+  if(!Array.isArray(META.pendingCards)) META.pendingCards=[];
+  if(!Array.isArray(META.pendingPotions)) META.pendingPotions=[];
+}
+sanitizeMeta();
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function saveGame(){
   if(!S || S.finished) return;
@@ -1900,7 +1914,9 @@ function showShop(){
     btn.onclick=function(){
       var price=parseInt(btn.getAttribute("data-price"),10);
       if(S.gold<price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
-      S.gold-=price; fn(); btn.textContent="Comprado ✓"; btn.disabled=true; updateTop(); refreshBank();
+      S.gold-=price;
+      if(fn()===false){ S.gold+=price; btn.textContent="Nada pra remover"; btn.disabled=true; updateTop(); refreshBank(); return; }
+      btn.textContent="Comprado ✓"; btn.disabled=true; updateTop(); refreshBank();
       document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões";
     };
   }
@@ -1919,7 +1935,8 @@ function showShop(){
   if(wandBtn) wandBtn.onclick=function(){ showWandShop(); };
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
-    if(idx>=0) S.deck.splice(idx,1);
+    if(idx<0) return false; /* sem carta removível, não cobra os 50 G */
+    S.deck.splice(idx,1);
   });
   document.getElementById("bank-dep").onclick=function(){ if(S.gold>=100){ S.gold-=100; S.bank+=100; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("bank-depall").onclick=function(){ if(S.gold>0){ S.bank+=S.gold; S.gold=0; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
@@ -3356,7 +3373,7 @@ function crestCheer(){
 }
 
 /* ---------- ANIMAÇÃO DE FEITIÇO na tela inteira ---------- */
-var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff"};
+var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2"};
 function spellFX(key){
   try{
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4180,7 +4197,7 @@ function showBackup(from){
       if(data.s){ var chk=JSON.parse(data.s); if(!chk || !chk.S || typeof chk.S!=="object") throw new Error("save invalido"); }
       if(data.m){ var chkm=JSON.parse(data.m); if(!chkm || typeof chkm!=="object") throw new Error("meta invalida"); }
       if(data.s) localStorage.setItem(SAVE_KEY, data.s); else localStorage.removeItem(SAVE_KEY);
-      if(data.m){ localStorage.setItem(META_KEY, data.m); META=JSON.parse(data.m); }
+      if(data.m){ localStorage.setItem(META_KEY, data.m); META=JSON.parse(data.m); sanitizeMeta(); }
       if(data.s){ var sv=JSON.parse(data.s); if(sv && sv.unlocked) ACH.unlocked=sv.unlocked; }
       applyA11y(); applySeasonVisual(); refreshStartMeta(); refreshHub(); updOffline();
       res.innerHTML='<p class="sec-sub" style="margin-top:10px">✅ <b>Save restaurado!</b> Se havia uma descida em andamento, o botão “Continuar a descida” na tela inicial já a encontrou.</p>';
@@ -4312,7 +4329,13 @@ genOptions=function(f){
   var opts=_genOptions6(f);
   try{
     if(opts.length===3 && f>=2){
-      var r=Math.random(), ix=rnd(3);
+      /* rnd() (e não Math.random) pra rota do Desafio Diário seguir a
+         semente do dia; e a sala especial nunca apaga a única porta
+         de duelo do andar */
+      var r=rnd(1000)/1000;
+      var battles=opts.filter(function(o){ return o.kind==="battle"; }).length;
+      var cand=[]; opts.forEach(function(o,i){ if(!(o.kind==="battle" && battles<=1)) cand.push(i); });
+      var ix=cand[rnd(cand.length)];
       if(r<0.08) opts[ix]={kind:"mirror", icon:"🪞", title:"Espelho de Ojesed", desc:"Uma sala rara e silenciosa: o espelho mostra o seu maior desejo."};
       else if(r<0.16) opts[ix]={kind:"potionsclass", icon:"🧪", title:"Aula de Poções", desc:"Snape, um caldeirão e uma receita pra decorar sob pressão."};
       else if(r<0.24 && f>=7) opts[ix]={kind:"knockturn", icon:"🌑", title:"Beco do Tranco", desc:"Itens proibidos, bem mais baratos — se os Aurores não te pegarem."};
@@ -4837,7 +4860,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5337,11 +5360,23 @@ genOptions=function(f){
   try{
     if(opts.length===3 && f>=3 && floorKind(f)==="normal"){
       var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
-      if(Math.random() < (natal? 0.55 : 0.18)){
-        opts[rnd(3)]=winterRoomDef(pick(WINTER_ROOM_KINDS));
+      /* rnd() (e não Math.random) pra rota do Desafio Diário seguir a
+         semente do dia; a porta de inverno nunca apaga a única porta
+         de duelo do andar nem uma sala de inverno já sorteada */
+      var winterIx=function(){
+        var battles=opts.filter(function(o){ return o.kind==="battle"; }).length;
+        var cand=[]; opts.forEach(function(o,i){
+          if(o.kind==="battle" && battles<=1) return;
+          if(WINTER_ROOM_KINDS.indexOf(o.kind)>=0 || o.kind==="winterbossroom") return;
+          cand.push(i);
+        });
+        return cand.length? cand[rnd(cand.length)] : -1;
+      };
+      if(rnd(1000)/1000 < (natal? 0.55 : 0.18)){
+        var wi=winterIx(); if(wi>=0) opts[wi]=winterRoomDef(pick(WINTER_ROOM_KINDS));
       }
-      if(f>=25 && Math.random() < (natal? 0.20 : 0.06)){
-        opts[rnd(3)]={kind:"winterbossroom", icon:"👑", title:"Trono do Rei do Inverno", desc:"Um frio que não é deste mundo guarda este andar. O chefão natalino espera no trono de gelo."};
+      if(f>=25 && rnd(1000)/1000 < (natal? 0.20 : 0.06)){
+        var bi=winterIx(); if(bi>=0) opts[bi]={kind:"winterbossroom", icon:"👑", title:"Trono do Rei do Inverno", desc:"Um frio que não é deste mundo guarda este andar. O chefão natalino espera no trono de gelo."};
       }
     }
   }catch(e){}
