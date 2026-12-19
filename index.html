@@ -736,6 +736,7 @@ var CARDS = {
   tarantallegra:{name:"Tarantallegra", type:"atk", cost:1, art:"💃", dmg:8, text:"Pés dançantes sem controle: causa 8 de dano (+d6)."},
   glacius:{name:"Glacius", type:"atk", cost:1, art:"❄️", dmg:5, weakAll:2, text:"Causa 5 de dano (+d6) e congela todos: todos os inimigos causam 2 a menos no próximo ataque."},
   levicorpus:{name:"Levicorpus", type:"atk", cost:1, art:"🙃", dmg:4, weak:2, draw:1, text:"Pendura o inimigo de cabeça pra baixo pelo tornozelo: causa 4 de dano (+d6), ele causa 2 a menos no próximo ataque e você compra 1 carta."},
+  periculum:{name:"Periculum", type:"atk", cost:1, art:"🎇", dmg:4, all:true, weakAll:2, text:"Faíscas vermelhas de socorro explodem no ar: causa 4 de dano (+d6) em TODOS os inimigos e o clarão cega todos — eles causam 2 a menos no próximo ataque."},
   herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
   reversio:{name:"Reversio", type:"skill", cost:1, art:"↩️", counter:"reflect", text:"CONTRA-FEITIÇO: anula o próximo feitiço inimigo e REFLETE metade do dano de volta ao conjurador."},
   protegoHorribilis:{name:"Protego Horribilis", type:"def", cost:1, art:"🔰", block:5, counter:"dark", text:"Ganha 5 de Escudo. CONTRA-FEITIÇO: bloqueia totalmente o próximo feitiço sombrio inimigo (Crucio, Avada Kedavra, maldições e Sectumsempra).", rare:true}
@@ -1059,7 +1060,7 @@ function refreshStartMeta(){
     if(data && data.S){
       banner.style.display="block";
       var d=data.S;
-      document.getElementById("save-info").textContent="Casa "+(HOUSE_NAMES[d.house]||d.house)+" · andar "+(Math.min(d.floor+1,60))+" de 60 · "+(d.deck?d.deck.length:0)+" cartas · "+Object.keys(data.unlocked||{}).length+" conquistas · modo "+modeLabel(d)+(d.ngLevel?" · Novo Jogo+"+d.ngLevel:"")+". Salvo neste aparelho — feche e volte quando quiser.";
+      document.getElementById("save-info").textContent="Casa "+(HOUSE_NAMES[d.house]||d.house)+" · andar "+(Math.min(d.floor+1,60))+" de 60 · "+(d.deck?d.deck.length:0)+" cartas · "+Object.keys(data.unlocked||{}).length+(Object.keys(data.unlocked||{}).length===1?" conquista":" conquistas")+" · modo "+modeLabel(d)+(d.ngLevel?" · Novo Jogo+"+d.ngLevel:"")+". Salvo neste aparelho — feche e volte quando quiser.";
     } else banner.style.display="none";
   }
   var di=document.getElementById("daily-info");
@@ -3373,7 +3374,7 @@ function crestCheer(){
 }
 
 /* ---------- ANIMAÇÃO DE FEITIÇO na tela inteira ---------- */
-var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2"};
+var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2", periculum:"#ff5a5a"};
 function spellFX(key){
   try{
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4860,7 +4861,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque.";
       host.appendChild(p);
     }
   }catch(e){}
