@@ -739,7 +739,8 @@ var CARDS = {
   periculum:{name:"Periculum", type:"atk", cost:1, art:"🎇", dmg:4, all:true, weakAll:2, text:"Faíscas vermelhas de socorro explodem no ar: causa 4 de dano (+d6) em TODOS os inimigos e o clarão cega todos — eles causam 2 a menos no próximo ataque."},
   herbologia:{name:"Essência de Mandrágora", type:"skill", cost:1, art:"🌱", heal:10, text:"Cura 10 de vida com um unguento de herbologia."},
   reversio:{name:"Reversio", type:"skill", cost:1, art:"↩️", counter:"reflect", text:"CONTRA-FEITIÇO: anula o próximo feitiço inimigo e REFLETE metade do dano de volta ao conjurador."},
-  protegoHorribilis:{name:"Protego Horribilis", type:"def", cost:1, art:"🔰", block:5, counter:"dark", text:"Ganha 5 de Escudo. CONTRA-FEITIÇO: bloqueia totalmente o próximo feitiço sombrio inimigo (Crucio, Avada Kedavra, maldições e Sectumsempra).", rare:true}
+  protegoHorribilis:{name:"Protego Horribilis", type:"def", cost:1, art:"🔰", block:5, counter:"dark", text:"Ganha 5 de Escudo. CONTRA-FEITIÇO: bloqueia totalmente o próximo feitiço sombrio inimigo (Crucio, Avada Kedavra, maldições e Sectumsempra).", rare:true},
+  vermillious:{name:"Vermillious", type:"atk", cost:1, art:"🔴", dmg:6, heal:3, text:"Faíscas vermelhas voam da varinha: causa 6 de dano (+d6) e cura 3 de vida."}
 };
 var CARD_POOL = Object.keys(CARDS).filter(function(k){ return !CARDS[k].rare; });
 var RARE_POOL = ["avada","bombarda","patronum","petrificus","crucio","imperio","protegoHorribilis"];
@@ -1795,14 +1796,17 @@ function showReward(gold){
     fnote.innerHTML="🌲 Entre as raízes da Floresta Proibida, você desenterra os melhores tesouros da masmorra.";
     body.appendChild(fnote);
   }
+  var rewardPicked=false;
   choices.forEach(function(c,i){
     body.querySelector('[data-reward="'+i+'"]').onclick=function(){
+      if(rewardPicked) return; rewardPicked=true;
       S.deck.push(c);
       if(bigTier()) gainRelic(true);
       finishRoom();
     };
   });
   document.getElementById("btn-skip").onclick=function(){
+    if(rewardPicked) return; rewardPicked=true;
     S.gold+=15; S.goldEarned+=15;
     if(bigTier()) gainRelic(true);
     finishRoom();
@@ -1827,8 +1831,12 @@ function gainCardChoice(fromEvent){
   choices.forEach(function(c,i){ var def=cardDef(c); html+='<button class="card '+def.type+'" data-reward="'+i+'"><span class="cost">'+def.cost+'</span><div class="type">Feitiço</div><h4>'+def.name+'</h4><div class="art">'+def.art+'</div><p>'+def.text+'</p></button>'; });
   html+='</div>';
   body.innerHTML=html; show("scr-panel");
+  var cardPicked=false;
   choices.forEach(function(c,i){
-    body.querySelector('[data-reward="'+i+'"]').onclick=function(){ S.deck.push(c); finishRoom(); };
+    body.querySelector('[data-reward="'+i+'"]').onclick=function(){
+      if(cardPicked) return; cardPicked=true;
+      S.deck.push(c); finishRoom();
+    };
   });
 }
 function finishRoom(){
@@ -2113,8 +2121,12 @@ function showMarauderPurchase(fromNav){
   show("scr-panel");
   var buyBtn=document.getElementById("btn-buy-marauder");
   if(buyBtn) buyBtn.onclick=function(){
+    /* fechar o mapa volta pra esta tela: sem esta trava, o botão
+       continuava ativo e cobrava o mapa de novo a cada toque */
+    if(S.hasMarauder){ openMap(fromNav); return; }
     if(S.gold<price) return;
-    S.gold-=price; S.hasMarauder=true; updateTop();
+    S.gold-=price; S.hasMarauder=true; updateTop(); saveGame();
+    buyBtn.disabled=true; buyBtn.textContent="Comprado ✓";
     toast("🗺️ Mapa do Maroto comprado! “Eu juro solenemente…”");
     openMap(fromNav);
   };
@@ -3374,7 +3386,7 @@ function crestCheer(){
 }
 
 /* ---------- ANIMAÇÃO DE FEITIÇO na tela inteira ---------- */
-var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2", periculum:"#ff5a5a"};
+var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2", periculum:"#ff5a5a", vermillious:"#ff3b3b"};
 function spellFX(key){
   try{
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -4861,7 +4873,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque.";
+      p.innerHTML="🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida.";
       host.appendChild(p);
     }
   }catch(e){}
