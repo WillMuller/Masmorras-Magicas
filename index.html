@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@600;800&display=swap" rel="stylesheet" />
     <style>
-      button, [role="button"] { min-height: 2.25rem; touch-action: manipulation; }
+      button, [role="button"] { min-height: 2.75rem; touch-action: manipulation; }
       button:focus-visible, [role="button"]:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold, #e8b64c); outline-offset: 2px; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -66,7 +66,7 @@
         text-align:left; background:var(--panel); border:1px solid var(--line); border-radius:14px;
         padding:14px; cursor:pointer; color:var(--ink); font-family:inherit; width:100%;
       }
-      .house:focus-visible{ border-color:var(--gold); outline:none; }
+      .house:focus-visible{ border-color:var(--gold); outline:2px solid var(--gold); outline-offset:2px; }
       .house:active{ border-color:var(--gold); background:var(--panel2); }
       .house h3{ font-size:1.15rem; margin-bottom:4px; }
       .house p{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.45; }
@@ -87,7 +87,7 @@
         background:linear-gradient(180deg,var(--panel2),var(--panel)); border:1px solid var(--line);
         border-radius:14px; padding:16px 12px; cursor:pointer; color:var(--ink); text-align:center; font-family:inherit; width:100%;
       }
-      .door:focus-visible{ border-color:var(--gold); outline:none; }
+      .door:focus-visible{ border-color:var(--gold); outline:2px solid var(--gold); outline-offset:2px; }
       .door:active{ border-color:var(--gold); filter:brightness(1.25); }
       .door .ic{ font-size:1.7rem; display:block; margin-bottom:6px; color:var(--gold2); }
       .door h3{ font-size:1.02rem; margin-bottom:4px; }
@@ -151,7 +151,7 @@
         background:linear-gradient(180deg,#2e2260,#1d1542); border:2px solid var(--line); color:var(--ink);
         font-family:inherit; position:relative; transition:transform .15s, border-color .15s; display:flex; flex-direction:column;
       }
-      .card:focus-visible{ transform:translateY(-6px); border-color:var(--gold); outline:none; }
+      .card:focus-visible{ transform:translateY(-6px); border-color:var(--gold); outline:2px solid var(--gold); outline-offset:2px; }
       .card:active:not(:disabled){ transform:translateY(-4px); border-color:var(--gold); }
       .card:disabled{ opacity:.45; cursor:not-allowed; }
       .card .cost{
@@ -198,7 +198,7 @@
         background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:16px; cursor:pointer;
         color:var(--ink); text-align:left; font-family:inherit; width:100%;
       }
-      .big-choice:focus-visible{ border-color:var(--gold); outline:none; }
+      .big-choice:focus-visible{ border-color:var(--gold); outline:2px solid var(--gold); outline-offset:2px; }
       .big-choice:active{ border-color:var(--gold); background:var(--panel); }
       .big-choice h3{ font-size:1.05rem; margin-bottom:5px; }
       .big-choice p{ margin:0; color:var(--muted); font-size:.88rem; line-height:1.45; }
@@ -270,7 +270,7 @@
       .ach-list{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
       @media (max-width:560px){ .ach-list{ grid-template-columns:1fr; } }
       .ach{ background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:12px; text-align:left; }
-      .ach.locked{ opacity:.55; }
+      .ach.locked{ opacity:.78; }
       .ach h4{ margin:0 0 3px; font-size:.98rem; }
       .ach p{ margin:0; color:var(--muted); font-size:.82rem; line-height:1.4; }
       .ach .tier{ font-size:.64rem; letter-spacing:.1em; text-transform:uppercase; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; padding:2px 8px; border-radius:99px; display:inline-block; margin-bottom:6px; }
@@ -345,7 +345,7 @@
       .dlg-text{ line-height:1.6; font-size:1rem; min-height:4.6em; }
       .dlg-prog{ color:var(--muted); font-size:.75rem; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; margin-top:8px; }
       .wizard-wrap{ display:flex; align-items:center; gap:12px; background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-top:14px; }
-      .wizard-ava{ width:64px; height:64px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.2rem; border:2px solid var(--gold); position:relative; }
+      .wizard-ava{ width:64px; height:64px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2rem; line-height:1; overflow:visible; border:2px solid var(--gold); position:relative; }
       .wizard-ava .cape{ position:absolute; bottom:-4px; right:-4px; font-size:1.15rem; }
       .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
       .stat-grid .stat{ text-align:left; }
@@ -366,7 +366,7 @@
       .duel-hand .card{ width:128px; min-height:168px; }
       .pass-overlay{ position:fixed; inset:0; z-index:115; background:#0d0a18; display:none; align-items:center; justify-content:center; padding:16px; text-align:center; }
       .pass-overlay.on{ display:flex; }
-      .chamber-btn{ opacity:.28; background:none; border:none; font-size:1rem; cursor:pointer; padding:2px 4px; }
+      .chamber-btn{ opacity:.28; background:none; border:none; font-size:1rem; cursor:pointer; padding:10px 12px; }
       .chamber-btn:active{ opacity:1; }
       .share-modal{ position:fixed; inset:0; z-index:118; background:rgba(5,3,12,.9); display:none; align-items:center; justify-content:center; padding:14px; overflow-y:auto; }
       .share-modal.on{ display:flex; }
@@ -496,7 +496,11 @@
       @media (prefers-reduced-motion: reduce){
         #dungeon-bg .torch, #dungeon-bg .fog, #dungeon-bg .dust, .fx-p, .card.golden::after, .card.legendary, .candles span, .portrait-frame, .crest-art, .mm-cell{ animation:none !important; }
         .wrap.shake-xs{ animation:none; }
+        .enemy.hit, .enemy.push, .enemy.avada-hit, .diebox.rolling, .hat-anim, #loader .wand, .enemy.secret{ animation:none !important; }
+        .toast, .hpbar > div, .enemy .ehp > div, .mission-bar > div, .timerbar > div{ transition:none !important; }
       }
+      button.mm-cell{ min-height:2.75rem; }
+      .potion{ min-height:2.75rem; }
     </style>
   </head>
   <body>
@@ -550,8 +554,8 @@
           <h2 class="center">⚔️ Modo de jogo</h2>
           <p class="center">O modo vale para a próxima descida normal. Depois de zerar, o <strong>Novo Jogo+</strong> recomeça com monstros ainda mais fortes — mantendo suas cartas e artefatos.</p>
           <div class="seg" style="justify-content:center" id="mode-seg">
-            <button class="btn ghost sel" data-mode="normal">Normal</button>
-            <button class="btn ghost" data-mode="hard">😤 Difícil · monstros +50% de vida e +2 de dano</button>
+            <button class="btn ghost sel" data-mode="normal" aria-pressed="true">Normal</button>
+            <button class="btn ghost" data-mode="hard" aria-pressed="false">😤 Difícil · monstros +50% de vida e +2 de dano</button>
           </div>
           <div class="mode-actions">
             <button class="btn" id="btn-daily">📅 Desafio Diário</button>
@@ -593,7 +597,7 @@
       <section class="screen" id="scr-map">
         <h2 class="sec-title" id="map-title">A masmorra espera</h2>
         <p class="sec-sub" id="map-sub">Escolha uma porta para descer.</p>
-        <div class="progress" id="progress"></div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Progresso na masmorra" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0"></div>
         <div class="doors" id="doors"></div>
         <div id="relic-row" class="relics" style="margin-top:16px"></div>
         <div class="mascot-wrap" id="mascot-map-wrap" style="display:none">
@@ -623,7 +627,7 @@
           </div>
           <div class="potions" id="potions"></div>
           <div class="hand" id="hand"></div>
-          <div class="log" id="log"></div>
+          <div class="log" id="log" role="log" aria-live="polite" aria-label="Registro do combate"></div>
           <div class="relics" id="combat-allies"></div>
           <div class="mascot-wrap" id="mascot-combat-wrap" style="display:none; margin-top:0">
             <div class="mascot-stage"><span class="mascot3d" id="mascot-combat-art">🦁</span><span class="mascot-shadow"></span></div>
@@ -654,9 +658,9 @@
           <h2 class="sec-title">🏅 Ranking da turma</h2>
           <p class="sec-sub">Você contra seus amigos de Hogwarts: quem desceu mais fundo, quem zerou mais rápido e quem coleciona mais conquistas lendárias. Seus recordes ficam salvos neste aparelho.</p>
           <div class="seg" id="rank-seg">
-            <button class="btn ghost sel" data-rank="floor">🌑 Mais longe</button>
-            <button class="btn ghost" data-rank="time">⏱ Zerou mais rápido</button>
-            <button class="btn ghost" data-rank="legendary">🌟 Conquistas lendárias</button>
+            <button class="btn ghost sel" data-rank="floor" aria-pressed="true">🌑 Mais longe</button>
+            <button class="btn ghost" data-rank="time" aria-pressed="false">⏱ Zerou mais rápido</button>
+            <button class="btn ghost" data-rank="legendary" aria-pressed="false">🌟 Conquistas lendárias</button>
           </div>
           <div id="rank-body"></div>
           <div class="center" style="margin-top:16px"><button class="btn" id="btn-rank-back">Voltar</button></div>
@@ -681,7 +685,7 @@
       </section>
 
       <!-- MAPA DO MAROTO (overlay) -->
-      <div class="mm-overlay" id="mm-overlay">
+      <div class="mm-overlay" id="mm-overlay" role="dialog" aria-modal="true" aria-label="Mapa do Maroto">
         <div class="mm-paper">
           <div class="mm-oath" id="mm-oath"></div>
           <div id="mm-content" style="display:none">
@@ -763,7 +767,7 @@ var RELICS = [
   {id:"pedra", name:"Pedra da Ressurreição", hallows:true, text:"Relíquia da Morte. Uma vez por descida: ao morrer, volta com 30% da vida."},
   {id:"varinha", name:"Varinha das Varinhas", hallows:true, text:"Relíquia da Morte. +1 de dano em todos os ataques."},
   {id:"vira", name:"Vira-Tempo", text:"A cada 3 turnos, compra 1 carta extra."},
-  {id:"olho", name:"Olho de Vidro de Moody", text:"Revela a intenção exata dos inimigos (+dano mostrado)."},
+  {id:"olho", name:"Olho de Vidro de Moody", text:"Revela feitiços inimigos na intenção e qual contra-feitiço os anula."},
   {id:"pomo", name:"Pomo de Ouro", text:"+25% de Galeões ao vencer combates."},
   {id:"caldeirao", name:"Caldeirão de Pewter", text:"Poções curam e rendem o dobro do efeito de cura."},
   {id:"firebolt", name:"Firebolt", text:"Vassoura de corrida: +1 de Energia no 1º turno de cada combate."},
@@ -949,7 +953,7 @@ function renderWandBuilder(){
     Object.keys(dict).forEach(function(k){
       var p=dict[k];
       var btn=document.createElement("button");
-      btn.className="pick"+(BUILD_WAND[key]===k?" sel":"");
+      btn.className="pick"+(BUILD_WAND[key]===k?" sel":""); btn.setAttribute("aria-pressed", BUILD_WAND[key]===k? "true":"false");
       btn.innerHTML="<h3>"+p.name+"</h3><p>"+p.desc+"</p><span class='tag'>"+bonusText(p.bonus)+"</span>";
       btn.onclick=function(){ BUILD_WAND[key]=k; renderWandBuilder(); };
       el.appendChild(btn);
@@ -960,7 +964,7 @@ function renderWandBuilder(){
     Object.keys(dict).forEach(function(k){
       var p=dict[k];
       var btn=document.createElement("button");
-      btn.className="btn ghost"+(BUILD_WAND[key]===k?" sel":"");
+      btn.className="btn ghost"+(BUILD_WAND[key]===k?" sel":""); btn.setAttribute("aria-pressed", BUILD_WAND[key]===k? "true":"false");
       btn.textContent=p.name+" · "+bonusText(p.bonus);
       btn.onclick=function(){ BUILD_WAND[key]=k; renderWandBuilder(); };
       el.appendChild(btn);
@@ -989,8 +993,15 @@ function sanitizeMeta(){
   if(!Array.isArray(META.decks)) META.decks=[];
   if(!Array.isArray(META.pendingCards)) META.pendingCards=[];
   if(!Array.isArray(META.pendingPotions)) META.pendingPotions=[];
+  if(!META.achUnlocked || typeof META.achUnlocked!=="object") META.achUnlocked={};
+  if(!META.a11y || typeof META.a11y!=="object") META.a11y={large:false, contrast:false, cb:false};
+  if(!META.dailyShop || typeof META.dailyShop!=="object") META.dailyShop={date:"", bought:[]};
+  if(!Array.isArray(META.dailyShop.bought)) META.dailyShop.bought=[];
+  if(!Array.isArray(META.usedTradeCodes)) META.usedTradeCodes=[];
+  ["pendingGold","qdWins","coopWins","owlDone","tournWins","potionClassWins","mirrorVisits","ktCaught","winterBossWins","winterRoomsSeen","playerLevel","playerXp"].forEach(function(k){ if(!(META[k]>=0)) META[k]=(k==="playerLevel"?1:0); });
 }
 sanitizeMeta();
+try{ ACH.unlocked=Object.assign({}, META.achUnlocked||{}, ACH.unlocked||{}); }catch(e){}
 function saveMeta(){ try{ localStorage.setItem(META_KEY, JSON.stringify(META)); }catch(e){} }
 function saveGame(){
   if(!S || S.finished) return;
@@ -1024,8 +1035,14 @@ function sanitizeSave(){
   });
   S.horcruxes=Math.min(7,S.horcruxes);
   if(!S.stats || typeof S.stats!=="object") S.stats={};
-  if(S.stats.potions===undefined) S.stats.potions=0;
-  if(S.stats.rests===undefined) S.stats.rests=0;
+  ["potions","rests","counters","quidditchBest"].forEach(function(k){ if(!(S.stats[k]>=0)) S.stats[k]=0; });
+  if(!S.ingredients || typeof S.ingredients!=="object") S.ingredients={};
+  if(!S.storySeen || typeof S.storySeen!=="object") S.storySeen={};
+  if(!S.winterRooms || typeof S.winterRooms!=="object") S.winterRooms={};
+  ["level","xp","bonusDmg","bonusBlock","pendingChoices"].forEach(function(k){ if(!(S[k]>=0)) S[k]=(k==="level"?1:0); });
+  if(["normal","hard","daily","bosrush"].indexOf(S.mode)<0) S.mode="normal";
+  S.finished=false;
+  S.gold=Math.floor(S.gold); S.bank=Math.floor(S.bank);
   if(!S.rivals || typeof S.rivals!=="object") S.rivals={};
   ["grif","sons","corv","lufa"].forEach(function(k){
     if(k!==S.house && !(S.rivals[k]>=0)) S.rivals[k]=0;
@@ -1047,8 +1064,9 @@ function sanitizeSave(){
   }
 }
 function restoreSave(){
-  var data=readSave(); if(!data || !data.S || typeof data.S!=="object") return false;
-  S=data.S; ACH.unlocked=data.unlocked||{};
+  var data=readSave(); if(!data || !data.S || typeof data.S!=="object" || data.S.finished) return false;
+  S=data.S;
+  ACH.unlocked=Object.assign({}, META.achUnlocked||{}, data.unlocked||{}, ACH.unlocked||{});
   C=null; sanitizeSave();
   document.getElementById("topbar").style.display="flex";
   renderMascots(); updateTop();
@@ -1061,7 +1079,7 @@ function refreshStartMeta(){
   var banner=document.getElementById("save-banner");
   var data=readSave();
   if(banner){
-    if(data && data.S){
+    if(data && data.S && !data.S.finished){
       banner.style.display="block";
       var d=data.S;
       document.getElementById("save-info").textContent="Casa "+(HOUSE_NAMES[d.house]||d.house)+" · andar "+(Math.min(d.floor+1,60))+" de 60 · "+(d.deck?d.deck.length:0)+" cartas · "+Object.keys(data.unlocked||{}).length+(Object.keys(data.unlocked||{}).length===1?" conquista":" conquistas")+" · modo "+modeLabel(d)+(d.ngLevel?" · Novo Jogo+"+d.ngLevel:"")+". Salvo neste aparelho — feche e volte quando quiser.";
@@ -1165,7 +1183,7 @@ function renderRank(){
   rows.forEach(function(r,i){ html+='<tr class="'+(r.me?"me":"")+'"><td class="pos">'+(medals[i]||(i+1)+"º")+'</td><td>'+r.name+(r.me?" (você)":"")+'</td><td>'+val(r)+'</td></tr>'; });
   html+='</table><p class="sec-sub" style="margin-top:10px">Seus recordes: andar mais longe <b>'+META.bestFloor+'</b> · vitórias <b>'+META.wins+'</b> · melhor tempo <b>'+fmtTime(META.fastestWin)+'</b> · conquistas lendárias <b>'+legendaryCount()+'</b>.</p>';
   document.getElementById("rank-body").innerHTML=html;
-  document.querySelectorAll("#rank-seg .btn").forEach(function(b){ b.classList.toggle("sel", b.getAttribute("data-rank")===RANK_CAT); });
+  document.querySelectorAll("#rank-seg .btn").forEach(function(b){ var _sel=b.getAttribute("data-rank")===RANK_CAT; b.classList.toggle("sel", _sel); b.setAttribute("aria-pressed", _sel? "true":"false"); });
 }
 
 /* ================= MODOS: DIFÍCIL, NOVO JOGO+, CHEFÃO RUSH ================= */
@@ -1225,11 +1243,15 @@ var EVENTS = [
    b:{label:"Ajudar com a criatura debaixo da mesa (d20)", run:function(){ var r=rollDie(20); if(r>=11){ S.housePoints+=15; var g=30+rollDie(6)*5; S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — era só um tronquilho assustado! Hagrid te agradece com "+g+" Galeões e a história rende +15 pontos pra sua casa."; } hurtPlayer(7,true); return "d20 = "+r+" — a criatura morde o seu tornozelo e foge pra Floresta. Você perde 7 de vida e Hagrid pede mil desculpas."; }}},
   {title:"Pirraça, o Poltergeist", art:"🎭", text:"Uma gargalhada ecoa do teto e um balão de água estoura a centímetros da sua cabeça. Pirraça gira de cabeça para baixo, cantando uma musiquinha sobre você: “Bruxinho perdido na masmorra escura… quer uma ajudinha ou quer travessura?”",
    a:{label:"Entrar na brincadeira e rir junto (d20)", run:function(){ var r=rollDie(20); if(r>=10){ var g=35+rollDie(6)*5; S.gold+=g; S.goldEarned+=g; S.housePoints+=10; return "d20 = "+r+" — Pirraça ADORA plateia! Ele te mostra onde um aluno distraído escondeu "+g+" Galeões, e a cena rende +10 pontos pra sua casa."; } hurtPlayer(5,true); return "d20 = "+r+" — ele ri mais alto e acerta o segundo balão bem na sua cabeça. Você perde 5 de vida e sai pingando."; }},
-   b:{label:"Ameaçar chamar o Barão Sangrento", run:function(){ var r=rollDie(20); if(r>=9){ addPotion("felix"); return "d20 = "+r+" — Pirraça empalidece (mais do que já é), joga uma Felix Felicis aos seus pés e some pela parede: “Não conta pra ele, não conta!”"; } hurtPlayer(6,true); return "d20 = "+r+" — “Blefe!” Ele derruba uma armadura inteira em cima de você e foge gargalhando. Você perde 6 de vida."; }}}
+   b:{label:"Ameaçar chamar o Barão Sangrento", run:function(){ var r=rollDie(20); if(r>=9){ addPotion("felix"); return "d20 = "+r+" — Pirraça empalidece (mais do que já é), joga uma Felix Felicis aos seus pés e some pela parede: “Não conta pra ele, não conta!”"; } hurtPlayer(6,true); return "d20 = "+r+" — “Blefe!” Ele derruba uma armadura inteira em cima de você e foge gargalhando. Você perde 6 de vida."; }}},
+  {title:"A Toca dos Weasley", art:"🏠", text:"Uma porta torta se abre para uma cozinha que cheira a torta de abóbora. A Sra. Weasley aponta a colher de pau: “Você está magro demais pra descer masmorra. Senta e come — ou me ajuda com os gnomos do jardim.”",
+   a:{label:"Comer até não aguentar mais", run:function(){ healPlayer(16); S.housePoints+=5; return "Três pratos depois, você sai da Toca curado (16 de vida) e com um pacote de sanduíches no bolso. A Sra. Weasley ainda manda lembranças pra sua casa (+5 pontos)."; }},
+   b:{label:"Ajudar a desgnomizar o jardim (d20)", run:function(){ var r=rollDie(20); if(r>=10){ var g=45+rollDie(6)*5; S.gold+=g; S.goldEarned+=g; addPotion("cura"); return "d20 = "+r+" — você gira os gnomos pelo tornozelo como um profissional. Os gêmeos pagam a aposta: +"+g+" Galeões e uma Poção de Cura “pra próxima”. "; } hurtPlayer(5,true); return "d20 = "+r+" — um gnomo morde seu dedo e não solta por nada. Você perde 5 de vida e ganha um respeito novo por jardineiros."; }}}
 ];
 
 /* ================= ESTADO ================= */
 var S = null;   // estado da descida
+var _roomLockFloor=-1; // trava de toque duplo nas portas
 var C = null;   // estado do combate
 var TOTAL_FLOORS = 60;
 var MARAUDER_COST = 400;
@@ -1290,7 +1312,7 @@ function requestNewGame(house, opts){
   var data=readSave();
   if(!data || !data.S || data.S.finished){ newGame(house, opts); return; }
   var d=data.S;
-  var ov=document.createElement("div"); ov.className="pass-overlay on";
+  var ov=document.createElement("div"); ov.className="pass-overlay on"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true");
   ov.innerHTML='<div style="max-width:420px">'+
     '<div style="font-size:3rem">💾</div>'+
     '<h2 class="sec-title">Você tem uma descida salva!</h2>'+
@@ -1368,6 +1390,7 @@ function genOptions(f){
   return opts;
 }
 function showMap(){
+  _roomLockFloor=-1;
   show("scr-map");
   renderMascots(); saveGame();
   var next=S.floor; // próximo andar a enfrentar (0-based)
@@ -1383,7 +1406,7 @@ function showMap(){
     floorKind(next)==="boss" ? "Uma presença poderosa guarda este andar. Prepare o baralho." :
     floorKind(next)==="horcrux" ? "Uma parte da alma dele está escondida aqui, guardada por um vilão poderoso. Destrua todas as 7 antes do fim." :
     S.hasMarauder ? "Três portas se abrem diante de você. Escolha por onde descer — ou abra o Mapa do Maroto e planeje o caminho inteiro." : "Três portas se abrem diante de você. Escolha por onde descer. O Mapa do Maroto está à venda no Beco Diagonal por "+MARAUDER_COST+" Galeões — com ele, você planeja o caminho inteiro.";
-  var prog=document.getElementById("progress"); prog.innerHTML="";
+  var prog=document.getElementById("progress"); prog.innerHTML=""; prog.setAttribute("aria-valuenow", Math.min(S.floor+1,TOTAL_FLOORS)); prog.setAttribute("aria-valuetext", "Andar "+Math.min(S.floor+1,TOTAL_FLOORS)+" de "+TOTAL_FLOORS);
   for(var i=0;i<TOTAL_FLOORS;i++){
     var s=document.createElement("span");
     if(i<S.floor) s.className="done";
@@ -1506,7 +1529,7 @@ function moveLabel(f,m){
   var s=m[0]+": "+Math.max(0,d)+" de dano";
   if(m[2]==="poison") s+=" + veneno";
   if(m[2]==="weak") s+=" + fraqueza";
-  if(m[1]>0 && foeMoveIsSpell(m)) s+=" · ✦ feitiço (contra-feitiço pode anular)";
+  if(m[1]>0 && foeMoveIsSpell(m)) s+=" · ✦ feitiço (contra-feitiço pode anular)"+((typeof S!=="undefined" && S && S.relics && hasRelic("olho"))? " — use "+counterNameFor(m) : "");
   return s;
 }
 function startTurn(first){
@@ -1595,7 +1618,8 @@ function firstAliveFoe(){ return C.foes.find(function(f){ return f.hp>0; }) || n
 function hurtFoe(f, dmg){
   if(f.block>0){ var absorbed=Math.min(f.block,dmg); f.block-=absorbed; dmg-=absorbed; }
   f.hp-=dmg;
-  var el=document.querySelector('[data-foe="'+f.name+'"]');
+  var _fi=(typeof C!=="undefined" && C)? C.foes.indexOf(f) : -1;
+  var el=_fi>=0? document.querySelector('[data-foe-idx="'+_fi+'"]') : document.querySelector('[data-foe="'+f.name+'"]');
   if(el){ el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit"); }
 }
 function hurtPlayer(dmg, ignoreBlock){
@@ -1612,8 +1636,10 @@ function healPlayer(n){
   if(real>0) log("Você cura <span class='heal'>"+real+" de vida</span>.","heal");
   updateTop();
 }
+var _lastEndTurn=0;
 function endTurn(){
   if(C.over) return;
+  var _now=Date.now(); if(_now-_lastEndTurn<400) return; _lastEndTurn=_now;
   // veneno nos inimigos
   C.foes.forEach(function(f){
     if(f.hp>0 && f.poison>0){ f.hp-=f.poison; log(f.name+" sofre "+f.poison+" de dano de veneno.","dmg"); f.poison=Math.max(0,f.poison-1); }
@@ -1644,12 +1670,12 @@ function endTurn(){
       if(m[2]==="poison"){ if(hasRelic("bezoar")){ log("O Bezoar neutraliza o veneno em você!","heal"); } else { C.playerPoison=(C.playerPoison||0)+m[3]; log("Você foi envenenado! ("+C.playerPoison+")","dmg"); } }
       if(m[2]==="weak"){ C.playerWeak=true; log("Você se sente fraco: no próximo turno você terá 1 de Energia a menos.","sys"); }
       if(S.hp<=0){ combatLose(); }
+      f.weak=0; /* fraqueza só é gasta num ataque de verdade, não num escudo/buff */
     }
-    f.weak=0;
   });
   if(C.over) return;
   // veneno no jogador
-  if(C.playerPoison>0){ var pd=C.playerPoison; C.playerPoison--; log("O veneno te corrói: "+pd+" de dano.","dmg"); hurtPlayer(pd,true); if(S.hp<=0){ combatLose(); return; } }
+  if(C.playerPoison>0){ var pd=C.playerPoison; C.playerPoison--; if(hasRelic("bezoar")){ log("O Bezoar neutraliza o veneno em você — sem dano.","heal"); C.playerPoison=0; } else { log("O veneno te corrói: "+pd+" de dano.","dmg"); hurtPlayer(pd,true); if(S.hp<=0){ combatLose(); return; } } }
   // descarta a mão
   while(C.hand.length) C.discard.push(C.hand.pop());
   startTurn(false);
@@ -1697,10 +1723,10 @@ function combatLose(){
 }
 function renderCombat(){
   var zone=document.getElementById("enemy-zone"); zone.innerHTML="";
-  C.foes.forEach(function(f){
+  C.foes.forEach(function(f, fi){
     var d=document.createElement("div");
     d.className="enemy"+(f.boss?" boss":"")+(f.hp<=0?" dead":"");
-    d.setAttribute("data-foe", f.name);
+    d.setAttribute("data-foe", f.name); d.setAttribute("data-foe-idx", fi);
     var chips="";
     if(f.block>0) chips+='<span class="chip good">Escudo '+f.block+'</span>';
     if(f.poison>0) chips+='<span class="chip bad">Veneno '+f.poison+'</span>';
@@ -1713,7 +1739,7 @@ function renderCombat(){
       (chips?'<div class="status-row">'+chips+'</div>':"");
     zone.appendChild(d);
   });
-  document.getElementById("energy-orb").textContent=C.energy;
+  var _eo=document.getElementById("energy-orb"); _eo.textContent=C.energy; _eo.setAttribute("aria-label", "Energia: "+C.energy);
   var bb=[];
   if(C.block>0) bb.push("Escudo: "+C.block);
   if(C.playerPoison>0) bb.push("Envenenado: "+C.playerPoison);
@@ -1737,8 +1763,8 @@ function renderCombat(){
   S.potions.forEach(function(pk, i){
     var p=POTIONS[pk];
     var b=document.createElement("button"); b.className="potion";
-    b.textContent=p.art+" "+p.name; b.title=p.text; b.disabled=!!C.over;
-    b.onclick=function(){ if(C.over) return; S.potions.splice(i,1); S.stats.potions++; C.fromPotion=(pk==="cura"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
+    b.textContent=p.art+" "+p.name; b.title=p.text; b.setAttribute("aria-label", p.name+": "+p.text); b.disabled=!!C.over;
+    b.onclick=function(){ if(C.over) return; S.potions.splice(i,1); S.stats.potions++; C.fromPotion=(pk==="cura"||pk==="vida"); p.use(); C.fromPotion=false; renderCombat(); updateTop(); };
     pot.appendChild(b);
   });
   var ca=document.getElementById("combat-allies");
@@ -1827,7 +1853,7 @@ function gainRelic(silent){
   if(avail.length===0) return;
   var r=pick(avail); S.relics.push(r);
   checkHallows();
-  if(!silent) return;
+  if(!silent){ toast("✦ Artefato obtido: <b>"+r.name+"</b> — "+r.text); return; }
   var note=document.createElement("p");
   note.className="sec-sub center"; note.style.marginTop="10px";
   note.innerHTML="✦ Artefato obtido: <strong>"+r.name+"</strong> — "+r.text;
@@ -1911,7 +1937,7 @@ function showShop(){
   var cards=rewardChoices(false);
   var potionKeys=Object.keys(POTIONS);
   var pk1=pick(potionKeys);
-  var html='<h2 class="sec-title">Beco Diagonal & Gringotes</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” E no fim da rua, o banco dos duendes guarda seu ouro rendendo. Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid">';
+  var html='<h2 class="sec-title">Beco Diagonal & Gringotes</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” E no fim da rua, o banco dos duendes guarda seu ouro rendendo. Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid" id="shop-main-grid">';
   cards.forEach(function(c,i){ var def=cardDef(c); var price=45+rnd(30); if(hasRelic("chave")) price=Math.floor(price*0.8); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+price+'">Comprar · <span class="price">'+price+' G</span></button></div>'; });
   var pp=30+rnd(15); if(hasRelic("chave")) pp=Math.floor(pp*0.8);
   html+='<div class="shop-item"><h4>'+POTIONS[pk1].art+" "+POTIONS[pk1].name+'</h4><p>'+POTIONS[pk1].text+'</p><button class="btn small" data-shop-potion="'+pk1+'" data-price="'+pp+'">Comprar · <span class="price">'+pp+' G</span></button></div>';
@@ -1931,7 +1957,7 @@ function showShop(){
   function buy(btn, fn){
     btn.onclick=function(){
       var price=parseInt(btn.getAttribute("data-price"),10);
-      if(S.gold<price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
+      if(S.gold<price){ toast("Sem Galeões suficientes — saque do cofre de Gringotes ou vença mais duelos."); return; }
       S.gold-=price;
       if(fn()===false){ S.gold+=price; btn.textContent="Nada pra remover"; btn.disabled=true; updateTop(); refreshBank(); return; }
       btn.textContent="Comprado ✓"; btn.disabled=true; updateTop(); refreshBank();
@@ -1953,7 +1979,7 @@ function showShop(){
   if(wandBtn) wandBtn.onclick=function(){ showWandShop(); };
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
-    if(idx<0) return false; /* sem carta removível, não cobra os 50 G */
+    if(idx<0 || S.deck.length<=5) return false; /* sem carta removível (ou baralho já no mínimo), não cobra os 50 G */
     S.deck.splice(idx,1);
   });
   document.getElementById("bank-dep").onclick=function(){ if(S.gold>=100){ S.gold-=100; S.bank+=100; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
@@ -1981,7 +2007,7 @@ function showWandShop(){
   body.innerHTML=html; show("scr-panel");
   body.querySelectorAll("[data-wandswap]").forEach(function(btn){
     btn.onclick=function(){
-      if(S.gold<WAND_SWAP_COST){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
+      if(S.gold<WAND_SWAP_COST){ toast("Sem Galeões suficientes para retocar a varinha."); return; }
       var parts=btn.getAttribute("data-wandswap").split(":");
       var oldMax=wandBonus().maxHp;
       S.gold-=WAND_SWAP_COST; S.wand[parts[0]]=parts[1];
@@ -2096,6 +2122,7 @@ function toast(msg){
 function unlock(id){
   if(ACH.unlocked[id]) return;
   ACH.unlocked[id]=true;
+  META.achUnlocked=META.achUnlocked||{}; META.achUnlocked[id]=true; saveMeta();
   saveGame();
   var a=null;
   ACHIEVEMENTS.forEach(function(x){ if(x.id===id) a=x; });
@@ -2105,8 +2132,8 @@ var ACH_FROM="scr-start";
 function showAch(from){ if(from) ACH_FROM=from; renderAch(); show("scr-ach"); }
 function renderAch(){
   var list=document.getElementById("ach-list"); list.innerHTML="";
-  var n=Object.keys(ACH.unlocked).length;
-  document.getElementById("ach-sub").textContent="Você desbloqueou "+n+" de "+ACHIEVEMENTS.length+" conquistas nesta sessão. As lendárias têm uma taxa de obtenção baixíssima — quase ninguém consegue.";
+  var n=ACHIEVEMENTS.filter(function(a){ return ACH.unlocked[a.id]; }).length;
+  document.getElementById("ach-sub").textContent="Você desbloqueou "+n+" de "+ACHIEVEMENTS.length+" conquistas — elas ficam salvas neste aparelho, mesmo entre descidas. As lendárias têm uma taxa de obtenção baixíssima — quase ninguém consegue.";
   var tierNames={comum:"Comum", rara:"Rara", epica:"Épica", lendaria:"Lendária"};
   ACHIEVEMENTS.forEach(function(a){
     var un=!!ACH.unlocked[a.id];
@@ -2158,6 +2185,7 @@ function openMap(nav){
     renderMarauder();
     content.style.display="block";
     startFootprints();
+    var _mc=document.getElementById("mm-close"); if(_mc) _mc.focus();
   }, 750);
 }
 function closeMap(){
@@ -2279,7 +2307,7 @@ function showHagrid(){
     var b=body.querySelector('[data-pet="'+k+'"]');
     if(!b) return;
     b.onclick=function(){
-      if(S.gold<PETS[k].cost){ b.textContent="Sem Galeões!"; b.disabled=true; return; }
+      if(S.gold<PETS[k].cost){ toast("Sem Galeões suficientes para adotar "+PETS[k].name+"."); return; }
       S.gold-=PETS[k].cost; S.pets.push(k);
       if(S.pets.length>=3) unlock("domador");
       updateTop(); showHagrid();
@@ -2303,7 +2331,7 @@ function showDA(){
     var b=body.querySelector('[data-ally="'+k+'"]');
     if(!b) return;
     b.onclick=function(){
-      if(S.gold<ALLIES[k].cost){ b.textContent="Sem Galeões!"; b.disabled=true; return; }
+      if(S.gold<ALLIES[k].cost){ toast("Sem Galeões suficientes para recrutar "+ALLIES[k].name+"."); return; }
       S.gold-=ALLIES[k].cost; S.allies.push(k);
       if(S.allies.length>=4) unlock("exercito");
       updateTop(); showDA();
@@ -2566,23 +2594,29 @@ document.getElementById("btn-again").onclick=function(){ PENDING_MODE="normal"; 
 document.getElementById("btn-marauder").onclick=function(){ openMap(true); };
 document.getElementById("btn-marauder-combat").onclick=function(){ openMap(false); };
 document.getElementById("mm-close").onclick=function(){ closeMap(); };
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape"){
+    var ov=document.getElementById("mm-overlay");
+    if(ov && ov.classList.contains("on")) closeMap();
+  }
+});
 document.getElementById("btn-ach-start").onclick=function(){ showAch("scr-start"); };
 document.getElementById("btn-ach-map").onclick=function(){ showAch("scr-map"); };
 document.getElementById("btn-ach-back").onclick=function(){ show(ACH_FROM); };
 
 /* ================= NOVOS MODOS: LIGAR BOTÕES ================= */
 document.querySelectorAll("#mode-seg .btn").forEach(function(b){
-  b.onclick=function(){ PENDING_MODE=b.getAttribute("data-mode"); document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.toggle("sel", x===b); }); toast(PENDING_MODE==="hard" ? "😤 Modo Difícil ligado: monstros com +50% de vida e +2 de dano. Agora escolha sua casa!" : "Modo Normal. Escolha sua casa para descer!"); };
+  b.onclick=function(){ PENDING_MODE=b.getAttribute("data-mode"); document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.toggle("sel", x===b); x.setAttribute("aria-pressed", x===b? "true":"false"); }); toast(PENDING_MODE==="hard" ? "😤 Modo Difícil ligado: monstros com +50% de vida e +2 de dano. Agora escolha sua casa!" : "Modo Normal. Escolha sua casa para descer!"); };
 });
 document.getElementById("btn-daily").onclick=function(){
   PENDING_MODE="daily";
-  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); });
+  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); x.setAttribute("aria-pressed","false"); });
   toast("📅 Desafio Diário de hoje: "+DAILY_MODS[dailyModIndex(todayStr())].name+"! Escolha sua casa (ou o Chapéu) para entrar na masmorra do dia.");
   window.scrollTo(0, document.querySelector(".houses").offsetTop-60);
 };
 document.getElementById("btn-rush").onclick=function(){
   PENDING_MODE="bosrush";
-  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); });
+  document.querySelectorAll("#mode-seg .btn").forEach(function(x){ x.classList.remove("sel"); x.setAttribute("aria-pressed","false"); });
   toast("☠ Chefão Rush armado: só os "+BOSSES.length+" chefões, um atrás do outro! Escolha sua casa para começar.");
   window.scrollTo(0, document.querySelector(".houses").offsetTop-60);
 };
@@ -2676,7 +2710,7 @@ function jingle(win){ if(!META.sound) return; var seq=win?[523,659,784,1046,1318
 function hatSound(){ if(!META.sound) return; [196,262,330,392].forEach(function(f,i){ tone(f,0.5,"triangle",0.1,i*0.16,f*1.02); }); setTimeout(function(){ [523,659,784].forEach(function(f,i){ tone(f,0.8,"sine",0.09,i*0.1); }); },3900); }
 var soundBtn=document.createElement("button");
 soundBtn.id="btn-sound";
-function refreshSoundBtn(){ soundBtn.textContent = META.sound? "🔊 Som ligado" : "🔇 Som desligado"; }
+function refreshSoundBtn(){ soundBtn.textContent = META.sound? "🔊 Som ligado" : "🔇 Som desligado"; soundBtn.setAttribute("aria-pressed", META.sound? "true":"false"); soundBtn.setAttribute("aria-label", META.sound? "Som ligado — toque para desligar" : "Som desligado — toque para ligar"); }
 soundBtn.onclick=function(){ META.sound=!META.sound; saveMeta(); refreshSoundBtn(); if(META.sound){ audioCtx(); startMusic(); tone(660,0.2,"sine",0.1,0); toast("🔊 Trilha e efeitos ligados."); } else { stopMusic(); toast("🔇 Som desligado."); } };
 document.body.appendChild(soundBtn);
 refreshSoundBtn();
@@ -2703,8 +2737,8 @@ var _rewardChoices=rewardChoices;
 rewardChoices=function(rareBoost){
   var out=_rewardChoices(rareBoost);
   var s=currentSeason();
-  if(s==="halloween" && Math.random()<0.5) out[0]=mkCard("abobora");
-  if(s==="natal" && Math.random()<0.5) out[0]=mkCard("neveEterna");
+  var seasonal = s==="halloween"? "abobora" : s==="natal"? "neveEterna" : null;
+  if(seasonal && Math.random()<0.5 && !out.slice(1).some(function(c){ return c.key===seasonal; })) out[0]=mkCard(seasonal);
   return out;
 };
 var _startCombatSeason=startCombat;
@@ -2747,7 +2781,7 @@ var STORY={
     ["Você","🧙","O bruxo da profecia","“É agora. Por Hogwarts — e por todos que ficaram pelo caminho.” Você ergue a varinha e a última porta se abre sozinha."]]
 };
 var dlgOverlay=document.createElement("div");
-dlgOverlay.className="dlg-overlay";
+dlgOverlay.className="dlg-overlay"; dlgOverlay.setAttribute("role","dialog"); dlgOverlay.setAttribute("aria-modal","true"); dlgOverlay.setAttribute("aria-label","Cena da história");
 dlgOverlay.innerHTML='<div class="dlg-box"><div class="dlg-who"><span class="art" id="dlg-art">🧙‍♂️</span><div><div class="nm" id="dlg-name">—</div><div class="rl" id="dlg-role">—</div></div></div><div class="dlg-text" id="dlg-text"></div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px"><span class="dlg-prog" id="dlg-prog"></span><span><button class="btn ghost small" id="dlg-skip">Pular cena</button> <button class="btn" id="dlg-next">Continuar ▸</button></span></div></div>';
 document.body.appendChild(dlgOverlay);
 var dlgState=null;
@@ -2829,7 +2863,7 @@ function showProfile(from){
    '<div class="stat floor"><div class="lbl">Mais longe</div><div class="val">andar '+META.bestFloor+' / 60</div></div>'+
    '<div class="stat"><div class="lbl">Melhor tempo</div><div class="val">'+fmtTime(META.fastestWin)+'</div></div>'+
    '<div class="stat"><div class="lbl">Feitiço favorito</div><div class="val" style="font-size:1.02rem">'+(fav? fav.name+" ("+fav.n+"×)" : "— jogue uma carta!")+'</div></div>'+
-   '<div class="stat"><div class="lbl">Conquistas</div><div class="val">'+Object.keys(ACH.unlocked).length+' / '+ACHIEVEMENTS.length+' · '+legendaryCount()+' lendária(s)</div></div>'+
+   '<div class="stat"><div class="lbl">Conquistas</div><div class="val">'+ACHIEVEMENTS.filter(function(a){ return ACH.unlocked[a.id]; }).length+' / '+ACHIEVEMENTS.length+' · '+legendaryCount()+' lendária(s)</div></div>'+
    '<div class="stat"><div class="lbl">Duelos com amigos</div><div class="val">'+META.stats.duels+'</div></div>'+
    '<div class="stat"><div class="lbl">Câmara Secreta vencida</div><div class="val">'+META.stats.chamberWins+'×</div></div>'+
    '</div>'+hubBackBtn();
@@ -2862,7 +2896,7 @@ function renderDeckBuilder(){
   var total=DB.cards.length;
   var html='<h2 class="sec-title">🃏 Monte o seu baralho</h2><p class="sec-sub">Escolha carta por carta, do zero: mínimo <b>10</b>, máximo <b>30</b> cartas (até 3 cópias de cada). Salve quantos baralhos quiser e escolha qual usar na próxima descida.</p>'+
   '<p class="sans" style="font-size:.9rem">Nome: <input id="db-name" class="codebox" style="width:auto; display:inline-block; padding:6px 10px" value="'+DB.name.replace(/"/g,"&quot;")+'"> · Total: <b id="db-total">'+total+'</b> cartas</p><div id="db-list">';
-  Object.keys(CARDS).forEach(function(k){
+  Object.keys(CARDS).filter(function(k){ return ["ecoFinal","dueloFinal","presa"].indexOf(k)<0; }).forEach(function(k){
     var d=CARDS[k]; var c=counts[k]||0;
     html+='<div class="db-row"><span style="font-size:1.3rem">'+d.art+'</span><div class="inf"><b>'+d.name+'</b> · custo '+d.cost+'<p>'+d.text+'</p></div><button class="btn ghost small" data-db="-1:'+k+'">−</button><span class="cnt">'+c+'</span><button class="btn small" data-db="1:'+k+'">+</button></div>';
   });
@@ -2926,7 +2960,7 @@ function showTrade(from){
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-trade]").forEach(function(b){ b.onclick=function(){
     var k=b.getAttribute("data-trade");
-    var code="MMTROCA."+btoa(k);
+    var code="MMTROCA."+btoa(k+":"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36));
     document.getElementById("trade-out").innerHTML='<div class="divider">seu código de troca</div><p class="sec-sub">Sua carta: <b>'+CARDS[k].name+'</b>. Mande este código pro seu amigo:</p><div class="codebox">'+code+'</div><div class="choices"><button class="btn small" id="trade-copy">📋 Copiar código</button><button class="btn small ghost" id="trade-wa">Enviar no WhatsApp</button></div>';
     document.getElementById("trade-copy").onclick=function(){ copyText(code); };
     document.getElementById("trade-wa").onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent("Troca de cartas — Masmorras Mágicas! Cola esse código na tela de Troca do jogo pra receber a minha carta: "+code),"_blank"); };
@@ -2934,13 +2968,16 @@ function showTrade(from){
   document.getElementById("trade-receive").onclick=function(){
     var code=(document.getElementById("trade-in").value||"").trim();
     var key=null;
-    try{ if(code.indexOf("MMTROCA.")===0) key=atob(code.slice(8)); }catch(e){}
+    try{ if(code.indexOf("MMTROCA.")===0) key=atob(code.slice(8)).split(":")[0]; }catch(e){}
     var res=document.getElementById("trade-result");
     if(!key || !CARDS[key]){ res.innerHTML='<p class="sec-sub" style="margin-top:10px">⚠️ Código inválido. Confira se copiou o código inteiro.</p>'; return; }
+    META.usedTradeCodes=META.usedTradeCodes||[];
+    if(META.usedTradeCodes.indexOf(code)>=0){ res.innerHTML='<p class="sec-sub" style="margin-top:10px">⚠️ Este código de troca já foi usado — cada código vale uma única vez. Peça um código novo pro seu amigo.</p>'; return; }
+    META.usedTradeCodes.push(code); if(META.usedTradeCodes.length>200) META.usedTradeCodes=META.usedTradeCodes.slice(-200); saveMeta();
     if(S && !S.finished){ S.deck.push(mkCard(key)); updateTop(); saveGame(); }
     else { var dk=META.decks.filter(function(d){ return d.name==="Cartas de trocas"; })[0]; if(!dk){ dk={name:"Cartas de trocas", cards: starterDeck().map(function(c){ return c.key; })}; META.decks.push(dk); } dk.cards.push(key); saveMeta(); }
-    var back = dups.length? pick(dups) : pick(Object.keys(CARDS).filter(function(k){ return k!=="avada"; }));
-    var backCode="MMTROCA."+btoa(back);
+    var back = dups.length? pick(dups) : pick(Object.keys(CARDS).filter(function(k){ return ["avada","ecoFinal","dueloFinal","presa"].indexOf(k)<0; }));
+    var backCode="MMTROCA."+btoa(back+":"+Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36));
     res.innerHTML='<p class="sec-sub" style="margin-top:10px">🎉 Você recebeu <b>'+CARDS[key].name+'</b> '+(S&&!S.finished?"— já está no seu baralho desta descida!":"— guardada no baralho “Cartas de trocas”.")+'</p><p class="sec-sub">Pra completar a troca, mande de volta este código com a sua carta <b>'+CARDS[back].name+'</b>:</p><div class="codebox">'+backCode+'</div><div class="choices"><button class="btn small" id="trade-copy2">📋 Copiar código de volta</button></div>';
     var c2=document.getElementById("trade-copy2"); if(c2) c2.onclick=function(){ copyText(backCode); };
     tone(784,0.3,"sine",0.1,0); tone(1046,0.4,"sine",0.1,0.12);
@@ -2970,7 +3007,7 @@ function shareVictoryCard(title, subtitle, lines){
   x.fillText("Jogo de cartas e dados numa masmorra bruxa · 60 andares",450,1060);
   var url=cv.toDataURL("image/png");
   var modal=document.createElement("div");
-  modal.className="share-modal on";
+  modal.className="share-modal on"; modal.setAttribute("role","dialog"); modal.setAttribute("aria-modal","true"); modal.setAttribute("aria-label","Cartão de vitória");
   modal.innerHTML='<div class="share-box"><h2 class="sec-title center" style="color:var(--gold2)">Seu cartão de vitória</h2><p class="sec-sub center">Pronto pra postar no Instagram ou mandar no WhatsApp!</p><img src="'+url+'" alt="Cartão de vitória do Masmorras Mágicas"><div class="choices"><a class="btn" href="'+url+'" download="masmorras-magicas-vitoria.png" style="text-decoration:none">⬇ Baixar imagem</a><button class="btn ghost" id="sh-wa">WhatsApp</button><button class="btn ghost" id="sh-close">Fechar</button></div></div>';
   document.body.appendChild(modal);
   jingle(true);
@@ -3016,7 +3053,7 @@ function startDuel(keysA, keysB){
 function duelLog(m){ DUEL.log.push(m); if(DUEL.log.length>7) DUEL.log.shift(); }
 function duelPassScreen(){
   var p=DUEL.players[DUEL.active];
-  var ov=document.createElement("div"); ov.className="pass-overlay on";
+  var ov=document.createElement("div"); ov.className="pass-overlay on"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true");
   ov.innerHTML='<div><div style="font-size:3rem">🪄</div><h2 class="sec-title">Vez de '+p.name+'</h2><p class="sec-sub">Passe o aparelho para <b>'+p.name+'</b>. O outro jogador, sem espiar a mão!</p><button class="btn" style="font-size:1.05rem; padding:12px 22px">Sou '+p.name+' — mostrar minhas cartas</button></div>';
   document.body.appendChild(ov);
   ov.querySelector("button").onclick=function(){ ov.remove(); renderDuel(); };
@@ -3029,7 +3066,7 @@ function renderDuel(){
     html+='<div class="duel-p'+(isA?" active":"")+'"><h3>'+(isA?"🪄 ":"🎩 ")+p.name+' <span class="sans" style="font-size:.8rem; color:var(--muted)">'+p.hp+' / '+p.maxHp+' de vida'+(p.block?" · Escudo "+p.block:"")+(p.poison?" · Veneno "+p.poison:"")+'</span></h3><div class="hpbar"><div style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></div></div>'+(isA?'<p class="sans" style="font-size:.85rem; margin-top:6px">Energia: <b>'+p.energy+'</b> · Compra: '+p.deck.length+' · Descarte: '+p.discard.length+'</p>':'<p class="sans" style="font-size:.85rem; margin-top:6px">Cartas na mão: '+p.hand.length+'</p>')+'</div>';
   });
   html+='<div class="duel-hand">';
-  a.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-duel="'+i+'" '+(d.cost>a.energy||DUEL.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  a.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-duel="'+i+'" '+(d.cost>a.energy||DUEL.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
   html+='</div><div class="log" style="height:96px; margin-top:10px">'+DUEL.log.map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="duel-end" '+(DUEL.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="duel-quit">Desistir</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-duel]").forEach(function(btn){ btn.onclick=function(){ duelPlayCard(parseInt(btn.getAttribute("data-duel"),10)); }; });
@@ -3043,9 +3080,9 @@ function duelPlayCard(i){
   if(!d || d.cost>a.energy) return;
   a.energy-=d.cost; a.hand.splice(i,1); a.discard.push(c);
   spellSound(c.key);
-  if(d.dmg){ var roll=rollDie(6); var dmg=d.dmg+roll-(a.weak||0); if(roll===6) dmg*=2; var absorbed=Math.min(b.block,dmg); b.block-=absorbed; dmg-=absorbed; b.hp-=dmg; duelLog(a.name+" conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span> em "+b.name+"."); if(d.poison){ b.poison=(b.poison||0)+d.poison; } if(d.weak) b.weakNext=d.weak; if(d.execute && b.hp>0 && b.hp<=16){ b.hp=0; duelLog("<b>Avada Kedavra!</b> "+b.name+" é destruído!"); } if(d.all){ /* duelo é 1x1: alvo único */ } }
-  if(d.block){ a.block+=d.block; duelLog(a.name+" ganha "+d.block+" de Escudo."); }
-  if(d.heal){ var r=Math.min(d.heal,a.maxHp-a.hp); a.hp+=r; duelLog(a.name+" cura "+r+" de vida."); }
+  if(d.dmg){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll-(a.weak||0); if(roll===6) dmg*=2; var absorbed=Math.min(b.block,dmg); b.block-=absorbed; dmg-=absorbed; b.hp-=dmg; duelLog(a.name+" conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span> em "+b.name+"."); if(d.poison){ b.poison=(b.poison||0)+d.poison; } if(d.weak) b.weakNext=d.weak; if(d.execute && b.hp>0 && b.hp<=effVal(c,"dmg")){ b.hp=0; duelLog("<b>Avada Kedavra!</b> "+b.name+" é destruído!"); } if(d.all){ /* duelo é 1x1: alvo único */ } }
+  if(d.block){ a.block+=effVal(c,"block"); duelLog(a.name+" ganha "+effVal(c,"block")+" de Escudo."); }
+  if(d.heal){ var r=Math.min(effVal(c,"heal"),a.maxHp-a.hp); a.hp+=r; duelLog(a.name+" cura "+r+" de vida."); }
   if(d.draw){ duelDraw(a,d.draw); duelLog(a.name+" compra "+d.draw+" carta(s)."); }
   if(d.energy){ a.energy+=d.energy; }
   if(d.stun){ b.stunned=true; duelLog(b.name+" foi petrificado e perderá o próximo turno!"); }
@@ -3072,7 +3109,7 @@ function duelEndTurn(){
   var p=DUEL.players[DUEL.active];
   p.energy=3; p.block=0; p.weak=p.weakNext||0; p.weakNext=0;
   if(p.poison>0){ p.hp-=p.poison; duelLog(p.name+" sofre "+p.poison+" de veneno."); p.poison--; if(p.hp<=0){ DUEL.active=1-DUEL.active; duelCheckEnd(); return; } }
-  if(p.stunned){ p.stunned=false; duelLog(p.name+" está petrificado e perde o turno."); DUEL.active=1-DUEL.active; DUEL.turn++; var q=DUEL.players[DUEL.active]; q.energy=3; q.block=0; duelDraw(q,5); duelPassScreen(); return; }
+  if(p.stunned){ p.stunned=false; duelLog(p.name+" está petrificado e perde o turno."); DUEL.active=1-DUEL.active; DUEL.turn++; var q=DUEL.players[DUEL.active]; q.energy=3; q.block=0; q.weak=q.weakNext||0; q.weakNext=0; if(q.poison>0){ q.hp-=q.poison; duelLog(q.name+" sofre "+q.poison+" de veneno."); q.poison--; if(q.hp<=0){ DUEL.active=1-DUEL.active; duelCheckEnd(); return; } } duelDraw(q,5); duelPassScreen(); return; }
   duelDraw(p,5);
   duelPassScreen();
 }
@@ -3092,7 +3129,7 @@ showHagrid=function(){
           var div=document.createElement("div");
           div.className="shop-item"; div.style.borderColor="var(--gold)";
           div.innerHTML='<h4>🌟 '+p.art+" "+p.name+'</h4><p><b>APARIÇÃO RARA!</b> '+p.text+' Criaturas assim quase nunca aparecem — pode sumir na próxima visita.</p><button class="btn small">Adotar · <span class="price">'+p.cost+' G</span></button>';
-          div.querySelector("button").onclick=function(){ if(S.gold<p.cost){ this.textContent="Sem Galeões!"; this.disabled=true; return; } S.gold-=p.cost; S.pets.push(k); updateTop(); toast("🌟 Pet lendário adotado: <b>"+p.name+"</b>!"); showHagrid(); };
+          div.querySelector("button").onclick=function(){ if(S.gold<p.cost){ toast("Sem Galeões suficientes para adotar "+p.name+"."); return; } S.gold-=p.cost; S.pets.push(k); updateTop(); toast("🌟 Pet lendário adotado: <b>"+p.name+"</b>!"); showHagrid(); };
           grid.appendChild(div);
         }
       }
@@ -3119,7 +3156,7 @@ function chamberNextFoe(){
   if(CH.step>=CHAMBER_FOES.length){ chamberVictory(); return; }
   var base=CHAMBER_FOES[CH.step];
   CH.foe={name:base.name, art:base.art, hp:base.hp, maxHp:base.hp, poison:0, weak:0};
-  CH.energy=3; CH.block=0; CH.hand=[]; CH.discard=CH.discard.concat([]);
+  CH.energy=3; CH.block=0; CH.discard=CH.discard.concat(CH.hand); CH.hand=[];
   chamberDraw(5);
   CH.log.push("🐍 Câmara Secreta — guardião "+(CH.step+1)+" de "+CHAMBER_FOES.length+": <b>"+base.name+"</b> surge!");
   renderChamber();
@@ -3131,7 +3168,7 @@ function renderChamber(){
   var html='<h2 class="sec-title">🐍 A Câmara Secreta</h2><p class="sec-sub">Uma masmorra dentro da masmorra. Guardião '+(CH.step+1)+' de '+CHAMBER_FOES.length+' · Sua vida: <b>'+S.hp+' / '+S.maxHp+'</b> (vale a da descida — morra aqui, morre lá).</p>'+
   '<div class="enemy-zone"><div class="enemy boss"><div class="art">'+f.art+'</div><h3>'+f.name+'</h3><div class="ehp"><div style="width:'+Math.max(0,f.hp/f.maxHp*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,f.hp)+' / '+f.maxHp+' de vida</div>'+(f.poison?'<div class="status-row"><span class="chip bad">Veneno '+f.poison+'</span></div>':"")+'</div></div>'+
   '<p class="sans" style="text-align:center; margin-top:10px">Energia: <b>'+CH.energy+'</b> · Escudo: '+CH.block+' · Compra: '+CH.deck.length+'</p><div class="duel-hand">';
-  CH.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-ch="'+i+'" '+(d.cost>CH.energy||CH.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  CH.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-ch="'+i+'" '+(d.cost>CH.energy||CH.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
   html+='</div><div class="log" style="height:96px; margin-top:10px">'+CH.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="ch-end">Encerrar turno</button><button class="btn ghost" id="ch-flee">Fugir da Câmara</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-ch]").forEach(function(b){ b.onclick=function(){ chamberPlay(parseInt(b.getAttribute("data-ch"),10)); }; });
@@ -3145,9 +3182,9 @@ function chamberPlay(i){
   spellSound(c.key);
   META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
   var f=CH.foe;
-  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=d.dmg+roll; if(roll===6) dmg*=2; t.hp-=dmg; CH.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison=(t.poison||0)+d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=16) t.hp=0; }); }
-  if(d.block){ CH.block+=d.block; CH.log.push("Escudo: +"+d.block+"."); }
-  if(d.heal){ var r=Math.min(d.heal,S.maxHp-S.hp); S.hp+=r; CH.log.push("Você cura "+r+" de vida."); }
+  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll; if(roll===6) dmg*=2; t.hp-=dmg; CH.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison=(t.poison||0)+d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=effVal(c,"dmg")) t.hp=0; }); }
+  if(d.block){ CH.block+=effVal(c,"block"); CH.log.push("Escudo: +"+effVal(c,"block")+"."); }
+  if(d.heal){ var r=Math.min(effVal(c,"heal"),S.maxHp-S.hp); S.hp+=r; CH.log.push("Você cura "+r+" de vida."); }
   if(d.draw) chamberDraw(d.draw);
   if(d.energy) CH.energy+=d.energy;
   if(d.stun){ f.stunned=true; CH.log.push(f.name+" petrificado!"); }
@@ -3187,10 +3224,11 @@ function chamberVictory(){
    ============================================================ */
 var _playCardOrig=playCard;
 playCard=function(idx){
-  var before=C? C.hand.length:0; var key=(C&&C.hand[idx])? C.hand[idx].key:null;
+  var cardObj=(C&&C.hand[idx])? C.hand[idx]:null; var key=cardObj? cardObj.key:null;
+  var discardBefore=C? C.discard.length:0;
   _playCardOrig(idx);
   try{
-    if(key && C && C.hand.length<before){ spellSound(key); META.stats.totalCards++; META.stats.cardsPlayed[key]=(META.stats.cardsPlayed[key]||0)+1; saveMeta(); }
+    if(key && C && (C.discard.length>discardBefore || C.hand.indexOf(cardObj)<0)){ spellSound(key); META.stats.totalCards++; META.stats.cardsPlayed[key]=(META.stats.cardsPlayed[key]||0)+1; saveMeta(); }
   }catch(e){}
 };
 var _combatWinOrig=combatWin;
@@ -3240,13 +3278,13 @@ showMap=function(){
     document.getElementById("wz-wardrobe").onclick=function(){ showWardrobe("scr-map"); };
     if(!S.chamberDone && !document.getElementById("chamber-secret-btn")){
       var cb=document.createElement("button");
-      cb.id="chamber-secret-btn"; cb.className="chamber-btn"; cb.textContent="🐍"; cb.title="…?";
+      cb.id="chamber-secret-btn"; cb.className="chamber-btn"; cb.textContent="🐍"; cb.title="…?"; cb.setAttribute("aria-label","Uma entrada secreta sussurra aqui");
       cb.onclick=function(){ enterChamber(); };
       var title=document.getElementById("map-title"); if(title) title.appendChild(cb);
     }
     if(!S.storySeen) S.storySeen={};
     var act=actOf(S.floor).n;
-    if(!S.storySeen[act]){ S.storySeen[act]=true; saveGame(); setTimeout(function(){ playStory(act); }, 350); }
+    if(!S.storySeen[act]){ S.storySeen[act]=true; saveGame(); setTimeout(function(){ if(document.getElementById("scr-map").classList.contains("on")) playStory(act); else if(S){ S.storySeen[act]=false; saveGame(); } }, 350); }
   }catch(e){}
 };
 var _endGameOrig=endGame;
@@ -3254,7 +3292,8 @@ endGame=function(won){
   _endGameOrig(won);
   try{
     var panel=document.querySelector("#scr-end .panel");
-    if(panel && !document.getElementById("btn-share-end")){
+    var _oldShare=document.getElementById("btn-share-end"); if(_oldShare) _oldShare.remove();
+    if(panel){
       var b=document.createElement("button");
       b.className="btn ghost"; b.id="btn-share-end"; b.style.marginRight="8px";
       b.textContent= won? "📸 Compartilhar a vitória" : "📸 Compartilhar o resultado";
@@ -3437,11 +3476,11 @@ function spellFX(key){
 }
 var _playCard2=playCard;
 playCard=function(idx){
-  var key=(C&&C.hand[idx])? C.hand[idx].key:null;
-  var before=C? C.hand.length:0;
+  var cardObj=(C&&C.hand[idx])? C.hand[idx]:null; var key=cardObj? cardObj.key:null;
+  var discardBefore=C? C.discard.length:0;
   _playCard2(idx);
   try{
-    if(key && C && C.hand.length<before){
+    if(key && C && (C.discard.length>discardBefore || C.hand.indexOf(cardObj)<0)){
       spellFX(key);
       missionAdd("cards",1);
       if(S && S.tutorial && S.tutStep===2){ S.tutStep=3; tutShow("Isso — Energia gasta e recuperada","Viu? A carta custou Energia (a bolha azul). No começo de cada turno sua Energia volta ao máximo — então gaste sem medo, mas gaste na ordem certa: escudo e contra-feitiço antes do ataque final. Quando não der pra jogar mais nada, toque em <b>Encerrar turno</b> e o inimigo age."); }
@@ -3451,7 +3490,7 @@ playCard=function(idx){
 
 /* ---------- TUTORIAL INTERATIVO (Dumbledore, andares 1–3) ---------- */
 var tutBox=document.createElement("div");
-tutBox.id="tut-box";
+tutBox.id="tut-box"; tutBox.setAttribute("role","status");
 tutBox.innerHTML='<div class="who"><span class="art">🧙‍♂️</span><div><h3 id="tut-title">Alvo Dumbledore</h3><div class="sans" style="font-size:.7rem; color:var(--muted); letter-spacing:.1em; text-transform:uppercase">Diretor de Hogwarts · seu guia</div></div></div><p id="tut-text"></p><div class="row"><button class="btn" id="tut-ok">Entendi ▸</button><button class="btn ghost small" id="tut-skip">Pular tutorial</button></div>';
 document.body.appendChild(tutBox);
 function tutShow(title, text){
@@ -3609,7 +3648,7 @@ function addDailyShop(){
   sec.querySelectorAll("[data-deal]").forEach(function(btn){
     btn.onclick=function(){
       var i=parseInt(btn.getAttribute("data-deal"),10); var d=deals[i];
-      if(S.gold<d.price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
+      if(S.gold<d.price){ toast("Sem Galeões suficientes para esta oferta do dia."); return; }
       S.gold-=d.price;
       if(d.type==="card") S.deck.push(mkCard(d.key));
       else if(d.type==="potion") S.potions.push(d.key);
@@ -3626,13 +3665,13 @@ showShop=function(){
   _showShop2();
   try{
     addDailyShop();
-    var grid=document.querySelector("#panel-body .shop-grid");
+    var grid=document.getElementById("shop-main-grid") || document.querySelector("#panel-body .shop-grid");
     if(grid){
       var forge=document.createElement("div");
       forge.className="shop-item"; forge.style.borderColor="var(--gold)";
       forge.innerHTML='<h4>✨ Forja Dourada</h4><p>Doura <b>uma carta aleatória</b> do seu baralho: versão dourada causa 50% a mais de dano, escudo e cura — pra sempre nesta descida.</p><button class="btn small">Dourar · <span class="price">150 G</span></button>';
       forge.querySelector("button").onclick=function(){
-        if(S.gold<150){ this.textContent="Sem Galeões!"; this.disabled=true; return; }
+        if(S.gold<150){ toast("Sem Galeões suficientes para a Forja Dourada (150 G)."); return; }
         var cand=S.deck.filter(function(c){ return !c.gold; });
         if(!cand.length){ this.textContent="Tudo já é dourado!"; this.disabled=true; return; }
         S.gold-=150; var c=pick(cand); c.gold=true; updateTop(); saveGame();
@@ -3892,7 +3931,7 @@ showMap=function(){
     var actSeen = S.storySeen && S.storySeen[actOf(S.floor).n];
     if(!S.roomUsed && actSeen && S.floor>2 && S.hp>0 && S.hp<=Math.ceil(S.maxHp*0.3)){
       S.roomUsed=true; saveGame();
-      setTimeout(function(){ if(S && !S.finished && S.hp>0) showRoomOfRequirement(); }, 500);
+      setTimeout(function(){ if(S && !S.finished && S.hp>0 && document.getElementById("scr-map").classList.contains("on")) showRoomOfRequirement(); else if(S){ S.roomUsed=false; saveGame(); } }, 500);
     }
   }catch(e){}
 };
@@ -3931,7 +3970,7 @@ function renderQD(){
   var html='<h2 class="sec-title">⚔️ Duelo de Varinhas — turno '+QD.turn+'</h2>'+
   '<div class="enemy-zone"><div class="enemy"><div class="art">🎩</div><h3>'+QD.foe+'</h3><div class="ehp"><div style="width:'+Math.max(0,QD.foeHp/QD.foeMax*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,QD.foeHp)+' / '+QD.foeMax+' de vida'+(QD.foeBlock?' · Escudo '+QD.foeBlock:"")+(QD.foePoison?' · Veneno '+QD.foePoison:"")+'</div></div></div>'+
   '<p class="sans" style="text-align:center; margin-top:10px">Você: <b>'+Math.max(0,QD.hp)+' / '+QD.maxHp+'</b> de vida · Escudo '+QD.block+' · Energia: <b>'+QD.energy+'</b> · Compra: '+QD.deck.length+'</p><div class="duel-hand">';
-  QD.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-qdp="'+i+'" '+(d.cost>QD.energy||QD.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  QD.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-qdp="'+i+'" '+(d.cost>QD.energy||QD.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
   html+='</div><div class="log" style="height:96px; margin-top:10px">'+QD.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="qd-end" '+(QD.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="qd-quit">Desistir</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-qdp]").forEach(function(b){ b.onclick=function(){ qdPlay(parseInt(b.getAttribute("data-qdp"),10)); }; });
@@ -3944,9 +3983,9 @@ function qdPlay(i){
   if(!d || d.cost>QD.energy || QD.over) return;
   QD.energy-=d.cost; QD.hand.splice(i,1); QD.discard.push(c);
   spellSound(c.key); spellFX(c.key);
-  if(d.dmg){ var roll=rollDie(6); var dmg=(c.gold? Math.ceil(d.dmg*1.5):d.dmg)+roll; if(roll===6) dmg*=2; var ab=Math.min(QD.foeBlock,dmg); QD.foeBlock-=ab; dmg-=ab; QD.foeHp-=dmg; QD.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) QD.foePoison+=d.poison; if(d.weak) QD.foeWeak=d.weak; if(d.execute && QD.foeHp>0 && QD.foeHp<=16) QD.foeHp=0; }
-  if(d.block){ QD.block+=d.block; QD.log.push("Escudo: +"+d.block+"."); }
-  if(d.heal){ var r=Math.min(d.heal,QD.maxHp-QD.hp); QD.hp+=r; QD.log.push("Você cura "+r+" de vida."); }
+  if(d.dmg){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll; if(roll===6) dmg*=2; var ab=Math.min(QD.foeBlock,dmg); QD.foeBlock-=ab; dmg-=ab; QD.foeHp-=dmg; QD.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) QD.foePoison+=d.poison; if(d.weak) QD.foeWeak=d.weak; if(d.execute && QD.foeHp>0 && QD.foeHp<=effVal(c,"dmg")) QD.foeHp=0; }
+  if(d.block){ QD.block+=effVal(c,"block"); QD.log.push("Escudo: +"+effVal(c,"block")+"."); }
+  if(d.heal){ var r=Math.min(effVal(c,"heal"),QD.maxHp-QD.hp); QD.hp+=r; QD.log.push("Você cura "+r+" de vida."); }
   if(d.draw) qdDraw(d.draw);
   if(d.energy) QD.energy+=d.energy;
   if(d.stun){ QD.foeStunned=true; QD.log.push(QD.foe+" petrificado(a)!"); }
@@ -4006,7 +4045,7 @@ function startCoop(keysA, keysB){
 }
 function coopPass(){
   var p=COOP.players[COOP.active];
-  var ov=document.createElement("div"); ov.className="pass-overlay on";
+  var ov=document.createElement("div"); ov.className="pass-overlay on"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true");
   ov.innerHTML='<div><div style="font-size:3rem">🤝</div><h2 class="sec-title">Vez de '+p.name+'</h2><p class="sec-sub">Passe o aparelho para <b>'+p.name+'</b> — o monstro não espera!</p><button class="btn" style="font-size:1.05rem; padding:12px 22px">Sou '+p.name+' — jogar</button></div>';
   document.body.appendChild(ov);
   ov.querySelector("button").onclick=function(){ ov.remove(); renderCoop(); };
@@ -4020,7 +4059,7 @@ function renderCoop(){
     html+='<div class="duel-p'+(isA?" active":"")+'"><h3>'+(isA?"🪄 ":"🎩 ")+p.name+(p.out?' <span class="chip bad">Caído</span>':'')+' <span class="sans" style="font-size:.8rem; color:var(--muted)">'+Math.max(0,p.hp)+' / '+p.maxHp+' de vida'+(p.block?" · Escudo "+p.block:"")+(p.poison?" · Veneno "+p.poison:"")+'</span></h3><div class="hpbar"><div style="width:'+Math.max(0,p.hp/p.maxHp*100)+'%"></div></div>'+(isA?'<p class="sans" style="font-size:.85rem; margin-top:6px">Energia: <b>'+p.energy+'</b> · Compra: '+p.deck.length+'</p>':'<p class="sans" style="font-size:.85rem; margin-top:6px">Cartas na mão: '+p.hand.length+'</p>')+'</div>';
   });
   html+='<div class="duel-hand">';
-  a.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-coop="'+i+'" '+(d.cost>a.energy||COOP.over||a.out?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  a.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-coop="'+i+'" '+(d.cost>a.energy||COOP.over||a.out?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
   html+='</div><div class="log" style="height:96px; margin-top:10px">'+COOP.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="coop-end" '+(COOP.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="coop-quit">Desistir</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-coop]").forEach(function(b){ b.onclick=function(){ coopPlay(parseInt(b.getAttribute("data-coop"),10)); }; });
@@ -4035,9 +4074,9 @@ function coopPlay(i){
   a.energy-=d.cost; a.hand.splice(i,1); a.discard.push(c);
   spellSound(c.key); spellFX(c.key);
   META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
-  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=(c.gold? Math.ceil(d.dmg*1.5):d.dmg)+roll-(a.weak||0); if(roll===6) dmg*=2; t.hp-=dmg; COOP.log.push(a.name+" conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison+=d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=16) t.hp=0; }); }
-  if(d.block){ a.block+=d.block; COOP.log.push(a.name+" ganha "+d.block+" de Escudo."); }
-  if(d.heal){ var r=Math.min(d.heal,a.maxHp-a.hp); a.hp+=r; COOP.log.push(a.name+" cura "+r+" de vida."); }
+  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll-(a.weak||0); if(roll===6) dmg*=2; t.hp-=dmg; COOP.log.push(a.name+" conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison+=d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=effVal(c,"dmg")) t.hp=0; }); }
+  if(d.block){ a.block+=effVal(c,"block"); COOP.log.push(a.name+" ganha "+effVal(c,"block")+" de Escudo."); }
+  if(d.heal){ var r=Math.min(effVal(c,"heal"),a.maxHp-a.hp); a.hp+=r; COOP.log.push(a.name+" cura "+r+" de vida."); }
   if(d.draw) coopDraw(a,d.draw);
   if(d.energy) a.energy+=d.energy;
   if(d.stun){ f.stunned=true; COOP.log.push(f.name+" petrificado!"); }
@@ -4192,7 +4231,7 @@ function showA11y(from){
   openHub(from);
   function row(key, title, desc){
     var on=META.a11y[key];
-    return '<div class="db-row"><div class="inf"><b>'+title+'</b><p>'+desc+'</p></div><button class="btn '+(on?"":"ghost")+' small" data-a11y="'+key+'">'+(on?"Ligado ✓":"Desligado")+'</button></div>';
+    return '<div class="db-row"><div class="inf"><b>'+title+'</b><p>'+desc+'</p></div><button class="btn '+(on?"":"ghost")+' small" data-a11y="'+key+'" aria-pressed="'+(on?"true":"false")+'">'+(on?"Ligado ✓":"Desligado")+'</button></div>';
   }
   document.getElementById("hub-body").innerHTML='<h2 class="sec-title">🔠 Acessibilidade</h2><p class="sec-sub">Ajustes de leitura e contraste — valem na hora e ficam salvos neste aparelho.</p>'+
    row("large","Texto maior","Aumenta o tamanho das letras do jogo inteiro, inclusive o texto das cartas.")+
@@ -4221,8 +4260,13 @@ function showBackup(from){
       if(data.s){ var chk=JSON.parse(data.s); if(!chk || !chk.S || typeof chk.S!=="object") throw new Error("save invalido"); }
       if(data.m){ var chkm=JSON.parse(data.m); if(!chkm || typeof chkm!=="object") throw new Error("meta invalida"); }
       if(data.s) localStorage.setItem(SAVE_KEY, data.s); else localStorage.removeItem(SAVE_KEY);
-      if(data.m){ localStorage.setItem(META_KEY, data.m); META=JSON.parse(data.m); sanitizeMeta(); }
-      if(data.s){ var sv=JSON.parse(data.s); if(sv && sv.unlocked) ACH.unlocked=sv.unlocked; }
+      if(data.m){ localStorage.setItem(META_KEY, data.m); META=JSON.parse(data.m); sanitizeMeta(); saveMeta(); }
+      if(data.s){ var sv=JSON.parse(data.s); if(sv && sv.unlocked) ACH.unlocked=Object.assign({}, ACH.unlocked, META.achUnlocked||{}, sv.unlocked); }
+      else ACH.unlocked=Object.assign({}, ACH.unlocked, META.achUnlocked||{});
+      /* a descida em memória é a antiga: limpa pra ela não sobrescrever
+         o save importado no próximo salvamento automático */
+      S=null; C=null;
+      document.getElementById("topbar").style.display="none";
       applyA11y(); applySeasonVisual(); refreshStartMeta(); refreshHub(); updOffline();
       res.innerHTML='<p class="sec-sub" style="margin-top:10px">✅ <b>Save restaurado!</b> Se havia uma descida em andamento, o botão “Continuar a descida” na tela inicial já a encontrou.</p>';
       toast("💾 Backup importado com sucesso!");
@@ -4242,7 +4286,8 @@ endGame=function(won){
       document.getElementById("end-text").textContent="Sem Horcruxes, não há onde a alma dele se esconder. Voldemort cai de joelhos antes do último feitiço — e, pela primeira vez, tem medo. A masmorra inteira acende as tochas sozinha: você não só venceu o Lorde das Trevas, você apagou o caminho de volta dele. Final alternativo desbloqueado pelas 7 Horcruxes destruídas.";
     }
     var panel=document.querySelector("#scr-end .panel");
-    if(panel && !document.getElementById("end-full-stats")){
+    var _oldStats=document.getElementById("end-full-stats"); if(_oldStats) _oldStats.remove();
+    if(panel){
       var secs=Math.max(1, Math.round((Date.now()-(S.startedAt||Date.now()))/1000));
       var rows=[
         ["Tempo de descida", fmtTime(secs)],
@@ -4376,6 +4421,11 @@ enterRoom=function(kind){
   if(kind==="dueltourn"){ showDuelTournament(true); return; }
   _enterRoom6(kind);
 };
+function hubRoomGate(){
+  if(!S || S.finished) return false;
+  if(S.hubRoomFloor===S.floor){ toast("🦉 As salas especiais do painel só abrem <b>uma vez por andar</b> — desça um andar (ou ache a porta delas na masmorra) pra visitar de novo."); return false; }
+  S.hubRoomFloor=S.floor; saveGame(); return true;
+}
 function leaveSpecialRoom(fromDoor){
   if(fromDoor){ advanceFloor(); }
   else if(S && !S.finished){ showMap(); }
@@ -4391,16 +4441,25 @@ var OWL_MISSIONS=[
   {type:"kills", need:5, text:"Derrote 5 criaturas da masmorra", rewardGold:160},
   {type:"combats", need:3, text:"Vença 3 combates", rewardGold:180}
 ];
+var OWL_GIFTS={
+  ouro:{label:"50 Galeões num saquinho de couro", run:function(){ S.gold+=50; S.goldEarned+=50; return "+50 Galeões no seu bolso!"; }},
+  felix:{label:"uma Felix Felicis enrolada num pergaminho", run:function(){ addPotion("felix"); return "A poção Felix Felicis entrou no seu bolso!"; }},
+  ingrediente:{label:"um ingrediente raro para a bancada", run:function(){ var k=pick(Object.keys(INGREDIENTS)); S.ingredients=S.ingredients||{}; S.ingredients[k]=(S.ingredients[k]||0)+2; return "Você ganhou 2× "+INGREDIENTS[k].art+" "+INGREDIENTS[k].name+"!"; }},
+  carta:{label:"um feitiço enrolado com uma fita preta", run:function(){ var k=pick(CARD_POOL); S.deck.push(mkCard(k)); return "A carta "+CARDS[k].name+" entrou no seu baralho!"; }}
+};
+function owlGiftFor(L){
+  /* cartas salvas em versões antigas perdiam a função do presente no
+     JSON — recupera pelo id ou pelo rótulo, nunca trava a tela */
+  if(L.giftId && OWL_GIFTS[L.giftId]) return OWL_GIFTS[L.giftId];
+  var label=(L.gift && L.gift.label) || L.giftLabel || "";
+  var ids=Object.keys(OWL_GIFTS);
+  for(var i=0;i<ids.length;i++){ if(OWL_GIFTS[ids[i]].label===label) return OWL_GIFTS[ids[i]]; }
+  return OWL_GIFTS.ouro;
+}
 function owlNewLetter(){
   if(Math.random()<0.5){
-    var gifts=[
-      {label:"50 Galeões num saquinho de couro", run:function(){ S.gold+=50; S.goldEarned+=50; return "+50 Galeões no seu bolso!"; }},
-      {label:"uma Felix Felicis enrolada num pergaminho", run:function(){ addPotion("felix"); return "A poção Felix Felicis entrou no seu bolso!"; }},
-      {label:"um ingrediente raro para a bancada", run:function(){ var k=pick(Object.keys(INGREDIENTS)); S.ingredients=S.ingredients||{}; S.ingredients[k]=(S.ingredients[k]||0)+2; return "Você ganhou 2× "+INGREDIENTS[k].art+" "+INGREDIENTS[k].name+"!"; }},
-      {label:"um feitiço enrolado com uma fita preta", run:function(){ var k=pick(CARD_POOL); S.deck.push(mkCard(k)); return "A carta "+CARDS[k].name+" entrou no seu baralho!"; }}
-    ];
-    var g=pick(gifts);
-    return {kind:"gift", gift:g, sender:pick(["um remetente sem nome","H.","um amigo que não assina","a coruja mais velha de Hogwarts"])};
+    var gid=pick(Object.keys(OWL_GIFTS));
+    return {kind:"gift", giftId:gid, giftLabel:OWL_GIFTS[gid].label, sender:pick(["um remetente sem nome","H.","um amigo que não assina","a coruja mais velha de Hogwarts"])};
   }
   var m=pick(OWL_MISSIONS);
   return {kind:"mission", mission:{type:m.type, need:m.need, prog:0, text:m.text, rewardGold:m.rewardGold}, sender:pick(["um remetente sem nome","H.","um amigo que não assina","a coruja mais velha de Hogwarts"])};
@@ -4412,7 +4471,7 @@ function showOwlLetter(){
   var inner='<div class="owl-banner"><div style="font-size:2.8rem">🦉</div><h2 class="sec-title">Uma coruja pousou na sua frente!</h2><p class="sec-sub" style="margin-bottom:12px">Ela larga uma carta no seu colo, pia uma vez e some pelo corredor. Sem remetente claro — só uma letra rabiscada: <b>'+L.sender+'</b>.</p>'+
   '<div class="owl-letter"><h3>✉️ A carta misteriosa</h3>';
   if(L.kind==="gift"){
-    inner+='<p>“Você vai precisar disto antes do que imagina. Não pergunte como eu sei.”</p><p>Amarrado à carta, vinha <b>'+L.gift.label+'</b>.</p></div>'+
+    inner+='<p>“Você vai precisar disto antes do que imagina. Não pergunte como eu sei.”</p><p>Amarrado à carta, vinha <b>'+owlGiftFor(L).label+'</b>.</p></div>'+
     '<div class="center" style="margin-top:14px"><button class="btn" id="owl-claim" style="font-size:1.02rem">Aceitar o presente</button></div>';
   } else {
     inner+='<p>“Tenho um trabalho pra você, bruxo: <b>'+L.mission.text.toLowerCase()+'</b>. Faça isso e '+L.mission.rewardGold+' Galeões aparecem no seu cofre. Sem perguntas.”</p></div>'+
@@ -4423,7 +4482,7 @@ function showOwlLetter(){
   tone(740,0.25,"sine",0.08,0); tone(988,0.3,"sine",0.07,0.15);
   if(L.kind==="gift"){
     document.getElementById("owl-claim").onclick=function(){
-      var msg=L.gift.run(); S.owlLetter=null; updateTop(); saveGame();
+      var msg=owlGiftFor(L).run(); S.owlLetter=null; updateTop(); saveGame();
       toast("🦉 Presente da coruja: "+msg);
       showMap();
     };
@@ -4440,6 +4499,9 @@ function showOwlLetter(){
     };
   }
 }
+if(!ACHIEVEMENTS.some(function(a){ return a.id==="correio-coruja"; })){
+  ACHIEVEMENTS.push({id:"correio-coruja", tier:"rara", name:"Correio Coruja", desc:"Cumpra 3 missões misteriosas trazidas pelas corujas mensageiras."});
+}
 function owlMissionProgress(type, n){
   if(!S || !S.owlMission || S.finished) return;
   var m=S.owlMission;
@@ -4447,6 +4509,7 @@ function owlMissionProgress(type, n){
   m.prog=Math.min(m.need, m.prog+n);
   if(m.prog>=m.need){
     S.owlMission=null; META.owlDone++; saveMeta();
+    if(META.owlDone>=3) unlock("correio-coruja");
     grantRewardGold(m.rewardGold);
     toast("🦉 <b>Missão da coruja cumprida!</b> "+m.rewardGold+" Galeões apareceram no seu bolso, como prometido.");
     jingle(true); saveGame();
@@ -4475,14 +4538,14 @@ showMap=function(){
     }
     if(S.owlLetter && S.owlLetterFloor!==S.floor){
       S.owlLetterFloor=S.floor;
-      setTimeout(function(){ if(S && !S.finished && S.owlLetter) showOwlLetter(); }, 650);
+      setTimeout(function(){ if(S && !S.finished && S.owlLetter && document.getElementById("scr-map").classList.contains("on")) showOwlLetter(); else if(S){ S.owlLetterFloor=-1; } }, 650);
       return;
     }
     if(!S.owlLetter && S.floor>=1 && S.owlCheckedFloor!==S.floor){
       S.owlCheckedFloor=S.floor;
       if(Math.random()<0.17){
         S.owlLetter=owlNewLetter(); saveGame();
-        setTimeout(function(){ if(S && !S.finished && S.owlLetter) showOwlLetter(); }, 650);
+        setTimeout(function(){ if(S && !S.finished && S.owlLetter && document.getElementById("scr-map").classList.contains("on")) showOwlLetter(); else if(S){ S.owlLetterFloor=-1; } }, 650);
       }
     }
   }catch(e){}
@@ -4630,7 +4693,8 @@ function pcFinish(won, failMsg){
     if(S && !S.finished){ hurtPlayer(4,true); updateTop(); saveGame(); }
     body.innerHTML='<div class="center" style="font-size:2.6rem">💨</div><h2 class="sec-title center">A aula acabou mal</h2><p class="sec-sub center">'+(failMsg||"A poção falhou.")+' A fumaça te faz tossir: <b>−4 de vida</b>. Snape já virou as costas — mas a bancada continua aqui na masmorra, se quiser tentar de novo outro dia.</p><div class="center"><button class="btn" id="pc-leave">Sair da aula</button> <button class="btn ghost" id="pc-retry">Tentar de novo</button></div>';
     var rt=document.getElementById("pc-retry");
-    if(rt) rt.onclick=function(){ showPotionsClass(fromDoor); };
+    if(rt && S && S.hp<=0) rt.style.display="none";
+    if(rt) rt.onclick=function(){ if(S && S.hp<=0){ endGame(false); return; } showPotionsClass(fromDoor); };
   }
   show("scr-panel");
   document.getElementById("pc-leave").onclick=function(){
@@ -4673,6 +4737,7 @@ function showKnockturn(fromDoor){
       if(S.gold<it.price){ btn.textContent="Sem Galeões!"; btn.disabled=true; return; }
       S.gold-=it.price;
       btn.disabled=true;
+      var _ktLeave=document.getElementById("kt-leave"); if(_ktLeave) _ktLeave.disabled=true;
       var die=document.getElementById("kt-die"); die.classList.add("rolling"); die.textContent="…";
       setTimeout(function(){
         die.classList.remove("rolling");
@@ -4695,6 +4760,7 @@ function showKnockturn(fromDoor){
           tone(660,0.25,"sine",0.09,0);
         }
         updateTop(); saveGame();
+        var _ktLeave2=document.getElementById("kt-leave"); if(_ktLeave2) _ktLeave2.disabled=false;
         var sp=body.querySelector(".kt-panel .sec-sub .price"); if(sp) sp.textContent=S.gold+" Galeões";
         if(S.hp<=0) endGame(false);
       }, 550);
@@ -4773,7 +4839,7 @@ function dtRenderDuel(){
   var html='<h2 class="sec-title">🏆 '+DT.roundNames[DT.round]+' — turno '+D.turn+'</h2>'+
   '<div class="enemy-zone"><div class="enemy"><div class="art">🎩</div><h3>'+D.foe+'</h3><div class="ehp"><div style="width:'+Math.max(0,D.foeHp/D.foeMax*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,D.foeHp)+' / '+D.foeMax+' de vida'+(D.foeBlock?' · Escudo '+D.foeBlock:"")+(D.foePoison?' · Veneno '+D.foePoison:"")+'</div></div></div>'+
   '<p class="sans" style="text-align:center; margin-top:10px">Você: <b>'+Math.max(0,D.hp)+' / '+D.maxHp+'</b> de vida · Escudo '+D.block+' · Energia: <b>'+D.energy+'</b> · Compra: '+D.deck.length+'</p><div class="duel-hand">';
-  D.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-dtp="'+i+'" '+(d.cost>D.energy||D.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+d.text+'</p></button>'; });
+  D.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+(c.gold?" golden":"")+'" data-dtp="'+i+'" '+(d.cost>D.energy||D.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
   html+='</div><div class="log" style="height:96px; margin-top:10px">'+D.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="dt-end" '+(D.over?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="dt-flee">Desistir da luta</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-dtp]").forEach(function(b){ b.onclick=function(){ dtPlay(parseInt(b.getAttribute("data-dtp"),10)); }; });
@@ -4787,9 +4853,9 @@ function dtPlay(i){
   D.energy-=d.cost; D.hand.splice(i,1); D.discard.push(c);
   spellSound(c.key); if(typeof spellFX==="function") spellFX(c.key);
   META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
-  if(d.dmg){ var roll=rollDie(6); var dmg=(c.gold? Math.ceil(d.dmg*1.5):d.dmg)+roll; if(roll===6) dmg*=2; var ab=Math.min(D.foeBlock,dmg); D.foeBlock-=ab; dmg-=ab; D.foeHp-=dmg; D.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) D.foePoison+=d.poison; if(d.weak) D.foeWeak=d.weak; if(d.execute && D.foeHp>0 && D.foeHp<=16) D.foeHp=0; }
-  if(d.block){ D.block+=d.block; D.log.push("Escudo: +"+d.block+"."); }
-  if(d.heal){ var r=Math.min(d.heal,D.maxHp-D.hp); D.hp+=r; D.log.push("Você cura "+r+" de vida."); }
+  if(d.dmg){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll; if(roll===6) dmg*=2; var ab=Math.min(D.foeBlock,dmg); D.foeBlock-=ab; dmg-=ab; D.foeHp-=dmg; D.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) D.foePoison+=d.poison; if(d.weak) D.foeWeak=d.weak; if(d.execute && D.foeHp>0 && D.foeHp<=effVal(c,"dmg")) D.foeHp=0; }
+  if(d.block){ D.block+=effVal(c,"block"); D.log.push("Escudo: +"+effVal(c,"block")+"."); }
+  if(d.heal){ var r=Math.min(effVal(c,"heal"),D.maxHp-D.hp); D.hp+=r; D.log.push("Você cura "+r+" de vida."); }
   if(d.draw) dtDraw(D,d.draw);
   if(d.energy) D.energy+=d.energy;
   if(d.stun){ D.foeStunned=true; D.log.push(D.foe+" petrificado(a)!"); }
@@ -4866,12 +4932,12 @@ refreshHub=function(){
         ["hub-owl","🦉 Corujas mensageiras", function(){
           if(S && !S.finished && S.owlLetter){ showOwlLetter(); }
           else if(S && !S.finished && S.owlMission){ toast("🦉 Missão da coruja em andamento: <b>"+S.owlMission.text+"</b> — "+S.owlMission.prog+" de "+S.owlMission.need+"."); }
-          else if(S && !S.finished){ if(!S.owlLetter){ S.owlLetter=owlNewLetter(); saveGame(); } showOwlLetter(); }
+          else if(S && !S.finished){ if(!hubRoomGate()) return; S.owlLetter=owlNewLetter(); saveGame(); showOwlLetter(); }
           else toast("🦉 As corujas entregam cartas <b>durante a descida</b> — comece uma e fique de olho: missões cumpridas até hoje: "+META.owlDone+".");
         }],
-        ["hub-mirror","🪞 Espelho de Ojesed", function(){ if(S && !S.finished) showMirrorRoom(false); else toast("🪞 O Espelho de Ojesed fica numa <b>sala rara da masmorra</b> — comece uma descida e procure a porta do espelho. Visitas até hoje: "+META.mirrorVisits+"."); }],
+        ["hub-mirror","🪞 Espelho de Ojesed", function(){ if(S && !S.finished){ if(hubRoomGate()) showMirrorRoom(false); } else toast("🪞 O Espelho de Ojesed fica numa <b>sala rara da masmorra</b> — comece uma descida e procure a porta do espelho. Visitas até hoje: "+META.mirrorVisits+"."); }],
         ["hub-potions","🧪 Aula de Poções (Snape)", function(){ showPotionsClass(false); }],
-        ["hub-kt","🌑 Beco do Tranco", function(){ if(S && !S.finished) showKnockturn(false); else toast("🌑 O Beco do Tranco abre <b>durante a descida</b> (a partir do andar 8, ou pelo botão com uma descida ativa). Vezes pego pelos Aurores: "+META.ktCaught+"."); }],
+        ["hub-kt","🌑 Beco do Tranco", function(){ if(S && !S.finished){ if(hubRoomGate()) showKnockturn(false); } else toast("🌑 O Beco do Tranco abre <b>durante a descida</b> (a partir do andar 8, ou pelo botão com uma descida ativa). Vezes pego pelos Aurores: "+META.ktCaught+"."); }],
         ["hub-tourn","🏆 Torneio de Duelos", function(){ showDuelTournament(false); }]
       ];
       adds.forEach(function(a){
@@ -4884,7 +4950,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -4997,7 +5063,7 @@ function gainXP(amount, label){
 
 /* ---------- ESCOLHA DE BÔNUS A CADA 5 NÍVEIS ---------- */
 var lvlOverlay=document.createElement("div");
-lvlOverlay.id="lvl-overlay";
+lvlOverlay.id="lvl-overlay"; lvlOverlay.setAttribute("role","dialog"); lvlOverlay.setAttribute("aria-modal","true"); lvlOverlay.setAttribute("aria-label","Escolha de bônus de nível");
 document.body.appendChild(lvlOverlay);
 var LEVEL_AFTER=null;
 function maybeShowLevelChoice(afterFn){
@@ -5236,7 +5302,7 @@ showMap=function(){
     }
     updateLevelUI();
     if(S.pendingChoices>0){
-      setTimeout(function(){ if(S && !S.finished && S.pendingChoices>0) maybeShowLevelChoice(null); }, 600);
+      setTimeout(function(){ if(S && !S.finished && S.pendingChoices>0 && document.getElementById("scr-map").classList.contains("on")) maybeShowLevelChoice(null); }, 600);
     }
   }catch(e){}
 };
@@ -5408,6 +5474,8 @@ genOptions=function(f){
 };
 var _enterRoom8=enterRoom;
 enterRoom=function(kind){
+  if(S && _roomLockFloor===S.floor) return;
+  if(S) _roomLockFloor=S.floor;
   if(kind==="winterlights"){ showWinterLights(true); return; }
   if(kind==="winterworkshop"){ showWinterWorkshop(true); return; }
   if(kind==="winterstable"){ showWinterStable(true); return; }
@@ -5652,10 +5720,10 @@ function showWinterEvent(from){
   hubBackBtn();
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   if(inRun){
-    document.getElementById("wv-lights").onclick=function(){ showWinterLights(false); };
-    document.getElementById("wv-workshop").onclick=function(){ showWinterWorkshop(false); };
-    document.getElementById("wv-stable").onclick=function(){ showWinterStable(false); };
-    document.getElementById("wv-boss").onclick=function(){ startWinterBossCombat(true); };
+    document.getElementById("wv-lights").onclick=function(){ if(hubRoomGate()) showWinterLights(false); };
+    document.getElementById("wv-workshop").onclick=function(){ if(hubRoomGate()) showWinterWorkshop(false); };
+    document.getElementById("wv-stable").onclick=function(){ if(hubRoomGate()) showWinterStable(false); };
+    document.getElementById("wv-boss").onclick=function(){ if(hubRoomGate()) startWinterBossCombat(true); };
   }
 }
 var _refreshHub8=refreshHub;
@@ -5678,6 +5746,24 @@ refreshHub=function(){
   }catch(e){}
 };
 refreshHub();
+
+/* ---------- CARTA NOVA: VENTUS ---------- */
+CARDS.ventus={name:"Ventus", type:"atk", cost:2, art:"🌪️", dmg:8, all:true, weakAll:2, draw:1, text:"Um vendaval mágico varre a sala: causa 8 de dano (+d6) em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta."};
+if(CARD_POOL.indexOf("ventus")<0) CARD_POOL.push("ventus");
+if(typeof SPELL_COLORS!=="undefined") SPELL_COLORS.ventus="#a5f3fc";
+var _rewardChoices9=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices9(rareBoost);
+  try{
+    if(Math.random()<0.15 && out.length &&
+       !out.slice(1).some(function(c){ return c.key==="ventus"; }) &&
+       RARE_POOL.indexOf(out[0].key)<0 &&
+       out[0].key!=="nevasca" && out[0].key!=="luzesNatal"){
+      out[0]=mkCard("ventus");
+    }
+  }catch(e){}
+  return out;
+};
 </script>
   </body>
 </html>
