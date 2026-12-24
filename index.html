@@ -1598,7 +1598,7 @@ function playCard(idx){
       log("Você conjura <b>"+def.name+"</b>: <span class='die'>d6 = "+roll+"</span>"+(crit?" <b>CRÍTICO!</b> ":" ")+"<span class='dmg'>"+dmg+" de dano</span> em "+f.name+".");
       hurtFoe(f,dmg);
       if(def.weak && f.hp>0){ f.weak=Math.max(f.weak||0, def.weak); if(f.intent && f.intent.move) f.intent.label=moveLabel(f,f.intent.move); }
-      if(def.poison && f.hp>0){ f.poison=(f.poison||0)+def.poison; log(f.name+" foi envenenado ("+f.poison+").","sys"); }
+      if(def.poison && f.hp>0){ /* Presa do Basilisco: +1 de veneno = dura 1 turno a mais */ f.poison=(f.poison||0)+def.poison+(hasRelic("presa")?1:0); log(f.name+" foi envenenado ("+f.poison+").","sys"); }
       if(def.execute && f.hp>0 && f.hp<=effVal(c,"dmg")){ f.hp=0; log("<b>Avada Kedavra!</b> "+f.name+" cai, destruído pela maldição.","dmg"); }
     });
   }
@@ -1932,34 +1932,51 @@ function showLibrary(){
 }
 
 /* ================= LOJA ================= */
+/* O estoque é sorteado uma vez por visita (andar): ir à Olivaras e
+   voltar não pode sortear cartas, poção, artefato e pet novos nem
+   reabrir itens já comprados nesta mesma loja. */
+var SHOP_CACHE=null;
 function showShop(){
   var body=document.getElementById("panel-body");
-  var cards=rewardChoices(false);
-  var potionKeys=Object.keys(POTIONS);
-  var pk1=pick(potionKeys);
+  var shopKey=(S.startedAt||0)+"|"+S.floor;
+  if(!SHOP_CACHE || SHOP_CACHE.key!==shopKey){
+    var genCards=rewardChoices(false).map(function(c){
+      var price=45+rnd(30); if(hasRelic("chave")) price=Math.floor(price*0.8);
+      return {card:c, price:price};
+    });
+    var genPk=pick(Object.keys(POTIONS));
+    var genPp=30+rnd(15); if(hasRelic("chave")) genPp=Math.floor(genPp*0.8);
+    var availR=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
+    var genRelic=availR.length? pick(availR) : null;
+    var genRp=230; if(hasRelic("chave")) genRp=Math.floor(genRp*0.8);
+    var availP=Object.keys(PETS).filter(function(k){ return S.pets.indexOf(k)<0; });
+    SHOP_CACHE={key:shopKey, cards:genCards, potion:genPk, potionPrice:genPp,
+      relic:genRelic, relicPrice:genRp, pet:availP.length? pick(availP) : null, bought:{}};
+  }
+  var cards=SHOP_CACHE.cards.map(function(x){ return x.card; });
+  var pk1=SHOP_CACHE.potion;
+  var shopRelic=SHOP_CACHE.relic;
+  var shopPet=SHOP_CACHE.pet;
   var html='<h2 class="sec-title">Beco Diagonal & Gringotes</h2><p class="sec-sub">“Feitiços fresquinhos, poções honestas — nada de amaldiçoado, eu juro.” E no fim da rua, o banco dos duendes guarda seu ouro rendendo. Você tem <span class="price">'+S.gold+' Galeões</span>.</p><div class="shop-grid" id="shop-main-grid">';
-  cards.forEach(function(c,i){ var def=cardDef(c); var price=45+rnd(30); if(hasRelic("chave")) price=Math.floor(price*0.8); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+price+'">Comprar · <span class="price">'+price+' G</span></button></div>'; });
-  var pp=30+rnd(15); if(hasRelic("chave")) pp=Math.floor(pp*0.8);
-  html+='<div class="shop-item"><h4>'+POTIONS[pk1].art+" "+POTIONS[pk1].name+'</h4><p>'+POTIONS[pk1].text+'</p><button class="btn small" data-shop-potion="'+pk1+'" data-price="'+pp+'">Comprar · <span class="price">'+pp+' G</span></button></div>';
-  var availR=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
-  var shopRelic = availR.length? pick(availR) : null;
-  if(shopRelic){ var rp=230; if(hasRelic("chave")) rp=Math.floor(rp*0.8); html+='<div class="shop-item"><h4>✦ '+shopRelic.name+'</h4><p>'+shopRelic.text+'</p><button class="btn small" data-shop-relic="'+shopRelic.id+'" data-price="'+rp+'">Comprar · <span class="price">'+rp+' G</span></button></div>'; }
-  var availP=Object.keys(PETS).filter(function(k){ return S.pets.indexOf(k)<0; });
-  var shopPet = availP.length? pick(availP) : null;
+  SHOP_CACHE.cards.forEach(function(x,i){ var def=cardDef(x.card); html+='<div class="shop-item"><h4>'+def.art+" "+def.name+'</h4><p>'+def.text+'</p><button class="btn small" data-shop-card="'+i+'" data-price="'+x.price+'">Comprar · <span class="price">'+x.price+' G</span></button></div>'; });
+  html+='<div class="shop-item"><h4>'+POTIONS[pk1].art+" "+POTIONS[pk1].name+'</h4><p>'+POTIONS[pk1].text+'</p><button class="btn small" data-shop-potion="'+pk1+'" data-price="'+SHOP_CACHE.potionPrice+'">Comprar · <span class="price">'+SHOP_CACHE.potionPrice+' G</span></button></div>';
+  if(shopRelic){ html+='<div class="shop-item"><h4>✦ '+shopRelic.name+'</h4><p>'+shopRelic.text+'</p><button class="btn small" data-shop-relic="'+shopRelic.id+'" data-price="'+SHOP_CACHE.relicPrice+'">Comprar · <span class="price">'+SHOP_CACHE.relicPrice+' G</span></button></div>'; }
   if(shopPet){ html+='<div class="shop-item"><h4>'+PETS[shopPet].art+" "+PETS[shopPet].name+'</h4><p>'+PETS[shopPet].text+'</p><button class="btn small" data-shop-pet="'+shopPet+'" data-price="'+PETS[shopPet].cost+'">Adotar · <span class="price">'+PETS[shopPet].cost+' G</span></button></div>'; }
-  if(!S.hasMarauder){ var mp=MARAUDER_COST; if(hasRelic("chave")) mp=Math.floor(mp*0.8); html+='<div class="shop-item" style="border-color:var(--gold)"><h4>🗺️ Mapa do Maroto</h4><p>Item único e lendário. Revela a masmorra inteira, mostra as pegadas se movendo e deixa você navegar tocando na sala do seu andar. Sem ele, nada de mapa.</p><button class="btn small" data-shop-marauder="1" data-price="'+mp+'">Comprar · <span class="price">'+mp+' G</span></button></div>'; } else { html+='<div class="shop-item"><h4>🗺️ Mapa do Maroto</h4><p>Você já tem o mapa. “Eu juro solenemente que não vou fazer nada de bom.”</p><span class="chip good">Já é seu</span></div>'; }
+  if(!S.hasMarauder){ var mp=marauderPrice(); html+='<div class="shop-item" style="border-color:var(--gold)"><h4>🗺️ Mapa do Maroto</h4><p>Item único e lendário. Revela a masmorra inteira, mostra as pegadas se movendo e deixa você navegar tocando na sala do seu andar. Sem ele, nada de mapa.</p><button class="btn small" data-shop-marauder="1" data-price="'+mp+'">Comprar · <span class="price">'+mp+' G</span></button></div>'; } else { html+='<div class="shop-item"><h4>🗺️ Mapa do Maroto</h4><p>Você já tem o mapa. “Eu juro solenemente que não vou fazer nada de bom.”</p><span class="chip good">Já é seu</span></div>'; }
   html+='<div class="shop-item" style="border-color:var(--purple)"><h4>🪄 Olivaras — Retocar a varinha</h4><p>Sua varinha atual: '+wandName()+'. Troque a madeira, o núcleo, o comprimento ou a cor — cada troca muda os bônus na hora. 100 G por troca.</p><button class="btn small" data-shop-wand="1">Abrir a Olivaras</button></div>';
   html+='<div class="shop-item"><h4>🗑️ Esquecer feitiço</h4><p>Remove 1 carta fraca do baralho (a primeira Expelliarmus/Protego).</p><button class="btn small" data-shop-remove="1" data-price="50">Remover · <span class="price">50 G</span></button></div>';
   html+='</div>';
   html+='<div class="panel" style="background:var(--bg2); margin-top:14px; padding:14px"><h3 style="margin-bottom:4px">🏦 Banco Gringotes</h3><p style="color:var(--muted); font-size:.86rem; margin:0 0 10px; line-height:1.45">Os duendes guardam seu ouro num cofre fundo — e ele <b>rende +5% a cada andar</b> enquanto estiver lá. Cofre: <span class="price" id="bank-amt">'+S.bank+' G</span> · No bolso: <span class="price" id="bank-gold">'+S.gold+' G</span></p><div class="choices" style="justify-content:flex-start; margin-top:0"><button class="btn small" id="bank-dep">Depositar 100</button><button class="btn small" id="bank-depall">Depositar tudo</button><button class="btn small ghost" id="bank-wd">Sacar tudo</button></div></div>';
   html+='<div class="center" style="margin-top:16px"><button class="btn" id="btn-leave-shop">Seguir descendo</button></div>';
   body.innerHTML=html; show("scr-panel");
-  function buy(btn, fn){
+  function buy(btn, fn, id){
+    if(id && SHOP_CACHE.bought[id]){ btn.textContent="Comprado ✓"; btn.disabled=true; return; }
     btn.onclick=function(){
       var price=parseInt(btn.getAttribute("data-price"),10);
       if(S.gold<price){ toast("Sem Galeões suficientes — saque do cofre de Gringotes ou vença mais duelos."); return; }
       S.gold-=price;
-      if(fn()===false){ S.gold+=price; btn.textContent="Nada pra remover"; btn.disabled=true; updateTop(); refreshBank(); return; }
+      if(fn()===false){ S.gold+=price; if(id) SHOP_CACHE.bought[id]=true; btn.textContent="Nada pra remover"; btn.disabled=true; updateTop(); refreshBank(); return; }
+      if(id) SHOP_CACHE.bought[id]=true;
       btn.textContent="Comprado ✓"; btn.disabled=true; updateTop(); refreshBank();
       document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões";
     };
@@ -1969,19 +1986,19 @@ function showShop(){
     if(a) a.textContent=S.bank+" G";
     if(g) g.textContent=S.gold+" G";
   }
-  cards.forEach(function(c,i){ buy(body.querySelector('[data-shop-card="'+i+'"]'), function(){ S.deck.push(c); }); });
-  buy(body.querySelector('[data-shop-potion]'), function(){ S.potions.push(pk1); });
-  if(shopRelic) buy(body.querySelector('[data-shop-relic]'), function(){ S.relics.push(shopRelic); checkHallows(); });
-  if(shopPet) buy(body.querySelector('[data-shop-pet]'), function(){ S.pets.push(shopPet); if(S.pets.length>=3) unlock("domador"); });
+  cards.forEach(function(c,i){ buy(body.querySelector('[data-shop-card="'+i+'"]'), function(){ S.deck.push(c); }, "card"+i); });
+  buy(body.querySelector('[data-shop-potion]'), function(){ S.potions.push(pk1); }, "potion");
+  if(shopRelic) buy(body.querySelector('[data-shop-relic]'), function(){ S.relics.push(shopRelic); checkHallows(); }, "relic");
+  if(shopPet) buy(body.querySelector('[data-shop-pet]'), function(){ S.pets.push(shopPet); if(S.pets.length>=3) unlock("domador"); }, "pet");
   var marauderBtn=body.querySelector('[data-shop-marauder]');
-  if(marauderBtn) buy(marauderBtn, function(){ S.hasMarauder=true; toast("🗺️ Você comprou o <b>Mapa do Maroto</b>!"); });
+  if(marauderBtn) buy(marauderBtn, function(){ S.hasMarauder=true; toast("🗺️ Você comprou o <b>Mapa do Maroto</b>!"); }, "marauder");
   var wandBtn=body.querySelector('[data-shop-wand]');
   if(wandBtn) wandBtn.onclick=function(){ showWandShop(); };
   buy(body.querySelector('[data-shop-remove]'), function(){
     var idx=S.deck.findIndex(function(x){ return x.key==="expelliarmus"||x.key==="protego"; });
     if(idx<0 || S.deck.length<=5) return false; /* sem carta removível (ou baralho já no mínimo), não cobra os 50 G */
     S.deck.splice(idx,1);
-  });
+  }, "remove");
   document.getElementById("bank-dep").onclick=function(){ if(S.gold>=100){ S.gold-=100; S.bank+=100; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("bank-depall").onclick=function(){ if(S.gold>0){ S.bank+=S.gold; S.gold=0; if(S.bank>=500) unlock("gringotes"); updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
   document.getElementById("bank-wd").onclick=function(){ if(S.bank>0){ S.gold+=S.bank; S.bank=0; updateTop(); refreshBank(); document.querySelector("#panel-body .sec-sub .price").textContent=S.gold+" Galeões"; } };
@@ -3182,7 +3199,7 @@ function chamberPlay(i){
   spellSound(c.key);
   META.stats.totalCards++; META.stats.cardsPlayed[c.key]=(META.stats.cardsPlayed[c.key]||0)+1; saveMeta();
   var f=CH.foe;
-  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll; if(roll===6) dmg*=2; t.hp-=dmg; CH.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison=(t.poison||0)+d.poison; if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=effVal(c,"dmg")) t.hp=0; }); }
+  if(d.dmg){ var targets=d.all? [f]:[f]; targets.forEach(function(t){ var roll=rollDie(6); var dmg=effVal(c,"dmg")+roll; if(roll===6) dmg*=2; t.hp-=dmg; CH.log.push("Você conjura <b>"+d.name+"</b>: d6="+roll+" · <span class='dmg'>"+dmg+" de dano</span>."); if(d.poison) t.poison=(t.poison||0)+d.poison+((S && hasRelic("presa"))?1:0); if(d.weak) t.weak=d.weak; if(d.execute && t.hp>0 && t.hp<=effVal(c,"dmg")) t.hp=0; }); }
   if(d.block){ CH.block+=effVal(c,"block"); CH.log.push("Escudo: +"+effVal(c,"block")+"."); }
   if(d.heal){ var r=Math.min(effVal(c,"heal"),S.maxHp-S.hp); S.hp+=r; CH.log.push("Você cura "+r+" de vida."); }
   if(d.draw) chamberDraw(d.draw);
@@ -3670,11 +3687,16 @@ showShop=function(){
       var forge=document.createElement("div");
       forge.className="shop-item"; forge.style.borderColor="var(--gold)";
       forge.innerHTML='<h4>✨ Forja Dourada</h4><p>Doura <b>uma carta aleatória</b> do seu baralho: versão dourada causa 50% a mais de dano, escudo e cura — pra sempre nesta descida.</p><button class="btn small">Dourar · <span class="price">150 G</span></button>';
+      /* uma dourada por visita à loja: voltar da Olivaras não reabre a forja */
+      if(S.forgeFloor===S.floor && S.forgeRun===S.startedAt){
+        var fb=forge.querySelector("button"); fb.textContent="Dourada ✓"; fb.disabled=true;
+      }
       forge.querySelector("button").onclick=function(){
+        if(S.forgeFloor===S.floor && S.forgeRun===S.startedAt) return;
         if(S.gold<150){ toast("Sem Galeões suficientes para a Forja Dourada (150 G)."); return; }
         var cand=S.deck.filter(function(c){ return !c.gold; });
         if(!cand.length){ this.textContent="Tudo já é dourado!"; this.disabled=true; return; }
-        S.gold-=150; var c=pick(cand); c.gold=true; updateTop(); saveGame();
+        S.gold-=150; S.forgeFloor=S.floor; S.forgeRun=S.startedAt; var c=pick(cand); c.gold=true; updateTop(); saveGame();
         toast("✨ Carta dourada criada: <b>"+CARDS[c.key].name+"</b>!");
         this.textContent="Dourada ✓"; this.disabled=true;
       };
@@ -4950,7 +4972,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5760,6 +5782,26 @@ rewardChoices=function(rareBoost){
        RARE_POOL.indexOf(out[0].key)<0 &&
        out[0].key!=="nevasca" && out[0].key!=="luzesNatal"){
       out[0]=mkCard("ventus");
+    }
+  }catch(e){}
+  return out;
+};
+
+/* ---------- CARTA NOVA: OPPUGNO ---------- */
+CARDS.oppugno={name:"Oppugno", type:"atk", cost:2, art:"🪑", dmg:9, block:6, text:"Você aponta a varinha e tudo que está solto na sala voa: causa 9 de dano (+d6) e você ganha 6 de Escudo com os objetos girando ao seu redor."};
+if(CARD_POOL.indexOf("oppugno")<0) CARD_POOL.push("oppugno");
+if(typeof SPELL_COLORS!=="undefined") SPELL_COLORS.oppugno="#fbbf24";
+var _rewardChoices10=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices10(rareBoost);
+  try{
+    /* nunca apaga uma carta rara, sazonal, de inverno ou a Ventus
+       que as camadas anteriores colocaram na primeira posição */
+    if(Math.random()<0.15 && out.length &&
+       !out.slice(1).some(function(c){ return c.key==="oppugno"; }) &&
+       RARE_POOL.indexOf(out[0].key)<0 &&
+       ["nevasca","luzesNatal","ventus","abobora","neveEterna"].indexOf(out[0].key)<0){
+      out[0]=mkCard("oppugno");
     }
   }catch(e){}
   return out;
