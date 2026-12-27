@@ -1010,6 +1010,18 @@ function saveGame(){
 }
 function clearSave(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 function readSave(){ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||"null"); }catch(e){ return null; } }
+/* Sala especial vinda de porta (Espelho, Aula de Poções, Torneio,
+   Beco do Tranco, salas de inverno): ao entrar, o andar fica marcado
+   como concluído NO SAVE, antes de qualquer recompensa ser concedida
+   ou salva. Fechar no meio dela e reabrir não repete a sala: ao
+   restaurar, a descida avança direto pro próximo andar (ver
+   restoreSave). Combate/loja/recompensa comuns não marcam nada —
+   fechar no meio deles continua voltando ao mapa do mesmo andar. */
+function markSpecialRoomDone(){
+  if(!S || S.finished) return;
+  S.specialDoneFloor=S.floor;
+  saveGame();
+}
 function legendaryCount(){ var n=0; ACHIEVEMENTS.forEach(function(a){ if(a.tier==="lendaria" && ACH.unlocked[a.id]) n++; }); return n; }
 function sanitizeSave(){
   if(!HOUSE_NAMES[S.house]) S.house="grif";
@@ -1039,6 +1051,7 @@ function sanitizeSave(){
   if(!S.ingredients || typeof S.ingredients!=="object") S.ingredients={};
   if(!S.storySeen || typeof S.storySeen!=="object") S.storySeen={};
   if(!S.winterRooms || typeof S.winterRooms!=="object") S.winterRooms={};
+  if(!(S.specialDoneFloor>=0)) S.specialDoneFloor=-1; /* saves antigos não têm o campo */
   ["level","xp","bonusDmg","bonusBlock","pendingChoices"].forEach(function(k){ if(!(S[k]>=0)) S[k]=(k==="level"?1:0); });
   if(["normal","hard","daily","bosrush"].indexOf(S.mode)<0) S.mode="normal";
   S.finished=false;
@@ -1072,6 +1085,12 @@ function restoreSave(){
   renderMascots(); updateTop();
   toast("💾 Progresso restaurado — bom retorno à masmorra!");
   if(S.mode==="bosrush"){ startRushBattle(); }
+  else if(S.specialDoneFloor===S.floor){
+    /* fechou no meio de uma sala especial já marcada como concluída:
+       avança direto, sem repetir a sala nem a recompensa dela */
+    advanceFloor();
+    toast("✦ A sala especial daquele andar já tinha sido concluída — você segue descendo, sem repetir a recompensa.");
+  }
   else showMap();
   return true;
 }
@@ -1288,7 +1307,7 @@ function newGame(house, opts){
   S = { house:house, hp:70, maxHp:70, gold:60, goldEarned:0, floor:0, kills:0,
         deck:opts.keepDeck? JSON.parse(JSON.stringify(opts.keepDeck)) : starterDeck(), potions:[], relics:opts.keepRelics? JSON.parse(JSON.stringify(opts.keepRelics)) : [], stoneUsed:false, pendingChoice:false,
         pets:[], allies:[], patronus:null, patronusKnown:false, horcruxes:0, bank:0,
-        housePoints:0, rivals:{}, profJust:false, hasMarauder:false,
+        housePoints:0, rivals:{}, profJust:false, hasMarauder:false, specialDoneFloor:-1,
         stats:{potions:0, rests:0, quidditchBest:0}, route:[],
         mode:mode, ngLevel:opts.ngLevel||0, wand:wand, rushStep:0, startedAt:Date.now(), finished:false, dailyDate:(mode==="daily"? todayStr() : null) };
   ["grif","sons","corv","lufa"].forEach(function(k){ if(k!==house) S.rivals[k]=0; });
@@ -1467,9 +1486,13 @@ function enterRoom(kind){
 function advanceFloor(){
   if(typeof C!=="undefined" && C) C.settled=true;
   S.floor++;
+  S.specialDoneFloor=-1;
   if(hasRelic("manto") && S.floor<TOTAL_FLOORS){ S.hp=Math.min(S.maxHp,S.hp+2); }
   if(S.bank>0){ S.bank=Math.floor(S.bank*1.05); }
   Object.keys(S.rivals).forEach(function(k){ S.rivals[k]+=3+rnd(6); });
+  /* salva já no andar novo: fechar durante o evento do professor
+     (ou qualquer tela seguinte) não volta pra sala já concluída */
+  if(S.floor<TOTAL_FLOORS) saveGame();
   if(S.floor>=TOTAL_FLOORS){ endGame(true); return; }
   if(S.floor>=10) unlock("andar-10");
   if(S.floor>1 && !S.profJust && Math.random()<0.13){ S.profJust=true; showProfessorEvent(); return; }
@@ -1832,32 +1855,39 @@ function showReward(gold){
     body.appendChild(fnote);
   }
   var rewardPicked=false;
+  function afterRewardPick(){
+    /* artefato de elite/chefão/Horcrux é ANUNCIADO numa tela própria
+       (nome + efeito) antes de avançar o andar — antes ele só
+       aparecia num aviso apagado no mesmo instante pela troca de tela */
+    var r=bigTier()? gainRelic(true) : null;
+    if(!r){ finishRoom(); return; }
+    body.innerHTML='<div class="center" style="font-size:2.6rem">✦</div><h2 class="sec-title center">Artefato obtido!</h2><p class="sec-sub center">Escondido aqui, você encontra: <strong>'+r.name+'</strong></p><p class="sec-sub center">'+r.text+'</p><div class="center"><button class="btn" id="btn-relic-next" style="font-size:1.02rem; padding:12px 22px">Continuar descendo ▸</button></div>';
+    show("scr-panel");
+    toast("✦ Artefato obtido: <b>"+r.name+"</b>");
+    document.getElementById("btn-relic-next").onclick=function(){ finishRoom(); };
+    updateTop();
+  }
   choices.forEach(function(c,i){
     body.querySelector('[data-reward="'+i+'"]').onclick=function(){
       if(rewardPicked) return; rewardPicked=true;
       S.deck.push(c);
-      if(bigTier()) gainRelic(true);
-      finishRoom();
+      afterRewardPick();
     };
   });
   document.getElementById("btn-skip").onclick=function(){
     if(rewardPicked) return; rewardPicked=true;
     S.gold+=15; S.goldEarned+=15;
-    if(bigTier()) gainRelic(true);
-    finishRoom();
+    afterRewardPick();
   };
   updateTop();
 }
 function gainRelic(silent){
   var avail=RELICS.filter(function(r){ return !r.special && !hasRelic(r.id); });
-  if(avail.length===0) return;
+  if(avail.length===0) return null;
   var r=pick(avail); S.relics.push(r);
   checkHallows();
-  if(!silent){ toast("✦ Artefato obtido: <b>"+r.name+"</b> — "+r.text); return; }
-  var note=document.createElement("p");
-  note.className="sec-sub center"; note.style.marginTop="10px";
-  note.innerHTML="✦ Artefato obtido: <strong>"+r.name+"</strong> — "+r.text;
-  document.getElementById("panel-body").appendChild(note);
+  if(!silent) toast("✦ Artefato obtido: <b>"+r.name+"</b> — "+r.text);
+  return r; /* quem chamou com silent anuncia o artefato na tela */
 }
 function gainCardChoice(fromEvent){
   var body=document.getElementById("panel-body");
@@ -2207,6 +2237,13 @@ function openMap(nav){
 }
 function closeMap(){
   stopFootprints();
+  /* volta direto pro mapa (ou pro combate de onde o mapa foi aberto):
+     quem acabou de COMPRAR o mapa não cai de novo na tela de compra
+     com o botão "Voltar sem o mapa" ao fechar o pergaminho */
+  if(S && !S.finished){
+    if(!MAP_NAV && C){ show("scr-combat"); renderCombat(); }
+    else showMap();
+  }
   document.getElementById("mm-content").style.display="none";
   var oath=document.getElementById("mm-oath");
   oath.textContent="O mapa se apaga… como se nunca tivesse existido.";
@@ -3451,7 +3488,7 @@ function crestCheer(){
 }
 
 /* ---------- ANIMAÇÃO DE FEITIÇO na tela inteira ---------- */
-var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2", periculum:"#ff5a5a", vermillious:"#ff3b3b", ferula:"#a8e6b0", ascendio:"#7dd3fc", aquaEructo:"#38bdf8"};
+var SPELL_COLORS={avada:"#39ff6a", ecoFinal:"#ffe98a", expelliarmus:"#ffd34d", diffindo:"#ffd34d", confringo:"#ff7a29", bombarda:"#ff7a29", incendio:"#ff9a3d", fiendfyre:"#ff5a1f", crucio:"#b26bff", sectumsempra:"#ff4d6d", presa:"#7dff8a", protego:"#6ec3ff", protegoMax:"#6ec3ff", protegoHorribilis:"#8affd1", patronum:"#d8ecff", abobora:"#ff8c1a", neveEterna:"#bfe3ff", levicorpus:"#ffb3e2", periculum:"#ff5a5a", vermillious:"#ff3b3b", ferula:"#a8e6b0", ascendio:"#7dd3fc", aquaEructo:"#38bdf8", rictusempra:"#facc15"};
 function spellFX(key){
   try{
     if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -3557,6 +3594,7 @@ var SECRET_BOSS={name:"O Eco Sem Nome", art:"🌀", hp:280, moves:[["Avada Kedav
 function startSecretCombat(){
   C={ tier:"secret", foes:[makeFoe(SECRET_BOSS,1)], drawPile:shuffle(S.deck.slice()), hand:[], discard:[],
       energy:3, block:0, turn:0, strBonus:0, lucky:false, over:false, tookDamage:false, counterReflect:false, counterDark:false };
+  if(S.bonusDmg) C.strBonus+=S.bonusDmg; /* bônus de marco de nível, como nos combates normais e no Rei do Inverno */
   if(hasAlly("luna")){ C.foes.forEach(function(f){ f.weak=2; }); }
   if(typeof hasRelic==="function" && hasRelic("cetro-gelo")){ C.foes.forEach(function(f){ f.weak=Math.max(f.weak||0,2); }); }
   show("scr-combat");
@@ -4437,10 +4475,13 @@ genOptions=function(f){
 };
 var _enterRoom6=enterRoom;
 enterRoom=function(kind){
-  if(kind==="mirror"){ showMirrorRoom(true); return; }
-  if(kind==="potionsclass"){ showPotionsClass(true); return; }
-  if(kind==="knockturn"){ showKnockturn(true); return; }
-  if(kind==="dueltourn"){ showDuelTournament(true); return; }
+  /* marca a sala como concluída no save já na entrada (antes de
+     qualquer recompensa): fechar/reabrir no meio dela avança o
+     andar ao restaurar, sem repetir recompensa nem rerrolar dado */
+  if(kind==="mirror"){ markSpecialRoomDone(); showMirrorRoom(true); return; }
+  if(kind==="potionsclass"){ markSpecialRoomDone(); showPotionsClass(true); return; }
+  if(kind==="knockturn"){ markSpecialRoomDone(); showKnockturn(true); return; }
+  if(kind==="dueltourn"){ markSpecialRoomDone(); showDuelTournament(true); return; }
   _enterRoom6(kind);
 };
 function hubRoomGate(){
@@ -4972,7 +5013,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5498,9 +5539,9 @@ var _enterRoom8=enterRoom;
 enterRoom=function(kind){
   if(S && _roomLockFloor===S.floor) return;
   if(S) _roomLockFloor=S.floor;
-  if(kind==="winterlights"){ showWinterLights(true); return; }
-  if(kind==="winterworkshop"){ showWinterWorkshop(true); return; }
-  if(kind==="winterstable"){ showWinterStable(true); return; }
+  if(kind==="winterlights"){ markSpecialRoomDone(); showWinterLights(true); return; }
+  if(kind==="winterworkshop"){ markSpecialRoomDone(); showWinterWorkshop(true); return; }
+  if(kind==="winterstable"){ markSpecialRoomDone(); showWinterStable(true); return; }
   if(kind==="winterbossroom"){ startWinterBossCombat(false); return; }
   _enterRoom8(kind);
 };
@@ -5516,6 +5557,7 @@ function markWinterRoom(k){
 function winterRoomDone(bodyId, fromDoor){
   var nx=document.getElementById(bodyId);
   if(nx){ nx.style.display="inline-block"; nx.onclick=function(){ if(S && S.hp<=0){ endGame(false); return; } leaveSpecialRoom(fromDoor); }; }
+  saveGame(); /* recompensa salva junto com a marca de sala concluída */
   updateTop();
   if(S && S.hp<=0) endGame(false);
 }
