@@ -3201,12 +3201,14 @@ var CH=null;
 function enterChamber(){
   if(!S || S.finished) return;
   if(S.chamberDone){ toast("🐍 A Câmara já foi selada nesta descida. A entrada não sussurra mais."); return; }
-  CH={step:0, foe:null, hand:[], deck:shuffle(S.deck.slice()), discard:[], energy:3, block:0, over:false, log:[]};
+  CH={step:0, foe:null, hand:[], deck:shuffle(S.deck.slice()), discard:[], energy:3, block:0, over:false, foeDown:false, log:[]};
   toast("🐍 Uma voz sussurra das paredes… “abra… abra a Câmara…”");
   tone(160,0.8,"sine",0.1,0,60);
   chamberNextFoe();
 }
 function chamberNextFoe(){
+  if(!CH) return; /* fugiu da Câmara durante a pausa entre guardiões */
+  CH.foeDown=false;
   if(CH.step>=CHAMBER_FOES.length){ chamberVictory(); return; }
   var base=CHAMBER_FOES[CH.step];
   CH.foe={name:base.name, art:base.art, hp:base.hp, maxHp:base.hp, poison:0, weak:0};
@@ -3222,14 +3224,18 @@ function renderChamber(){
   var html='<h2 class="sec-title">🐍 A Câmara Secreta</h2><p class="sec-sub">Uma masmorra dentro da masmorra. Guardião '+(CH.step+1)+' de '+CHAMBER_FOES.length+' · Sua vida: <b>'+S.hp+' / '+S.maxHp+'</b> (vale a da descida — morra aqui, morre lá).</p>'+
   '<div class="enemy-zone"><div class="enemy boss"><div class="art">'+f.art+'</div><h3>'+f.name+'</h3><div class="ehp"><div style="width:'+Math.max(0,f.hp/f.maxHp*100)+'%"></div></div><div class="ehp-txt">'+Math.max(0,f.hp)+' / '+f.maxHp+' de vida</div>'+(f.poison?'<div class="status-row"><span class="chip bad">Veneno '+f.poison+'</span></div>':"")+'</div></div>'+
   '<p class="sans" style="text-align:center; margin-top:10px">Energia: <b>'+CH.energy+'</b> · Escudo: '+CH.block+' · Compra: '+CH.deck.length+'</p><div class="duel-hand">';
-  CH.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-ch="'+i+'" '+(d.cost>CH.energy||CH.over?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
-  html+='</div><div class="log" style="height:96px; margin-top:10px">'+CH.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="ch-end">Encerrar turno</button><button class="btn ghost" id="ch-flee">Fugir da Câmara</button></div>';
+  CH.hand.forEach(function(c,i){ var d=CARDS[c.key]; html+='<button class="card '+d.type+'" data-ch="'+i+'" '+(d.cost>CH.energy||CH.over||CH.foeDown?"disabled":"")+'><span class="cost">'+d.cost+'</span><div class="type">Feitiço</div><h4>'+d.name+'</h4><div class="art">'+d.art+'</div><p>'+cardText(c)+'</p></button>'; });
+  html+='</div><div class="log" style="height:96px; margin-top:10px">'+CH.log.slice(-7).map(function(l){ return "<div>"+l+"</div>"; }).join("")+'</div><div class="choices"><button class="btn" id="ch-end" '+(CH.foeDown?"disabled":"")+'>Encerrar turno</button><button class="btn ghost" id="ch-flee">Fugir da Câmara</button></div>';
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-ch]").forEach(function(b){ b.onclick=function(){ chamberPlay(parseInt(b.getAttribute("data-ch"),10)); }; });
   document.getElementById("ch-end").onclick=chamberEndTurn;
   document.getElementById("ch-flee").onclick=function(){ CH=null; toast("Você foge pelos canos enquanto a voz ri atrás de você…"); showMap(); };
 }
 function chamberPlay(i){
+  /* guardião caído: trava a mão até o próximo surgir — sem isso,
+     tocar em mais cartas na pausa de 500ms contava a mesma morte
+     várias vezes (pulava guardiões e curava 15% a cada toque) */
+  if(!CH || CH.over || CH.foeDown || !CH.foe || CH.foe.hp<=0) return;
   var c=CH.hand[i], d=CARDS[c.key];
   if(!d || d.cost>CH.energy) return;
   CH.energy-=d.cost; CH.hand.splice(i,1); CH.discard.push(c);
@@ -3243,12 +3249,13 @@ function chamberPlay(i){
   if(d.energy) CH.energy+=d.energy;
   if(d.stun){ f.stunned=true; CH.log.push(f.name+" petrificado!"); }
   if(d.weakAll) f.weak=Math.max(f.weak||0,d.weakAll);
-  if(d.cleanse) CH.log.push("O Patronus limpa o ar da Câmara.");
+  if(d.cleanse) CH.log.push(d.name+" limpa o ar da Câmara.");
   updateTop();
-  if(f.hp<=0){ CH.log.push("<b>"+f.name+" destruído!</b>"); META.stats.kills++; saveMeta(); CH.step++; S.hp=Math.min(S.maxHp, S.hp+Math.floor(S.maxHp*0.15)); setTimeout(chamberNextFoe, 500); return; }
+  if(f.hp<=0){ CH.foeDown=true; CH.log.push("<b>"+f.name+" destruído!</b>"); META.stats.kills++; saveMeta(); CH.step++; S.hp=Math.min(S.maxHp, S.hp+Math.floor(S.maxHp*0.15)); renderChamber(); setTimeout(chamberNextFoe, 500); return; }
   renderChamber();
 }
 function chamberEndTurn(){
+  if(!CH || CH.over || CH.foeDown || !CH.foe || CH.foe.hp<=0) return;
   var f=CH.foe;
   if(f.poison>0){ f.hp-=f.poison; CH.log.push(f.name+" sofre "+f.poison+" de veneno."); f.poison--; if(f.hp<=0){ CH.step++; S.hp=Math.min(S.maxHp,S.hp+Math.floor(S.maxHp*0.15)); chamberNextFoe(); return; } }
   if(f.stunned){ f.stunned=false; CH.log.push(f.name+" não age (petrificado)."); }
@@ -5013,7 +5020,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🧿 <b>novidade:</b> a carta <b>Cave Inimicum</b> entrou no monte de recompensas: custo 1, um círculo de proteção te dá 7 de Escudo e remove seus venenos e fraquezas de uma vez · 🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5844,6 +5851,27 @@ rewardChoices=function(rareBoost){
        RARE_POOL.indexOf(out[0].key)<0 &&
        ["nevasca","luzesNatal","ventus","abobora","neveEterna"].indexOf(out[0].key)<0){
       out[0]=mkCard("oppugno");
+    }
+  }catch(e){}
+  return out;
+};
+
+/* ---------- CARTA NOVA: CAVE INIMICUM ---------- */
+CARDS.caveInimicum={name:"Cave Inimicum", type:"def", cost:1, art:"🧿", block:7, cleanse:true, text:"Você traça um círculo de proteção ao redor: ganha 7 de Escudo e remove seus venenos e fraquezas — quem cruzar o círculo, o alarme avisa."};
+if(CARD_POOL.indexOf("caveInimicum")<0) CARD_POOL.push("caveInimicum");
+if(typeof SPELL_COLORS!=="undefined") SPELL_COLORS.caveInimicum="#8affd1";
+var _rewardChoices11=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices11(rareBoost);
+  try{
+    /* nunca apaga uma carta rara, sazonal, de inverno, a Ventus
+       ou a Oppugno que as camadas anteriores colocaram na
+       primeira posição */
+    if(Math.random()<0.15 && out.length &&
+       !out.slice(1).some(function(c){ return c.key==="caveInimicum"; }) &&
+       RARE_POOL.indexOf(out[0].key)<0 &&
+       ["nevasca","luzesNatal","ventus","oppugno","abobora","neveEterna"].indexOf(out[0].key)<0){
+      out[0]=mkCard("caveInimicum");
     }
   }catch(e){}
   return out;
