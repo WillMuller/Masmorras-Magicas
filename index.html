@@ -1659,10 +1659,15 @@ function healPlayer(n){
   if(real>0) log("Você cura <span class='heal'>"+real+" de vida</span>.","heal");
   updateTop();
 }
-var _lastEndTurn=0;
+var _endTurnLock=false;
 function endTurn(){
   if(C.over) return;
-  var _now=Date.now(); if(_now-_lastEndTurn<400) return; _lastEndTurn=_now;
+  /* trava anti-toque-duplo por timer, não pelo relógio: se o relógio do
+     aparelho/webview não avançar, uma trava por Date.now() bloquearia o
+     botão para sempre e o combate travaria sem saída */
+  if(_endTurnLock) return;
+  _endTurnLock=true;
+  setTimeout(function(){ _endTurnLock=false; }, 400);
   // veneno nos inimigos
   C.foes.forEach(function(f){
     if(f.hp>0 && f.poison>0){ f.hp-=f.poison; log(f.name+" sofre "+f.poison+" de dano de veneno.","dmg"); f.poison=Math.max(0,f.poison-1); }
@@ -2943,7 +2948,9 @@ var DB=null;
 function deckCounts(cards){ var m={}; cards.forEach(function(k){ m[k]=(m[k]||0)+1; }); return m; }
 function showDeckBuilder(from, editIdx){
   openHub(from);
-  if(!DB){ DB={name:"Meu baralho", cards: starterDeck().map(function(c){ return c.key; })}; }
+  if(!DB){ /* semente legal do montador: o baralho inicial da descida tem 4 cópias
+     de Expelliarmus/Protego, mas a regra do montador é no máximo 3 de cada */
+    DB={name:"Meu baralho", cards:["expelliarmus","expelliarmus","expelliarmus","protego","protego","protego","stupefy","accio","diffindo","episkey"]}; }
   if(editIdx!==undefined && META.decks[editIdx]){ DB={name:META.decks[editIdx].name, cards:META.decks[editIdx].cards.slice()}; }
   renderDeckBuilder();
 }
@@ -2975,6 +2982,9 @@ function renderDeckBuilder(){
   document.getElementById("db-save").onclick=function(){
     DB.name=(document.getElementById("db-name").value||"Meu baralho").trim()||"Meu baralho";
     if(DB.cards.length<10){ toast("⚠️ O baralho precisa de pelo menos 10 cartas (tem "+DB.cards.length+")."); return; }
+    if(DB.cards.length>30){ toast("⚠️ O baralho pode ter no máximo 30 cartas (tem "+DB.cards.length+")."); return; }
+    var _counts=deckCounts(DB.cards), _over=Object.keys(_counts).filter(function(k){ return _counts[k]>3; })[0];
+    if(_over){ toast("⚠️ Máximo de 3 cópias por carta: "+(CARDS[_over]?CARDS[_over].name:_over)+" está com "+_counts[_over]+". Tire o excesso para salvar."); return; }
     var ix=META.decks.findIndex(function(d){ return d.name===DB.name; });
     var rec={name:DB.name, cards:DB.cards.slice()};
     if(ix>=0) META.decks[ix]=rec; else META.decks.push(rec);
@@ -5024,7 +5034,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🤧 <b>novidade:</b> a carta <b>Furnunculus</b> entrou no monte de recompensas: custo 2, a azaração das espinhas causa 7 de dano, deixa 3 de Veneno no inimigo e ainda cura 4 da sua vida · 🧿 <b>novidade:</b> a carta <b>Cave Inimicum</b> entrou no monte de recompensas: custo 1, um círculo de proteção te dá 7 de Escudo e remove seus venenos e fraquezas de uma vez · 🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🏕️ <b>novidade:</b> a carta <b>Salvio Hexia</b> entrou no monte de recompensas: custo 2, o encantamento de proteção do acampamento te dá 11 de Escudo e devolve 1 de Energia neste turno · 🤧 <b>novidade:</b> a carta <b>Furnunculus</b> entrou no monte de recompensas: custo 2, a azaração das espinhas causa 7 de dano, deixa 3 de Veneno no inimigo e ainda cura 4 da sua vida · 🧿 <b>novidade:</b> a carta <b>Cave Inimicum</b> entrou no monte de recompensas: custo 1, um círculo de proteção te dá 7 de Escudo e remove seus venenos e fraquezas de uma vez · 🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5897,6 +5907,32 @@ rewardChoices=function(rareBoost){
        RARE_POOL.indexOf(out[0].key)<0 &&
        ["nevasca","luzesNatal","ventus","oppugno","caveInimicum","abobora","neveEterna"].indexOf(out[0].key)<0){
       out[0]=mkCard("furnunculus");
+    }
+  }catch(e){}
+  return out;
+};
+
+/* ---------- CARTA NOVA: SALVIO HEXIA ---------- */
+/* A névoa defensiva já existe no jogo (Fumos: Escudo + enfraquece
+   todos), então a carta nova é outro feitiço de proteção ainda
+   não usado: o encantamento que a Hermione lançava ao redor do
+   acampamento. Custo 2 com 1 de Energia de volta equilibra com
+   Protego (8 de Escudo por 1) e Protego Máxima (15 por 2). */
+CARDS.salvioHexia={name:"Salvio Hexia", type:"def", cost:2, art:"🏕️", block:11, energy:1, text:"O encantamento de proteção do acampamento: ganha 11 de Escudo e recupera 1 de Energia neste turno — a barreira segura a azaração e devolve fôlego pra sua varinha."};
+if(CARD_POOL.indexOf("salvioHexia")<0) CARD_POOL.push("salvioHexia");
+if(typeof SPELL_COLORS!=="undefined") SPELL_COLORS.salvioHexia="#a7f3d0";
+var _rewardChoices13=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices13(rareBoost);
+  try{
+    /* nunca apaga uma carta rara, sazonal, de inverno ou as cartas
+       novas anteriores que as camadas de baixo colocaram na
+       primeira posição */
+    if(Math.random()<0.15 && out.length &&
+       !out.slice(1).some(function(c){ return c.key==="salvioHexia"; }) &&
+       RARE_POOL.indexOf(out[0].key)<0 &&
+       ["nevasca","luzesNatal","ventus","oppugno","caveInimicum","furnunculus","abobora","neveEterna"].indexOf(out[0].key)<0){
+      out[0]=mkCard("salvioHexia");
     }
   }catch(e){}
   return out;
