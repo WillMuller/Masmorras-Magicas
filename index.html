@@ -134,6 +134,17 @@
       .piles{ display:flex; gap:14px; text-align:center; }
       .piles .n{ font-size:1.15rem; font-weight:bold; }
       .block-badge{ font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.85rem; color:#a9cdf2; }
+      /* barra compacta do combate no celular: HP/Energia/Escudo sempre à vista */
+      #combat-hud{ display:none; }
+      @media (max-width:640px){
+        #combat-hud{ display:flex; position:fixed; left:10px; right:10px; bottom:calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); z-index:80; gap:8px; justify-content:space-between; align-items:center; background:rgba(20,14,40,.94); border:1px solid var(--line); border-radius:12px; padding:8px 12px; font-family:-apple-system,'Segoe UI',Roboto,sans-serif; font-size:.92rem; box-shadow:0 6px 18px rgba(0,0,0,.45); }
+        #scr-combat .arena{ padding-bottom:64px; }
+        #combat-hud b{ font-size:1.02rem; }
+        #combat-hud .hud-hp{ color:#ff8f9a; } #combat-hud .hud-energy{ color:#a9cdf2; } #combat-hud .hud-block{ color:#8affd1; }
+        /* carta sem Energia continua legível: só dessatura um pouco e o custo fica vermelho */
+        #hand .card:disabled{ opacity:.8; filter:saturate(.55); }
+        #hand .card.no-energy .cost{ background:radial-gradient(circle at 35% 30%, #ffb3ab, var(--red) 65%, #7a1f2b); color:#fff; }
+      }
       .btn{
         background:var(--gold); color:#241a02; border:none; border-radius:12px; padding:10px 18px;
         font-weight:bold; font-size:1rem; cursor:pointer; font-family:-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -616,6 +627,7 @@
       <!-- COMBATE -->
       <section class="screen" id="scr-combat">
         <div class="arena">
+          <div id="combat-hud" aria-hidden="true"><span class="hud-hp">❤️ Vida <b id="hud-hp">–</b></span><span class="hud-energy">🔵 Energia <b id="hud-energy">–</b></span><span class="hud-block">🛡️ Escudo <b id="hud-block">0</b></span></div>
           <div class="enemy-zone" id="enemy-zone"></div>
           <div class="player-zone">
             <div class="energy"><div class="orb" id="energy-orb">3</div><div><div class="lbl">Energia</div><div class="block-badge" id="block-badge"></div></div></div>
@@ -723,7 +735,7 @@ var CARDS = {
   confundus:{name:"Confundus", type:"skill", cost:1, art:"🌀", weakAll:3, text:"Todos os inimigos causam 3 a menos no próximo ataque."},
   aguamenti:{name:"Aguamenti", type:"def", cost:1, art:"💧", block:5, draw:1, text:"Ganha 5 de Escudo e compra 1 carta."},
   bombarda:{name:"Bombarda", type:"atk", cost:3, art:"💣", dmg:20, text:"Causa 20 de dano (+d6) em um inimigo."},
-  avada:{name:"Avada Kedavra", type:"atk", cost:3, art:"💀", dmg:16, execute:true, text:"Causa 16 de dano (+d6). Se o inimigo tiver 16 de vida ou menos, destrói ele na hora.", rare:true},
+  avada:{name:"Avada Kedavra", type:"atk", cost:3, art:"💀", dmg:16, execute:true, text:"Causa 16 de dano (+d6). Se, depois do golpe, o inimigo ficar com 16 de vida ou menos, a maldição o destrói na hora.", rare:true},
   finite:{name:"Finite Incantatem", type:"skill", cost:0, art:"🎩", energy:1, text:"Ganha 1 de Energia neste turno. Custa 0."},
   rictusempra:{name:"Rictusempra", type:"atk", cost:1, art:"🤣", dmg:5, weak:3, text:"Cócegas mágicas: causa 5 de dano (+d6) e o inimigo causa 3 a menos no próximo ataque."},
   wingardium:{name:"Wingardium Leviosa", type:"def", cost:1, art:"🪶", block:6, draw:1, text:"Ganha 6 de Escudo e compra 1 carta. É levi-O-sa, não levio-SA."},
@@ -1081,9 +1093,16 @@ function restoreSave(){
   S=data.S;
   ACH.unlocked=Object.assign({}, META.achUnlocked||{}, data.unlocked||{}, ACH.unlocked||{});
   C=null; sanitizeSave();
+  var _dailyRegrant=false;
+  if(S.mode==="daily" && !S.dailyRewardClaimed && META.dailyDone[S.dailyDate||todayStr()] && !hasRelic("diaria")){
+    var _dk2=S.dailyDate||todayStr();
+    S.relics.push({id:"diaria", name:"Amuleto do Dia "+_dk2, text:"RECOMPENSA EXCLUSIVA do Desafio Diário de "+_dk2+": +1 de dano em ataques e +1 de sorte em todo d20 nesta descida."});
+    S.dailyRewardClaimed=true; _dailyRegrant=true;
+  }
   document.getElementById("topbar").style.display="flex";
   renderMascots(); updateTop();
   toast("💾 Progresso restaurado — bom retorno à masmorra!");
+  if(_dailyRegrant){ saveGame(); setTimeout(function(){ toast("📅 O <b>Amuleto do Dia</b> que faltava foi entregue ao seu inventário!"); }, 700); }
   if(S.mode==="bosrush"){ startRushBattle(); }
   else if(S.specialDoneFloor===S.floor){
     /* fechou no meio de uma sala especial já marcada como concluída:
@@ -1232,7 +1251,7 @@ var EVENTS = [
    b:{label:"Beber a água direto", run:function(){ var r=rollDie(20); if(r>=12){ S.maxHp+=8; S.hp+=8; return "d20 = "+r+" — a água é pura magia: +8 de vida máxima!"; } hurtPlayer(6,true); return "d20 = "+r+" — gosto de sapo velho. Você perde 6 de vida."; }}},
   {title:"O Espelho de Ojesed", art:"🪞", text:"O espelho mostra você segurando a Taça das Casas... e um artefato brilhando no bolso.",
    a:{label:"Ficar olhando (descansar a mente)", run:function(){ healPlayer(12); return "Você se perde no desejo por um tempo e acorda descansado: cura 12 de vida."; }},
-   b:{label:"Procurar atrás do espelho", run:function(){ var r=rollDie(20); if(r>=11){ gainRelic(); return "d20 = "+r+" — havia um compartimento secreto com um artefato!"; } return "d20 = "+r+" — só poeira e uma aranha ofendida."; }}},
+   b:{label:"Procurar atrás do espelho", run:function(){ var r=rollDie(20); if(r>=11){ var gr=gainRelic(); return gr? "d20 = "+r+" — havia um compartimento secreto com um artefato!" : "d20 = "+r+" — havia um compartimento secreto, mas vazio: você já carrega todos os artefatos da masmorra."; } return "d20 = "+r+" — só poeira e uma aranha ofendida."; }}},
   {title:"Aula com o Prof. Snape", art:"🧑‍🏫", text:"“Página 394.” Snape oferece ensinar um feitiço sombrio — ou cobrar por isso.",
    a:{label:"Aprender Sectumsempra (pagar 40 Galeões)", run:function(){ if(S.gold>=40){ S.gold-=40; S.deck.push(mkCard("sectumsempra")); return "Você aprende o feitiço do Príncipe Mestiço. Sectumsempra entrou no baralho."; } return "Sem Galeões, sem aula. Snape tira 10 pontos da sua casa (só de raiva)."; }},
    b:{label:"Fugir da aula", run:function(){ var r=rollDie(20); if(r<8){ hurtPlayer(5,true); return "d20 = "+r+" — Snape te pega no corredor. Detenção dolorosa: perde 5 de vida."; } return "d20 = "+r+" — você escapa sem ser visto."; }}},
@@ -1247,7 +1266,7 @@ var EVENTS = [
    b:{label:"Estudar em silêncio (sem tocar em nada)", run:function(){ healPlayer(8); S.gold+=15; S.goldEarned+=15; return "Você estuda, descansa a mente (cura 8) e acha 15 Galeões esquecidos num marcador de página."; }}},
   {title:"O Retrato Falante", art:"🖼️", text:"Um cavaleiro de armadura num quadro te desafia: “Um duelo de honra, ou uma charada, viajante?”",
    a:{label:"Aceitar o duelo de honra", run:function(){ var r=rollDie(20); if(r>=11){ var g=55+rollDie(20); S.gold+=g; S.goldEarned+=g; return "d20 = "+r+" — você vence! O cavaleiro paga a aposta: +"+g+" Galeões."; } hurtPlayer(9,true); return "d20 = "+r+" — a espada dele é de tinta, mas dói igual: perde 9 de vida."; }},
-   b:{label:"Ouvir a charada", run:function(){ var r=rollDie(20); if(r>=9){ gainRelic(); return "d20 = "+r+" — charada decifrada! Atrás do quadro havia um artefato."; } return "d20 = "+r+" — você erra a charada e o cavaleiro ri por dez minutos. Nada ganho."; }}},
+   b:{label:"Ouvir a charada", run:function(){ var r=rollDie(20); if(r>=9){ var gr=gainRelic(); return gr? "d20 = "+r+" — charada decifrada! Atrás do quadro havia um artefato." : "d20 = "+r+" — charada decifrada! Atrás do quadro, só um nicho vazio: você já carrega todos os artefatos da masmorra."; } return "d20 = "+r+" — você erra a charada e o cavaleiro ri por dez minutos. Nada ganho."; }}},
   {title:"Banquete dos Fantasmas", art:"👻", text:"Fantasmas de antigos alunos fazem uma festa com comida que atravessa o corpo — mas o vinho espectral é de verdade.",
    a:{label:"Beber o vinho espectral", run:function(){ var r=rollDie(20); if(r>=10){ S.maxHp+=6; S.hp+=6; return "d20 = "+r+" — um calor estranho e bom: +6 de vida máxima!"; } hurtPlayer(5,true); return "d20 = "+r+" — gosto de túmulo molhado. Perde 5 de vida."; }},
    b:{label:"Conversar e pedir informações", run:function(){ addPotion(pick(Object.keys(POTIONS))); return "Uma fantasma simpática te entrega uma poção 'que sobrou do banquete de 1743'. Ainda deve prestar."; }}},
@@ -1309,7 +1328,7 @@ function newGame(house, opts){
         pets:[], allies:[], patronus:null, patronusKnown:false, horcruxes:0, bank:0,
         housePoints:0, rivals:{}, profJust:false, hasMarauder:false, specialDoneFloor:-1,
         stats:{potions:0, rests:0, quidditchBest:0}, route:[],
-        mode:mode, ngLevel:opts.ngLevel||0, wand:wand, rushStep:0, startedAt:Date.now(), finished:false, dailyDate:(mode==="daily"? todayStr() : null) };
+        mode:mode, ngLevel:opts.ngLevel||0, wand:wand, rushStep:0, startedAt:Date.now(), finished:false, dailyDate:(mode==="daily"? todayStr() : null), dailyRewardClaimed:(mode==="daily" && !!META.dailyDone[todayStr()]) };
   ["grif","sons","corv","lufa"].forEach(function(k){ if(k!==house) S.rivals[k]=0; });
   if(house==="grif"){ S.maxHp+=15; S.hp+=15; }
   if(house==="lufa"){ S.potions.push("cura"); }
@@ -1730,7 +1749,9 @@ function combatWin(){
   if(C.tier==="boss"||C.tier==="rush") unlock("chefao");
   var dailyKey=S.dailyDate||todayStr();
   if(S.mode==="daily" && (C.tier==="boss"||C.tier==="horcrux"||C.tier==="final"||C.tier==="rush") && !META.dailyDone[dailyKey] && !hasRelic("diaria")){
-    META.dailyDone[dailyKey]=true; saveMeta();
+    /* o dia só é marcado como coletado quando a recompensa é entregue
+       e salva (finishRoom): fechar o jogo nesta tela de recompensa
+       não perde o Amuleto — é só vencer o chefão de novo */
     S.relics.push({id:"diaria", name:"Amuleto do Dia "+dailyKey, text:"RECOMPENSA EXCLUSIVA do Desafio Diário de "+dailyKey+": +1 de dano em ataques e +1 de sorte em todo d20 nesta descida."});
     toast("📅 Recompensa exclusiva do dia coletada: <b>Amuleto do Dia</b>!");
   }
@@ -1768,6 +1789,9 @@ function renderCombat(){
     zone.appendChild(d);
   });
   var _eo=document.getElementById("energy-orb"); _eo.textContent=C.energy; _eo.setAttribute("aria-label", "Energia: "+C.energy);
+  var _hh=document.getElementById("hud-hp"); if(_hh) _hh.textContent=Math.max(0,S.hp)+" / "+S.maxHp;
+  var _he=document.getElementById("hud-energy"); if(_he) _he.textContent=C.energy;
+  var _hb=document.getElementById("hud-block"); if(_hb) _hb.textContent=C.block||0;
   var bb=[];
   if(C.block>0) bb.push("Escudo: "+C.block);
   if(C.playerPoison>0) bb.push("Envenenado: "+C.playerPoison);
@@ -1780,7 +1804,7 @@ function renderCombat(){
   C.hand.forEach(function(c, i){
     var def=cardDef(c);
     var b=document.createElement("button");
-    b.className="card "+def.type;
+    b.className="card "+def.type+(def.cost>C.energy? " no-energy":"");
     b.disabled = def.cost>C.energy || C.over;
     b.innerHTML='<span class="cost">'+def.cost+'</span><div class="type">'+(def.type==="atk"?"Ataque":def.type==="def"?"Defesa":"Habilidade")+'</div><h4>'+def.name+(c.up?' <span class="up">+ APRIMORADA</span>':"")+'</h4><div class="art">'+def.art+'</div><p>'+cardText(c)+'</p>';
     b.onclick=function(){ playCard(i); };
@@ -1822,11 +1846,11 @@ function cardText(c){
         return (+num===base) ? pre+real+(post||"") : m;
       });
     }
-    if(def.dmg) bump(/(causa )(\d+)( de dano)/i, "dmg");
+    if(def.dmg) bump(/(causa(?:ndo)? )(\d+)( de dano)/i, "dmg");
     if(def.block) bump(/(ganha )(\d+)( de Escudo)/i, "block");
-    if(def.heal) bump(/(cura (?:você em )?)(\d+)( de vida)/i, "heal");
+    if(def.heal) bump(/(cura (?:você em )?)(\d+)( (?:de|da sua) vida)/i, "heal");
     /* Avada Kedavra: o limite de execução acompanha o dano real */
-    if(def.execute) bump(/(tiver )(\d+)( de vida ou menos)/i, "dmg");
+    if(def.execute) bump(/((?:tiver|ficar com) )(\d+)( de vida ou menos)/i, "dmg");
   }
   return t;
 }
@@ -1845,7 +1869,7 @@ function showReward(gold){
   var html='<h2 class="sec-title center">Vitória!</h2><p class="sec-sub center">Você juntou <span class="price">'+gold+' Galeões</span>. Escolha um feitiço para o seu baralho:</p><div class="choices">';
   choices.forEach(function(c,i){ var def=cardDef(c); html+='<button class="card '+def.type+'" data-reward="'+i+'"><span class="cost">'+def.cost+'</span><div class="type">'+(def.type==="atk"?"Ataque":def.type==="def"?"Defesa":"Habilidade")+'</div><h4>'+def.name+'</h4><div class="art">'+def.art+'</div><p>'+def.text+'</p></button>'; });
   html+='</div><div class="center" style="margin-top:14px"><button class="btn ghost" id="btn-skip">Recusar e ganhar +15 Galeões</button></div>';
-  if(bigTier()){ html+='<p class="sec-sub center" style="margin-top:12px">Um artefato lendário também estava escondido aqui…</p>'; }
+  if(bigTier() && RELICS.some(function(r){ return !r.special && !hasRelic(r.id); })){ html+='<p class="sec-sub center" style="margin-top:12px">Um artefato lendário também estava escondido aqui…</p>'; }
   body.innerHTML=html; show("scr-panel");
   if(C.tier==="horcrux"){
     var hnote=document.createElement("p");
@@ -1910,6 +1934,13 @@ function gainCardChoice(fromEvent){
   });
 }
 function finishRoom(){
+  /* entrega da recompensa diária confirmada (e salva logo em seguida
+     pelo avanço de andar/fim de jogo): só agora o dia é marcado */
+  if(S && S.mode==="daily" && hasRelic("diaria")){
+    var _dk=S.dailyDate||todayStr();
+    S.dailyRewardClaimed=true;
+    if(!META.dailyDone[_dk]){ META.dailyDone[_dk]=true; saveMeta(); }
+  }
   if(S.hp<=0){ endGame(false); return; }
   if(C && C.tier==="final"){ endGame(true); return; }
   if(S.mode==="bosrush" && C && C.tier==="rush"){
@@ -1948,7 +1979,7 @@ function showTreasure(){
     setTimeout(function(){
       die.classList.remove("rolling");
       var r=rollDie(20);
-      if(r>=16){ gainRelic(); unlock("tesouro"); done("d20 = "+r+" — SUCESSO CRÍTICO! Ouro, glória e um artefato escondido no fundo falso do cofre. Veja seus artefatos no mapa.", r); }
+      if(r>=16){ var gr=gainRelic(); unlock("tesouro"); done(gr? "d20 = "+r+" — SUCESSO CRÍTICO! Ouro, glória e um artefato escondido no fundo falso do cofre. Veja seus artefatos no mapa." : "d20 = "+r+" — SUCESSO CRÍTICO! Ouro e glória — o fundo falso está vazio, porque você já carrega todos os artefatos da masmorra.", r); }
       else if(r>=10){ unlock("tesouro"); var g=50+rollDie(20)+S.floor*2; S.gold+=g; S.goldEarned+=g; done("d20 = "+r+" — o cofre se abre: +"+g+" Galeões!", r); }
       else { hurtPlayer(9,true); done("d20 = "+r+" — CLIQUE. Uma lâmina espectral dispara: você perde 9 de vida.", r); }
     }, 550);
@@ -2797,7 +2828,7 @@ rewardChoices=function(rareBoost){
   var out=_rewardChoices(rareBoost);
   var s=currentSeason();
   var seasonal = s==="halloween"? "abobora" : s==="natal"? "neveEterna" : null;
-  if(seasonal && Math.random()<0.5 && !out.slice(1).some(function(c){ return c.key===seasonal; })) out[0]=mkCard(seasonal);
+  if(seasonal && Math.random()<0.5 && out.length && RARE_POOL.indexOf(out[0].key)<0 && !out.slice(1).some(function(c){ return c.key===seasonal; })) out[0]=mkCard(seasonal);
   return out;
 };
 var _startCombatSeason=startCombat;
@@ -3241,7 +3272,10 @@ function renderChamber(){
   var body=document.getElementById("hub-body"); body.innerHTML=html;
   body.querySelectorAll("[data-ch]").forEach(function(b){ b.onclick=function(){ chamberPlay(parseInt(b.getAttribute("data-ch"),10)); }; });
   document.getElementById("ch-end").onclick=chamberEndTurn;
-  document.getElementById("ch-flee").onclick=function(){ CH=null; toast("Você foge pelos canos enquanto a voz ri atrás de você…"); showMap(); };
+  document.getElementById("ch-flee").onclick=function(){ CH=null; saveGame(); toast("Você foge pelos canos enquanto a voz ri atrás de você…"); showMap(); };
+  /* HP da Câmara salvo a cada render (carta jogada, turno encerrado,
+     guardião caído): fechar no meio da luta não devolve vida cheia */
+  saveGame();
 }
 function chamberPlay(i){
   /* guardião caído: trava a mão até o próximo surgir — sem isso,
@@ -3452,7 +3486,7 @@ var LEGENDARY_KEYS=["avada","crucio","imperio","protegoHorribilis","ecoFinal","p
 /* ---------- balanceamento: cartas fortes + curva por andar ---------- */
 CARDS.bombarda.dmg=18; CARDS.bombarda.text="Causa 18 de dano (+d6) em um inimigo.";
 CARDS.confringo.dmg=11; CARDS.confringo.text="Explosão: causa 11 de dano (+d6) em TODOS os inimigos.";
-CARDS.avada.dmg=15; CARDS.avada.text="Causa 15 de dano (+d6). Se o inimigo tiver 15 de vida ou menos, destrói ele na hora.";
+CARDS.avada.dmg=15; CARDS.avada.text="Causa 15 de dano (+d6). Se, depois do golpe, o inimigo ficar com 15 de vida ou menos, a maldição o destrói na hora.";
 var _foeScale2=foeScale;
 foeScale=function(){
   var s=_foeScale2();
@@ -5020,7 +5054,7 @@ refreshHub=function(){
           else toast("🦉 As corujas entregam cartas <b>durante a descida</b> — comece uma e fique de olho: missões cumpridas até hoje: "+META.owlDone+".");
         }],
         ["hub-mirror","🪞 Espelho de Ojesed", function(){ if(S && !S.finished){ if(hubRoomGate()) showMirrorRoom(false); } else toast("🪞 O Espelho de Ojesed fica numa <b>sala rara da masmorra</b> — comece uma descida e procure a porta do espelho. Visitas até hoje: "+META.mirrorVisits+"."); }],
-        ["hub-potions","🧪 Aula de Poções (Snape)", function(){ showPotionsClass(false); }],
+        ["hub-potions","🧪 Aula de Poções (Snape)", function(){ if(S && !S.finished){ if(hubRoomGate()) showPotionsClass(false); } else toast("🧪 A Aula de Poções acontece <b>durante a descida</b> — comece uma e procure o Snape (ou a porta da aula na masmorra). Vitórias na aula até hoje: "+META.potionClassWins+"."); }],
         ["hub-kt","🌑 Beco do Tranco", function(){ if(S && !S.finished){ if(hubRoomGate()) showKnockturn(false); } else toast("🌑 O Beco do Tranco abre <b>durante a descida</b> (a partir do andar 8, ou pelo botão com uma descida ativa). Vezes pego pelos Aurores: "+META.ktCaught+"."); }],
         ["hub-tourn","🏆 Torneio de Duelos", function(){ showDuelTournament(false); }]
       ];
@@ -5034,7 +5068,7 @@ refreshHub=function(){
     if(host && !document.getElementById("hub-hint6")){
       var p=document.createElement("p");
       p.id="hub-hint6"; p.className="sec-sub center"; p.style.marginTop="10px";
-      p.innerHTML="🏕️ <b>novidade:</b> a carta <b>Salvio Hexia</b> entrou no monte de recompensas: custo 2, o encantamento de proteção do acampamento te dá 11 de Escudo e devolve 1 de Energia neste turno · 🤧 <b>novidade:</b> a carta <b>Furnunculus</b> entrou no monte de recompensas: custo 2, a azaração das espinhas causa 7 de dano, deixa 3 de Veneno no inimigo e ainda cura 4 da sua vida · 🧿 <b>novidade:</b> a carta <b>Cave Inimicum</b> entrou no monte de recompensas: custo 1, um círculo de proteção te dá 7 de Escudo e remove seus venenos e fraquezas de uma vez · 🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
+      p.innerHTML="🛡️ <b>novidade:</b> a carta <b>Fianto Duri</b> entrou no monte de recompensas: custo 2, a barreira de pedra te dá 9 de Escudo e todos os inimigos causam 2 a menos no próximo ataque · 🏕️ <b>novidade:</b> a carta <b>Salvio Hexia</b> entrou no monte de recompensas: custo 2, o encantamento de proteção do acampamento te dá 11 de Escudo e devolve 1 de Energia neste turno · 🤧 <b>novidade:</b> a carta <b>Furnunculus</b> entrou no monte de recompensas: custo 2, a azaração das espinhas causa 7 de dano, deixa 3 de Veneno no inimigo e ainda cura 4 da sua vida · 🧿 <b>novidade:</b> a carta <b>Cave Inimicum</b> entrou no monte de recompensas: custo 1, um círculo de proteção te dá 7 de Escudo e remove seus venenos e fraquezas de uma vez · 🤣 <b>novidade:</b> a carta <b>Rictusempra</b> entrou no monte de recompensas: custo 1, cócegas mágicas causam 5 de dano e o inimigo causa 3 a menos no próximo ataque · 🪑 <b>novidade:</b> a carta <b>Oppugno</b> entrou no monte de recompensas: custo 2, tudo que está solto na sala voa no inimigo causando 9 de dano, e os objetos girando ao seu redor te dão 6 de Escudo · 🌪️ <b>novidade:</b> a carta <b>Ventus</b> entrou no monte de recompensas: custo 2, um vendaval causa 8 de dano em TODOS os inimigos, todos causam 2 a menos no próximo ataque e você compra 1 carta · 🌊 <b>novidade:</b> a carta <b>Aqua Eructo</b> entrou no monte de recompensas: custo 1, um jato d'água causa 5 de dano em TODOS os inimigos e você compra 1 carta · 🚀 <b>novidade:</b> a carta <b>Ascendio</b> entrou no monte de recompensas: custo 1, lança o inimigo para o alto causando 5 de dano e você compra 1 carta enquanto ele cai · 🦉 <b>Novidades:</b> corujas trazem cartas com missões e presentes durante a descida · 🪞 sala rara do <b>Espelho de Ojesed</b> · 🧪 <b>aula de Poções</b> com o Snape · 🌑 <b>Beco do Tranco</b> com itens proibidos baratos (e Aurores!) · 🏆 <b>Torneio de Duelos</b> mata-mata valendo troféu e carta lendária · 🛖 a Cabana do Hagrid aparece como evento na descida — chá, descanso e uma criaturinha debaixo da mesa · 🎭 o Pirraça, o Poltergeist, apronta nas portas misteriosas — ria junto ou ameace chamar o Barão Sangrento · 💨 a carta <b>Anapneo</b> cura 5 e limpa veneno e fraqueza de uma vez · 🌫️ a carta <b>Fumos</b> dá 6 de Escudo e enfraquece todos os inimigos · 🩹 a carta <b>Vulnera Sanentur</b> cura 14 de vida e limpa veneno e fraqueza · 🐉 a carta <b>Fiendfyre — Fogo Maldito</b> causa 8 de dano em TODOS os inimigos e deixa 2 de Veneno em cada um · 🦌 <b>novidade:</b> a carta <b>Expecto Patronum</b> entrou no monte de recompensas: custo 2, causa 6 de dano em TODOS os inimigos e cura 4 de vida · 🙃 <b>novidade:</b> a carta <b>Levicorpus</b> pendura o inimigo de cabeça pra baixo: custo 1, causa 4 de dano, ele causa 2 a menos no próximo ataque e você compra 1 carta · 🎇 <b>novidade:</b> a carta <b>Periculum</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 4 de dano em TODOS os inimigos e o clarão faz todos causarem 2 a menos no próximo ataque · 🔴 <b>novidade:</b> a carta <b>Vermillious</b> entrou no monte de recompensas: custo 1, faíscas vermelhas causam 6 de dano e curam 3 de vida · 🩼 <b>novidade:</b> a carta <b>Ferula</b> entrou no monte de recompensas: custo 1, conjura bandagens e uma tala mágica — ganha 4 de Escudo, cura 4 de vida e compra 1 carta.";
       host.appendChild(p);
     }
   }catch(e){}
@@ -5778,7 +5812,8 @@ rewardChoices=function(rareBoost){
     var natal=(typeof currentSeason==="function" && currentSeason()==="natal");
     if((natal && Math.random()<0.45) || Math.random()<0.12){
       var wk=Math.random()<0.5? "nevasca" : "luzesNatal";
-      if(!out.slice(1).some(function(c){ return c.key===wk; })) out[0]=mkCard(wk);
+      /* nunca apaga a carta rara garantida de elite/Horcrux/floresta */
+      if(out.length && RARE_POOL.indexOf(out[0].key)<0 && !out.slice(1).some(function(c){ return c.key===wk; })) out[0]=mkCard(wk);
     }
   }catch(e){}
   return out;
@@ -5933,6 +5968,32 @@ rewardChoices=function(rareBoost){
        RARE_POOL.indexOf(out[0].key)<0 &&
        ["nevasca","luzesNatal","ventus","oppugno","caveInimicum","furnunculus","abobora","neveEterna"].indexOf(out[0].key)<0){
       out[0]=mkCard("salvioHexia");
+    }
+  }catch(e){}
+  return out;
+};
+/* ---------- CARTA NOVA: FIANTO DURI ---------- */
+/* O feitiço que levanta uma barreira de pedra (usado pra selar
+   passagens): defesa pura, sem dano. Custo 2 com 9 de Escudo +
+   enfraquecer todos equilibra com Protego Máxima (15 por 2) e
+   Fumos (6 de Escudo + enfraquece todos por 1). Entra no monte de
+   recompensas, na loja (rewardChoices), no montador e nas trocas
+   (Object.keys(CARDS)). */
+CARDS.fiantoDuri={name:"Fianto Duri", type:"def", cost:2, art:"🛡️", block:9, weakAll:2, text:"Você ergue uma barreira de pedra: ganha 9 de Escudo e todos os inimigos causam 2 a menos no próximo ataque, batendo na parede que surgiu do nada."};
+if(CARD_POOL.indexOf("fiantoDuri")<0) CARD_POOL.push("fiantoDuri");
+if(typeof SPELL_COLORS!=="undefined") SPELL_COLORS.fiantoDuri="#a8c8ec";
+var _rewardChoices14=rewardChoices;
+rewardChoices=function(rareBoost){
+  var out=_rewardChoices14(rareBoost);
+  try{
+    /* nunca apaga uma carta rara, sazonal, de inverno ou as cartas
+       novas anteriores que as camadas de baixo colocaram na
+       primeira posição */
+    if(Math.random()<0.15 && out.length &&
+       !out.slice(1).some(function(c){ return c.key==="fiantoDuri"; }) &&
+       RARE_POOL.indexOf(out[0].key)<0 &&
+       ["nevasca","luzesNatal","ventus","oppugno","caveInimicum","furnunculus","salvioHexia","abobora","neveEterna"].indexOf(out[0].key)<0){
+      out[0]=mkCard("fiantoDuri");
     }
   }catch(e){}
   return out;
